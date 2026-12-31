@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINDORA</title>
+<style>
+body{background:#10182d;color:white;font-family:Arial;text-align:center;padding:25px}
+h1{color:#62e6c5}
+.card{background:#263653;padding:25px;border-radius:18px;margin:20px auto;max-width:400px}
+button{padding:14px;margin:8px;border:0;border-radius:10px;background:#62e6c5;font-size:17px}
+</style>
+</head>
+<body>
+<h1>🧠 MINDORA</h1>
+<h2>Learn, Play and Grow!</h2>
+<div class="card">
+<h3>Select Language</h3>
+<button onclick="start('en')">English</button>
+<button onclick="start('ur')">اردو</button>
+<h2 id="question">Welcome to MINDORA!</h2>
+<div id="answers"></div>
+<p id="points">Points: 0</p>
+</div>
+<script>
+let score=0;
+let lang='en';
+let q=[
+{en:'What is 2 + 2?',ur:'2 + 2 کتنے ہوتے ہیں؟',a:['3','4','5','6'],correct:1},
+{en:'Which planet is our home?',ur:'ہمارا گھر کون سا سیارہ ہے؟',a:['Mars','Earth','Venus','Jupiter'],correct:1}
+];
+let n=0;
+function start(l){lang=l;show()}
+function show(){
+let x=q[n];
+document.getElementById('question').innerText=lang==='ur'?x.ur:x.en;
+document.getElementById('answers').innerHTML='';
+x.a.forEach((a,i)=>{
+let b=document.createElement('button');
+b.innerText=a;
+b.onclick=()=>{
+if(i===x.correct)score+=10;
+document.getElementById('points').innerText='Points: '+score;
+n=(n+1)%q.length;
+show();
+};
+document.getElementById('answers').appendChild(b);
+});
+}
+</script>
+</body>
+</html>
