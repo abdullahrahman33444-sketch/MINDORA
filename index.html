@@ -4,50 +4,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MINDORA</title>
+<meta name="theme-color" content="#090f20">
+<title>MINDORA - Brain Quiz</title>
 <style>
-body{background:#10182d;color:white;font-family:Arial;text-align:center;padding:25px}
-h1{color:#62e6c5}
-.card{background:#263653;padding:25px;border-radius:18px;margin:20px auto;max-width:400px}
-button{padding:14px;margin:8px;border:0;border-radius:10px;background:#62e6c5;font-size:17px}
+:root{--bg:#090f20;--panel:#151f38;--mint:#62e6c5;--blue:#6b8cff;--white:#f7f9ff;--muted:#aab7d1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px 12px 30px;background:radial-gradient(ellipse at top,#24345a 0%,#101a32 42%,#080e1e 100%);font-family:Arial,sans-serif;color:var(--white);text-align:center}
+main{max-width:650px;margin:auto}
+header{padding:18px 5px 12px}
+.logo{font-size:42px;margin-bottom:5px}
+h1{font-size:36px;letter-spacing:3px;margin:0;color:var(--mint);text-shadow:0 0 22px #62e6c566}
+.tagline{color:#d7e2f8;font-size:15px;margin:9px 0}
+.subtitle{color:var(--muted);font-size:13px}
+.card{background:linear-gradient(145deg,#1b2946,#111b32);border:1px solid #405477;border-radius:24px;padding:23px 19px;margin:16px auto;box-shadow:0 16px 40px #0007}
+h2{font-size:22px;margin:5px 0 18px}
+h3{font-size:16px;color:#dce7ff;margin:22px 0 10px}
+label{display:block;color:var(--muted);font-size:14px;margin:12px}
+select{width:100%;padding:15px;border-radius:13px;border:1px solid #506487;background:#0e1830;color:white;font-size:16px}
+button{border:0;border-radius:13px;padding:14px 17px;margin:5px;background:linear-gradient(110deg,#62e6c5,#8af0d5);color:#092033;font-size:15px;font-weight:bold;cursor:pointer;transition:.15s}
+button:active{transform:scale(.97)}
+button.secondary{background:#293a5d;color:#fff;border:1px solid #52698e}
+button:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+.row button{flex:1;min-width:125px}
+.levels button{min-width:95px}
+.selected{outline:2px solid white;box-shadow:0 0 15px #62e6c577}
+.small{color:var(--muted);font-size:12px;line-height:1.6}
+.hidden{display:none!important}
+.stats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#d6e2f8;font-size:14px}
+.pill{background:#263958;border:1px solid #52698e;border-radius:30px;padding:7px 12px;font-size:12px}
+#question{font-size:25px;line-height:1.5;margin:28px 0 20px;color:#fff;font-weight:bold}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:18px 0}
+#answers button{min-height:58px;margin:0;background:#263958;border:1px solid #52698e;color:white;font-size:18px}
+#answers button.correct{background:#17694f;border-color:#62e6c5}
+#answers button.wrong{background:#80384b;border-color:#ff9eae}
+#feedback{min-height:30px;margin:14px 0;font-weight:bold;color:var(--mint)}
+#listenButton{background:#34486e;color:white}
+#nextButton{min-width:170px}
+#finalScore{font-size:20px;line-height:1.9;color:var(--mint)}
+footer{color:#8392ad;font-size:12px;margin:25px 0 5px}
+@media(max-width:430px){h1{font-size:31px}.card{padding:19px 14px}#question{font-size:21px}#answers{grid-template-columns:1fr}.logo{font-size:36px}}
 </style>
 </head>
 <body>
-<h1>🧠 MINDORA</h1>
-<h2>Learn, Play and Grow!</h2>
-<div class="card">
-<h3>Select Language</h3>
-<button onclick="start('en')">English</button>
-<button onclick="start('ur')">اردو</button>
-<h2 id="question">Welcome to MINDORA!</h2>
-<div id="answers"></div>
-<p id="points">Points: 0</p>
+<main>
+<header>
+<div class="logo">🧠</div>
+<h1>MINDORA</h1>
+<p class="tagline" id="tagline">Learn, Play and Grow!</p>
+<p class="subtitle" id="subtitle">A smarter way to play · Brain Quiz</p>
+</header>
+
+<section class="card" id="home">
+<h2 id="welcome">Welcome to MINDORA</h2>
+<label id="languageLabel" for="language">Choose your language</label>
+<select id="language">
+<option value="en">English</option>
+<option value="ur">اردو</option>
+<option value="hi">हिन्दी</option>
+<option value="ar">العربية</option>
+<option value="es">Español</option>
+<option value="fr">Français</option>
+<option value="de">Deutsch</option>
+<option value="pt">Português</option>
+<option value="tr">Türkçe</option>
+<option value="zh">中文</option>
+</select>
+
+<h3 id="modeTitle">Choose your game mode</h3>
+<div class="row">
+<button id="soloButton">🎮 Play Alone</button>
+<button id="localButton" class="secondary">👥 Two Players</button>
 </div>
+
+<h3 id="levelTitle">Choose your level</h3>
+<div class="row levels">
+<button id="easyButton" class="secondary selected">Easy</button>
+<button id="mediumButton" class="secondary">Medium</button>
+<button id="hardButton" class="secondary">Hard</button>
+</div>
+<p class="small" id="countText">216 questions · 72 in each level</p>
+
+<button id="onlineButton" class="secondary" disabled>🌍 Online Multiplayer — Coming Soon</button>
+<p class="small" id="onlineNote">Worldwide matches and friend invitations will be added after the secure server is connected.</p>
+</section>
+
+<section class="card hidden" id="game">
+<div class="stats">
+<span id="playerName">Player 1</span>
+<span><span id="counter">1 / 72</span></span>
+</div>
+<div class="stats" style="margin-top:13px">
+<span class="pill" id="levelName">Easy</span>
+<span><span id="pointsLabel">Points</span>: <b id="points">0</b></span>
+</div>
+<div id="question">Question</div>
+<button id="listenButton">🔊 Listen to question</button>
+<div id="answers"></div>
+<div id="feedback" aria-live="polite"></div>
+<button id="nextButton" class="hidden">Next Question ➜</button>
+<button id="menuButton" class="secondary">↩ Back to Menu</button>
+</section>
+
+<section class="card hidden" id="result">
+<div class="logo">🏆</div>
+<h2 id="finishedTitle">Amazing! Quiz Completed</h2>
+<p id="finalScore"></p>
+<button id="againButton">Play Again</button>
+<button id="resultMenuButton" class="secondary">Back to Menu</button>
+</section>
+
+<footer>MINDORA · THINK SMART · PLAY MORE</footer>
+</main>
+
 <script>
-let score=0;
-let lang='en';
-let q=[
-{en:'What is 2 + 2?',ur:'2 + 2 کتنے ہوتے ہیں؟',a:['3','4','5','6'],correct:1},
-{en:'Which planet is our home?',ur:'ہمارا گھر کون سا سیارہ ہے؟',a:['Mars','Earth','Venus','Jupiter'],correct:1}
-];
-let n=0;
-function start(l){lang=l;show()}
-function show(){
-let x=q[n];
-document.getElementById('question').innerText=lang==='ur'?x.ur:x.en;
-document.getElementById('answers').innerHTML='';
-x.a.forEach((a,i)=>{
-let b=document.createElement('button');
-b.innerText=a;
-b.onclick=()=>{
-if(i===x.correct)score+=10;
-document.getElementById('points').innerText='Points: '+score;
-n=(n+1)%q.length;
-show();
+const T={
+en:{tag:"Learn, Play and Grow!",sub:"A smarter way to play · Brain Quiz",welcome:"Welcome to MINDORA",language:"Choose your language",mode:"Choose your game mode",solo:"🎮 Play Alone",local:"👥 Two Players",level:"Choose your level",easy:"Easy",medium:"Medium",hard:"Hard",count:"216 questions · 72 in each level",online:"🌍 Online Multiplayer — Coming Soon",onlineNote:"Worldwide matches and friend invitations will be added after the secure server is connected.",points:"Points",listen:"🔊 Listen to question",next:"Next Question ➜",menu:"↩ Back to Menu",finished:"Amazing! Quiz Completed",again:"Play Again",correct:"Correct answer! +10 points 🎉",wrong:"Not correct. Answer: ",p1:"Player 1",p2:"Player 2",turn:"Player 2's turn",final:"Final score",add:"What is {a} plus {b}?",mul:"What is {a} times {b}?",subq:"What is {a} minus {b}?",div:"What is {a} divided by {b}?",sqsub:"What is {a} squared minus {b}?",sqadd:"What is {a} squared plus {b} squared?"},
+ur:{tag:"سیکھیں، کھیلیں اور آگے بڑھیں!",sub:"ایک زبردست کھیل · برین کوئز",welcome:"MINDORA میں خوش آمدید",language:"اپنی زبان منتخب کریں",mode:"کھیلنے کا طریقہ منتخب کریں",solo:"🎮 اکیلے کھیلیں",local:"👥 دو کھلاڑی",level:"مشکل کی سطح منتخب کریں",easy:"آسان",medium:"درمیانہ",hard:"مشکل",count:"216 سوالات · ہر سطح کے 72",online:"🌍 آن لائن مقابلہ — جلد آرہا ہے",onlineNote:"محفوظ سرور منسلک ہونے کے بعد آن لائن مقابلے اور دوستوں کی دعوت شامل ہوں گے۔",points:"پوائنٹس",listen:"🔊 سوال سنیں",next:"اگلا سوال ➜",menu:"↩ مینو پر واپس",finished:"زبردست! کوئز مکمل ہوگیا",again:"دوبارہ کھیلیں",correct:"درست جواب! +10 پوائنٹس 🎉",wrong:"غلط جواب۔ درست جواب: ",p1:"کھلاڑی 1",p2:"کھلاڑی 2",turn:"اب کھلاڑی 2 کی باری",final:"آخری اسکور",add:"{a} جمع {b} کتنے ہوتے ہیں؟",mul:"{a} ضرب {b} کتنے ہوتے ہیں؟",subq:"{a} میں سے {b} نکالیں تو کیا بچے گا؟",div:"{a} تقسیم {b} کتنے ہوتے ہیں؟",sqsub:"{a} کا مربع، اس میں سے {b} نکالیں؟",sqadd:"{a} کے مربع میں {b} کا مربع جمع کریں؟"},
+hi:{tag:"सीखें, खेलें और आगे बढ़ें!",sub:"खेलने का नया अंदाज़ · ब्रेन क्विज़",welcome:"MINDORA में आपका स्वागत है",language:"अपनी भाषा चुनें",mode:"खेलने का तरीका चुनें",solo:"🎮 अकेले खेलें",local:"👥 दो खिलाड़ी",level:"अपना स्तर चुनें",easy:"आसान",medium:"मध्यम",hard:"कठिन",count:"216 सवाल · हर स्तर के 72",online:"🌍 ऑनलाइन मैच — जल्द आ रहा है",onlineNote:"सुरक्षित सर्वर जुड़ने के बाद ऑनलाइन मैच और दोस्तों को बुलाने का विकल्प आएगा।",points:"अंक",listen:"🔊 सवाल सुनें",next:"अगला सवाल ➜",menu:"↩ मेन्यू पर जाएँ",finished:"शानदार! क्विज़ पूरा हुआ",again:"फिर खेलें",correct:"सही जवाब! +10 अंक 🎉",wrong:"गलत जवाब। सही जवाब: ",p1:"खिलाड़ी 1",p2:"खिलाड़ी 2",turn:"खिलाड़ी 2 की बारी",final:"अंतिम अंक",add:"{a} + {b} कितना है?",mul:"{a} × {b} कितना है?",subq:"{a} − {b} कितना है?",div:"{a} ÷ {b} कितना है?",sqsub:"{a}² − {b} कितना है?",sqadd:"{a}² + {b}² कितना है?"},
+ar:{tag:"تعلّم والعب وتطوّر!",sub:"اختبار العقل · فكّر واستمتع",welcome:"مرحباً بك في MINDORA",language:"اختر لغتك",mode:"اختر طريقة اللعب",solo:"🎮 العب وحدك",local:"👥 لاعبان",level:"اختر المستوى",easy:"سهل",medium:"متوسط",hard:"صعب",count:"216 سؤالاً · 72 لكل مستوى",online:"🌍 اللعب عبر الإنترنت — قريباً",onlineNote:"ستتم إضافة المباريات ودعوة الأصدقاء بعد ربط خادم آمن.",points:"النقاط",listen:"🔊 استمع إلى السؤال",next:"السؤال التالي ➜",menu:"↩ العودة للقائمة",finished:"رائع! اكتمل الاختبار",again:"العب مجدداً",correct:"إجابة صحيحة! +10 نقاط 🎉",wrong:"إجابة غير صحيحة. الجواب: ",p1:"اللاعب 1",p2:"اللاعب 2",turn:"دور اللاعب 2",final:"النتيجة النهائية",add:"كم يساوي {a} + {b}؟",mul:"كم يساوي {a} × {b}؟",subq:"كم يساوي {a} − {b}؟",div:"كم يساوي {a} ÷ {b}؟",sqsub:"كم يساوي {a}² − {b}؟",sqadd:"كم يساوي {a}² + {b}²؟"},
+es:{tag:"¡Aprende, juega y crece!",sub:"Brain Quiz · Piensa y diviértete",welcome:"¡Bienvenido a MINDORA!",language:"Elige tu idioma",mode:"Elige cómo jugar",solo:"🎮 Jugar solo",local:"👥 Dos jugadores",level:"Elige dificultad",easy:"Fácil",medium:"Medio",hard:"Difícil",count:"216 preguntas · 72 por nivel",online:"🌍 Juego en línea — Próximamente",onlineNote:"Los partidos en línea y las invitaciones se añadirán al conectar un servidor seguro.",points:"Puntos",listen:"🔊 Escuchar pregunta",next:"Siguiente pregunta ➜",menu:"↩ Volver al menú",finished:"¡Excelente! Quiz terminado",again:"Jugar otra vez",correct:"¡Correcto! +10 puntos 🎉",wrong:"Incorrecto. Respuesta: ",p1:"Jugador 1",p2:"Jugador 2",turn:"Turno del jugador 2",final:"Puntuación final",add:"¿Cuánto es {a} más {b}?",mul:"¿Cuánto es {a} por {b}?",subq:"¿Cuánto es {a} menos {b}?",div:"¿Cuánto es {a} dividido por {b}?",sqsub:"¿Cuánto es {a} al cuadrado menos {b}?",sqadd:"¿Cuánto es {a} al cuadrado más {b} al cuadrado?"},
+fr:{tag:"Apprendre, jouer et progresser !",sub:"Brain Quiz · Réfléchis et amuse-toi",welcome:"Bienvenue dans MINDORA !",language:"Choisissez votre langue",mode:"Choisissez le mode de jeu",solo:"🎮 Jouer seul",local:"👥 Deux joueurs",level:"Choisissez la difficulté",easy:"Facile",medium:"Moyen",hard:"Difficile",count:"216 questions · 72 par niveau",online:"🌍 Jeu en ligne — Bientôt",onlineNote:"Les matchs en ligne et les invitations seront ajoutés après connexion d'un serveur sécurisé.",points:"Points",listen:"🔊 Écouter la question",next:"Question suivante ➜",menu:"↩ Retour au menu",finished:"Bravo ! Quiz terminé",again:"Rejouer",correct:"Correct ! +10 points 🎉",wrong:"Incorrect. Réponse : ",p1:"Joueur 1",p2:"Joueur 2",turn:"Au tour du joueur 2",final:"Score final",add:"Combien font {a} plus {b} ?",mul:"Combien font {a} fois {b} ?",subq:"Combien font {a} moins {b} ?",div:"Combien font {a} divisé par {b} ?",sqsub:"Combien font {a} au carré moins {b} ?",sqadd:"Combien font {a} au carré plus {b} au carré ?"},
+de:{tag:"Lernen, spielen und wachsen!",sub:"Brain Quiz · Denken und Spaß haben",welcome:"Willkommen bei MINDORA!",language:"Sprache auswählen",mode:"Spielmodus auswählen",solo:"🎮 Allein spielen",local:"👥 Zwei Spieler",level:"Schwierigkeit wählen",easy:"Einfach",medium:"Mittel",hard:"Schwer",count:"216 Fragen · 72 je Stufe",online:"🌍 Online-Spiel — Demnächst",onlineNote:"Online-Spiele und Einladungen kommen nach Verbindung eines sicheren Servers.",points:"Punkte",listen:"🔊 Frage anhören",next:"Nächste Frage ➜",menu:"↩ Zurück zum Menü",finished:"Super! Quiz beendet",again:"Noch einmal spielen",correct:"Richtig! +10 Punkte 🎉",wrong:"Falsch. Richtige Antwort: ",p1:"Spieler 1",p2:"Spieler 2",turn:"Spieler 2 ist dran",final:"Endpunktzahl",add:"Was ist {a} plus {b}?",mul:"Was ist {a} mal {b}?",subq:"Was ist {a} minus {b}?",div:"Was ist {a} geteilt durch {b}?",sqsub:"Was ist {a} zum Quadrat minus {b}?",sqadd:"Was ist {a} zum Quadrat plus {b} zum Quadrat?"},
+pt:{tag:"Aprenda, jogue e evolua!",sub:"Brain Quiz · Pense e divirta-se",welcome:"Bem-vindo ao MINDORA!",language:"Escolha seu idioma",mode:"Escolha como jogar",solo:"🎮 Jogar sozinho",local:"👥 Dois jogadores",level:"Escolha a dificuldade",easy:"Fácil",medium:"Médio",hard:"Difícil",count:"216 perguntas · 72 por nível",online:"🌍 Jogo online — Em breve",onlineNote:"Partidas online e convites serão adicionados após conectar um servidor seguro.",points:"Pontos",listen:"🔊 Ouvir pergunta",next:"Próxima pergunta ➜",menu:"↩ Voltar ao menu",finished:"Ótimo! Quiz concluído",again:"Jogar novamente",correct:"Correto! +10 pontos 🎉",wrong:"Incorreto. Resposta: ",p1:"Jogador 1",p2:"Jogador 2",turn:"Vez do jogador 2",final:"Pontuação final",add:"Quanto é {a} mais {b}?",mul:"Quanto é {a} vezes {b}?",subq:"Quanto é {a} menos {b}?",div:"Quanto é {a} dividido por {b}?",sqsub:"Quanto é {a} ao quadrado menos {b}?",sqadd:"Quanto é {a} ao quadrado mais {b} ao quadrado?"},
+tr:{tag:"Öğren, oyna ve geliş!",sub:"Brain Quiz · Düşün ve eğlen",welcome:"MINDORA'ya hoş geldin!",language:"Dilini seç",mode:"Oyun şeklini seç",solo:"🎮 Tek başına oyna",local:"👥 İki oyuncu",level:"Zorluk seviyesini seç",easy:"Kolay",medium:"Orta",hard:"Zor",count:"216 soru · her seviyede 72",online:"🌍 Çevrimiçi oyun — Yakında",onlineNote:"Çevrimiçi maçlar ve arkadaş davetleri güvenli sunucu bağlandıktan sonra eklenecek.",points:"Puan",listen:"🔊 Soruyu dinle",next:"Sonraki soru ➜",menu:"↩ Menüye dön",finished:"Harika! Test tamamlandı",again:"Tekrar oyna",correct:"Doğru! +10 puan 🎉",wrong:"Yanlış. Doğru cevap: ",p1:"Oyuncu 1",p2:"Oyuncu 2",turn:"Oyuncu 2'nin sırası",final:"Son puan",add:"{a} + {b} kaç eder?",mul:"{a} × {b} kaç eder?",subq:"{a} − {b} kaç eder?",div:"{a} ÷ {b} kaç eder?",sqsub:"{a}² − {b} kaç eder?",sqadd:"{a}² + {b}² kaç eder?"},
+zh:{tag:"学习、游戏、成长！",sub:"脑力测验 · 思考并享受乐趣",welcome:"欢迎来到 MINDORA！",language:"选择你的语言",mode:"选择游戏方式",solo:"🎮 单人游戏",local:"👥 两名玩家",level:"选择难度",easy:"简单",medium:"中等",hard:"困难",count:"共216题 · 每级72题",online:"🌍 全球在线比赛 — 即将推出",onlineNote:"连接安全游戏服务器后，将添加在线比赛和好友邀请。",points:"积分",listen:"🔊 听取问题",next:"下一题 ➜",menu:"↩ 返回菜单",finished:"太棒了！测验完成",again:"再玩一次",correct:"正确！+10分 🎉",wrong:"不正确。正确答案：",p1:"玩家1",p2:"玩家2",turn:"玩家2回合",final:"最终得分",add:"{a} 加 {b} 等于多少？",mul:"{a} 乘以 {b} 等于多少？",subq:"{a} 减去 {b} 等于多少？",div:"{a} 除以 {b} 等于多少？",sqsub:"{a} 的平方减去 {b} 等于多少？",sqadd:"{a} 的平方加 {b} 的平方等于多少？"}
 };
-document.getElementById('answers').appendChild(b);
+
+let lang="en",level="easy",mode="solo",index=0,player=1,scores=[0,0],questions=[];
+const $=id=>document.getElementById(id);
+const say=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
+function put(id,key){$(id).textContent=say(key)}
+function translate(){
+const map={tagline:"tag",subtitle:"sub",welcome:"welcome",languageLabel:"language",modeTitle:"mode",soloButton:"solo",localButton:"local",levelTitle:"level",easyButton:"easy",mediumButton:"medium",hardButton:"hard",countText:"count",onlineButton:"online",onlineNote:"onlineNote",pointsLabel:"points",listenButton:"listen",nextButton:"next",menuButton:"menu",finishedTitle:"finished",againButton:"again",resultMenuButton:"menu"};
+Object.entries(map).forEach(([id,key])=>put(id,key));
+document.documentElement.lang=lang;
+document.documentElement.dir=["ur","ar"].includes(lang)?"rtl":"ltr";
+if(!$("game").classList.contains("hidden"))showQuestion();
+}
+$("language").addEventListener("change",e=>{lang=e.target.value;translate()});
+
+function makeBank(){
+const bank={easy:[],medium:[],hard:[]};
+function add(l,kind,a,b,answer){
+let wrong=[answer+2,Math.max(0,answer-3),answer+7];
+let opts=[answer,...wrong];
+let shift=(a+b)%4;
+opts=opts.slice(shift).concat(opts.slice(0,shift));
+bank[l].push({kind,a,b,answer,opts,correct:opts.indexOf(answer)});
+}
+for(let i=0;i<72;i++){
+let a,b;
+if(i<24){a=2+i;b=1+i%9;add("easy","add",a,b,a+b)}
+else if(i<48){a=3+i-24;b=2+(i*3)%9;add("easy","mul",a,b,a*b)}
+else{a=30+(i-48)*2;b=2+i%8;add("easy","subq",a,b,a-b)}
+}
+for(let i=0;i<72;i++){
+let a=12+i,b=5+i%17;
+if(i%3===0)add("medium","mul",a,b,a*b);
+else if(i%3===1)add("medium","div",a*b,a,b);
+else add("medium","sqsub",a,b,a*a-b);
+}
+for(let i=0;i<72;i++){
+let a=25+i,b=13+i%19;
+if(i%3===0)add("hard","mul",a,b,a*b);
+else if(i%3===1)add("hard","div",a*b,a,b);
+else add("hard","sqadd",a,b,a*a+b*b);
+}
+return bank;
+}
+const bank=makeBank();
+function shuffle(arr){let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function questionText(q){return say(q.kind).replaceAll("{a}",q.a).replaceAll("{b}",q.b)}
+function chooseLevel(l){
+level=l;
+["easy","medium","hard"].forEach(x=>$(x+"Button").classList.toggle("selected",x===l));
+}
+function startGame(m){
+mode=m;index=0;player=1;scores=[0,0];questions=shuffle(bank[level]);
+$("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
+showQuestion();
+}
+function showQuestion(){
+let q=questions[index];
+if(!q)return;
+$("playerName").textContent=mode==="local"?(player===1?say("p1"):say("p2")):say("p1");
+$("counter").textContent=(index+1)+" / 72";
+$("points").textContent=scores[player-1];
+$("levelName").textContent=say(level);
+$("question").textContent=questionText(q);
+$("feedback").textContent="";
+$("nextButton").classList.add("hidden");
+$("answers").innerHTML="";
+q.opts.forEach((v,i)=>{
+let b=document.createElement("button");
+b.textContent=v;
+b.addEventListener("click",()=>answer(i));
+$("answers").appendChild(b);
 });
 }
+function answer(choice){
+let q=questions[index],buttons=[...$("answers").children];
+buttons.forEach(b=>b.disabled=true);
+if(choice===q.correct){
+scores[player-1]+=10;
+buttons[choice].classList.add("correct");
+$("feedback").textContent=say("correct");
+}else{
+buttons[choice].classList.add("wrong");
+buttons[q.correct].classList.add("correct");
+$("feedback").textContent=say("wrong")+q.answer;
+}
+$("points").textContent=scores[player-1];
+$("nextButton").classList.remove("hidden");
+}
+function next(){
+if(mode==="local"&&player===1){player=2;showQuestion();return}
+player=1;index++;
+if(index>=questions.length){finish();return}
+showQuestion();
+}
+function finish(){
+$("game").classList.add("hidden");$("result").classList.remove("hidden");
+$("finalScore").textContent=mode==="local"?say("p1")+": "+scores[0]+"   |   "+say("p2")+": "+scores[1]:say("final")+": "+scores[0];
+}
+function menu(){
+if("speechSynthesis" in window)speechSynthesis.cancel();
+$("game").classList.add("hidden");$("result").classList.add("hidden");$("home").classList.remove("hidden");
+}
+function listen(){
+if(!("speechSynthesis" in window)){alert("Speech is not supported in this browser.");return}
+let q=questions[index];
+let text=questionText(q)+". "+q.opts.map((v,i)=>(i+1)+". "+v).join(". ");
+speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(text);
+u.lang={en:"en-US",ur:"ur-PK",hi:"hi-IN",ar:"ar-SA",es:"es-ES",fr:"fr-FR",de:"de-DE",pt:"pt-PT",tr:"tr-TR",zh:"zh-CN"}[lang]||"en-US";
+speechSynthesis.speak(u);
+}
+$("soloButton").onclick=()=>startGame("solo");
+$("localButton").onclick=()=>startGame("local");
+$("easyButton").onclick=()=>chooseLevel("easy");
+$("mediumButton").onclick=()=>chooseLevel("medium");
+$("hardButton").onclick=()=>chooseLevel("hard");
+$("nextButton").onclick=next;
+$("menuButton").onclick=menu;
+$("resultMenuButton").onclick=menu;
+$("againButton").onclick=()=>startGame(mode);
+$("listenButton").onclick=listen;
+translate();
+chooseLevel("easy");
 </script>
 </body>
 </html>
