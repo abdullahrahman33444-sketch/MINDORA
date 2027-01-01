@@ -1,125 +1,22 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17133b">
-<title>MINDORA — Riddle Game</title>
-<style>
-:root{--bg:#100d2b;--panel:#201b4b;--panel2:#2b2560;--ink:#fff;--muted:#c9c5ee;--gold:#ffd166;--green:#2ecc71;--red:#ff5b6e}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#3a2876,#100d2b 62%);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:18px}
-.app{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,#ffd166,#ff8c42);display:grid;place-items:center;font-size:30px;box-shadow:0 8px 25px #0006}.brand h1{font-size:25px;letter-spacing:2px;margin:0}.sub{font-size:12px;color:var(--muted)}select,button{font:inherit;border:0;border-radius:13px;padding:11px 14px}select{background:#fff;color:#211b50;max-width:145px}.panel{background:linear-gradient(145deg,#27215a,#1b1743);border:1px solid #ffffff1c;border-radius:24px;padding:22px;box-shadow:0 16px 45px #0005}.stats{display:flex;justify-content:space-between;gap:10px;margin-bottom:18px;color:var(--muted);font-size:14px}.pill{background:#ffffff12;padding:8px 12px;border-radius:20px}.progress{height:8px;background:#ffffff1a;border-radius:20px;overflow:hidden;margin-bottom:22px}.bar{height:100%;width:0;background:linear-gradient(90deg,#ffd166,#ff8c42);transition:width .25s}.art{height:145px;border-radius:18px;background:linear-gradient(135deg,#51439b,#27215a);display:grid;place-items:center;font-size:75px;margin-bottom:20px}.level{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:1px}.question{font-size:clamp(20px,4vw,28px);line-height:1.4;margin:10px 0 20px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}.answer{background:#ffffff12;color:white;text-align:left;border:1px solid #ffffff20;cursor:pointer;min-height:58px}.answer:hover{background:#ffffff20}.answer:disabled{cursor:default;opacity:1}.answer.good{background:#17683e;border-color:#2ecc71}.answer.bad{background:#77283a;border-color:#ff5b6e}.feedback{min-height:30px;margin:16px 0 4px;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap}.primary{background:var(--gold);color:#21183e;font-weight:800;cursor:pointer}.secondary{background:#ffffff17;color:white;cursor:pointer}.primary:disabled{opacity:.45;cursor:not-allowed}.bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px;color:var(--muted);font-size:12px}.hidden{display:none}.welcome{text-align:center}.welcome .big{font-size:72px}.welcome h2{font-size:30px;margin:8px}.welcome p{color:var(--muted);line-height:1.6}.welcome button{margin-top:12px}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:18px}
-@media(max-width:520px){body{padding:12px}.panel{padding:16px}.answers{grid-template-columns:1fr}.top{align-items:flex-start}.brand h1{font-size:21px}}
-</style>
-</head>
-<body>
-<div class="app">
-<header class="top">
- <div class="brand"><div class="logo">🧠</div><div><h1>MINDORA</h1><div class="sub">THINK • PLAY • ENJOY</div></div></div>
- <select id="lang" aria-label="Language">
-  <option value="en">English</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="id">Indonesia</option><option value="fr">Français</option><option value="es">Español</option>
- </select>
-</header>
-<section class="panel welcome" id="welcome">
- <div class="big">🧩✨</div><h2 id="welcomeTitle">Welcome to MINDORA!</h2>
- <p id="welcomeText">Solve fun riddles, earn points and move from easy to harder levels. No maths — only brain games!</p>
- <button class="primary" id="startBtn">Start playing ▶</button>
- <div class="note">Offline single-player edition. Your progress stays on this device.</div>
-</section>
-<section class="panel hidden" id="game">
- <div class="stats"><span class="pill" id="qCount">Question 1 / 50</span><span class="pill" id="score">⭐ 0</span></div>
- <div class="progress"><div class="bar" id="bar"></div></div>
- <div class="art" id="art">🦊</div>
- <div class="level" id="level">EASY LEVEL</div>
- <div class="question" id="question"></div>
- <div class="answers" id="answers"></div>
- <div class="feedback" id="feedback" aria-live="polite"></div>
- <div class="actions"><button class="secondary" id="speakBtn">🔊 Speak</button><button class="secondary" id="stopBtn">⏹ Stop voice</button><button class="primary" id="nextBtn" disabled>Next ➜</button></div>
- <div class="bottom"><span id="tip">Correct answer = +10 points</span><span id="done"></span></div>
-</section>
-</div>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MINDORA</title><style>body{background:#000;color:#fff;font-family:sans-serif;text-align:center;padding:20px}button{padding:14px 20px;margin:6px;font-size:18px;border-radius:12px;border:none} .opt{background:#222;color:#fff;width:90%;display:block;margin:8px auto} .next{background:#ffcc00;width:90%} select{padding:12px;font-size:18px;border-radius:10px}</style></head><body>
+<h1>MINDORA 🧠</h1><h3 id="score">Score: 0</h3>
+<select id="lang" onchange="show()"><option value="en">English</option><option value="ur">Urdu اردو</option><option value="hi">Hindi हिंदी</option><option value="ar">Arabic العربية</option><option value="fr">French</option><option value="es">Spanish</option><option value="de">German</option><option value="tr">Turkish</option><option value="bn">Bengali</option><option value="fa">Persian فارسی</option></select>
+<h2 id="qq"></h2><div id="opts"></div>
+<button onclick="speak()">🔊 Bolo / Speak</button><br><br>
+<button class="next" onclick="nextQ()">Next ➡️</button>
 <script>
-const riddles = [
-["What has keys but cannot open locks?","A piano","A chair","A window","A shoe",0,"🎹"],
-["What has a face and two hands but no arms or legs?","A clock","A doll","A robot","A statue",0,"🕰️"],
-["What gets wetter the more it dries?","A towel","A sponge","A cloud","A river",0,"🧻"],
-["What has a neck but no head?","A bottle","A shirt","A giraffe","A tree",0,"🍾"],
-["What has many teeth but cannot bite?","A comb","A shark","A saw","A zipper",0,"🪮"],
-["What can travel around the world while staying in one corner?","A stamp","A coin","A suitcase","A map",0,"✉️"],
-["What has one eye but cannot see?","A needle","A storm","A potato","A camera",0,"🪡"],
-["What has hands but cannot clap?","A clock","A child","A monkey","A glove",0,"⏰"],
-["What has a bed but never sleeps?","A river","A cat","A person","A hotel",0,"🏞️"],
-["What has a mouth but never eats?","A river","A baby","A dog","A chef",0,"🌊"],
-["What goes up but never comes down?","Your age","A balloon","A kite","Smoke",0,"🎂"],
-["What is full of holes but still holds water?","A sponge","A net","A basket","A sieve",0,"🧽"],
-["What belongs to you but other people use it more?","Your name","Your phone","Your shoes","Your room",0,"🏷️"],
-["What has cities but no houses, forests but no trees?","A map","A book","A globe","A photo",0,"🗺️"],
-["The more there is of me, the less you see. What am I?","Darkness","Light","Fog","Rain",0,"🌑"],
-["What can you catch but not throw?","A cold","A ball","A fish","A frisbee",0,"🤧"],
-["What has a head and a tail but no body?","A coin","A snake","A kite","A comet",0,"🪙"],
-["What has legs but does not walk?","A table","A dog","A bird","A horse",0,"🪑"],
-["What can fill a room but takes up no space?","Light","Water","Furniture","Smoke",0,"💡"],
-["What has words but never speaks?","A book","A radio","A person","A parrot",0,"📚"],
-["What runs but never walks?","A river","A child","A horse","A clock",0,"🏞️"],
-["What has a thumb and four fingers but is not alive?","A glove","A hand","A robot","A puppet",0,"🧤"],
-["What has a ring but no finger?","A telephone","A tree","A bell","A planet",0,"☎️"],
-["What can be broken without being touched?","A promise","A plate","A glass","A stick",0,"🤝"],
-["What has branches but no fruit, trunk or leaves?","A bank","A tree","A river","A road",0,"🏦"],
-["What has a spine but no bones?","A book","A fish","A person","A cactus",0,"📖"],
-["What has four wheels and flies?","A garbage truck","A bicycle","A train","A skateboard",0,"🚛"],
-["What comes once in a minute, twice in a moment, but never in a thousand years?","The letter M","The letter T","The number 1","The letter A",0,"🔤"],
-["What has ears but cannot hear?","Corn","A rabbit","A dog","A person",0,"🌽"],
-["What kind of coat is always wet when you put it on?","A coat of paint","A raincoat","A winter coat","A lab coat",0,"🎨"],
-["What can you hold without ever touching it?","Your breath","A cup","A rope","A book",0,"🌬️"],
-["What has a bottom at the top?","Your legs","A hat","A bottle","A mountain",0,"🦵"],
-["What has a bark but no bite?","A tree","A dog","A wolf","A seal",0,"🌳"],
-["What has a heart that does not beat?","An artichoke","A person","A bird","A rabbit",0,"🥬"],
-["What can be cracked, made, told and played?","A joke","A window","An egg","A drum",0,"😂"],
-["What gets bigger the more you take away?","A hole","A box","A pile","A shadow",0,"🕳️"],
-["What has 13 hearts but no other organs?","A deck of cards","A hospital","A robot","A family",0,"🃏"],
-["What is always coming but never arrives?","Tomorrow","Yesterday","Today","The past",0,"📅"],
-["What can run around a yard without moving?","A fence","A dog","A child","A wheel",0,"🏡"],
-["What has a tongue but cannot taste?","A shoe","A snake","A person","A lizard",0,"👟"],
-["What has a tail and a head, is brown, and has no legs?","A penny","A dog","A horse","A lizard",0,"🪙"],
-["What can you keep after giving it to someone?","Your word","A gift","A key","A letter",0,"💬"],
-["What has a face but no eyes, nose or mouth?","A coin","A mask","A person","A cat",0,"🪙"],
-["What goes through towns and over hills but never moves?","A road","A train","A river","A cloud",0,"🛣️"],
-["What has a roof but no walls and is full of stars?","The sky","A house","A tent","A cave",0,"🌌"],
-["What can be seen once in a year, twice in a week, and never in a day?","The letter E","The letter A","The number 2","The letter Y",0,"🔠"],
-["What is so fragile that saying its name breaks it?","Silence","Glass","Ice","A secret",0,"🤫"],
-["What has many needles but does not sew?","A pine tree","A sewing kit","A cactus","A porcupine",0,"🌲"],
-["What can fly without wings and cry without eyes?","A cloud","A bird","A plane","A kite",0,"☁️"],
-["What has a lock but no door?","Hair","A gate","A box","A room",0,"💇"]
+let Q=[
+{q:{en:"What has words but never speaks?",ur:"کس کے پاس الفاظ ہیں لیکن وہ بولتا نہیں؟",hi:"किसके पास शब्द हैं लेकिन बोलता नहीं?",ar:"ما الذي لديه كلمات ولا يتكلم؟",fr:"Qu'est-ce qui a des mots mais ne parle jamais?",es:"¿Qué tiene palabras pero nunca habla?",de:"Was hat Wörter, spricht aber nie?",tr:"Kelimeleri var ama hiç konuşmaz, nedir?",bn:"কার শব্দ আছে কিন্তু কথা বলে না?",fa:"چه چیزی کلمات دارد اما هرگز صحبت نمی‌کند؟"},o:{en:["Book","Dog","Fan","Car"],ur:["کتاب","کتا","پنکھا","گاڑی"],hi:["किताब","कुत्ता","पंखा","गाड़ी"],ar:["كتاب","كلب","مروحة","سيارة"],fr:["Livre","Chien","Ventilateur","Voiture"],es:["Libro","Perro","Ventilador","Coche"],de:["Buch","Hund","Ventilator","Auto"],tr:["Kitap","Köpek","Vantilatör","Araba"],bn:["বই","কুকুর","পাখা","গাড়ি"],fa:["کتاب","سگ","پنکه","ماشین"]},c:0},
+{q:{en:"What has a face and two hands but no arms?",ur:"کس کا چہرہ اور دو ہاتھ ہیں لیکن بازو نہیں؟",hi:"किसका चेहरा और दो हाथ हैं लेकिन भुजाएँ नहीं?",ar:"ما الذي له وجه ويدان بلا ذراعين؟",fr:"Qu'est-ce qui a un visage et deux mains mais pas de bras?",es:"¿Qué tiene cara y dos manos pero no brazos?",de:"Was hat ein Gesicht und zwei Hände, aber keine Arme?",tr:"Yüzü ve iki eli var ama kolu yok, nedir?",bn:"কার মুখ আর দুই হাত আছে কিন্তু বাহু নেই?",fa:"چه چیزی صورت و دو دست دارد اما بازو ندارد؟"},o:{en:["Clock","Chair","Man","Table"],ur:["گھڑی","کرسی","آدمی","میز"],hi:["घड़ी","कुर्सी","आदमी","मेज"],ar:["ساعة","كرسي","رجل","طاولة"],fr:["Horloge","Chaise","Homme","Table"],es:["Reloj","Silla","Hombre","Mesa"],de:["Uhr","Stuhl","Mann","Tisch"],tr:["Saat","Sandalye","Adam","Masa"],bn:["ঘড়ি","চেয়ার","মানুষ","টেবিল"],fa:["ساعت","صندلی","مرد","میز"]},c:0},
+{q:{en:"What runs but never walks?",ur:"کیا دوڑتا ہے لیکن چلتا نہیں؟",hi:"क्या दौड़ता है लेकिन चलता नहीं?",ar:"ما الذي يجري ولا يمشي أبدا؟",fr:"Qu'est-ce qui court mais ne marche jamais?",es:"¿Qué corre pero nunca camina?",de:"Was läuft, aber geht nie?",tr:"Koşar ama hiç yürümez, nedir?",bn:"কী দৌড়ায় কিন্তু হাঁটে না?",fa:"چه چیزی می‌دود اما هرگز راه نمی‌رود؟"},o:{en:["Car","Water","Dog","Bird"],ur:["گاڑی","پانی","کتا","پرندہ"],hi:["गाड़ी","पानी","कुत्ता","पक्षी"],ar:["سيارة","ماء","كلب","طائر"],fr:["Voiture","Eau","Chien","Oiseau"],es:["Coche","Agua","Perro","Pájaro"],de:["Auto","Wasser","Hund","Vogel"],tr:["Araba","Su","Köpek","Kuş"],bn:["গাড়ি","জল","কুকুর","পাখি"],fa:["ماشین","آب","سگ","پرنده"]},c:1},
+{q:{en:"What has a neck but no head?",ur:"کس کی گردن ہے لیکن سر نہیں؟",hi:"किसकी गर्दन है लेकिन सिर नहीं?",ar:"ما الذي له رقبة بلا رأس؟",fr:"Qu'est-ce qui a un cou mais pas de tête?",es:"¿Qué tiene cuello pero no cabeza?",de:"Was hat einen Hals, aber keinen Kopf?",tr:"Boynu var ama başı yok, nedir?",bn:"কার ঘাড় আছে কিন্তু মাথা নেই?",fa:"چه چیزی گردن دارد اما سر ندارد؟"},o:{en:["Man","Bottle","Shirt","Fan"],ur:["آدمی","بوتل","قمیض","پنکھا"],hi:["आदमी","बोतल","कमीज़","पंखा"],ar:["رجل","زجاجة","قميص","مروحة"],fr:["Homme","Bouteille","Chemise","Ventilateur"],es:["Hombre","Botella","Camisa","Ventilador"],de:["Mann","Flasche","Hemd","Ventilator"],tr:["Adam","Şişe","Gömlek","Vantilatör"],bn:["মানুষ","বোতল","শার্ট","পাখা"],fa:["مرد","بطری","پیراهن","پنکه"]},c:1},
+{q:{en:"What gets bigger the more you take away?",ur:"جتنا نکالو اتنا بڑا ہوتا ہے؟",hi:"जितना निकालो उतना बड़ा होता है?",ar:"ما الذي يكبر كلما أخذت منه؟",fr:"Qu'est-ce qui grandit plus on en enlève?",es:"¿Qué se hace más grande cuanto más le quitas?",de:"Was wird größer, je mehr man wegnimmt?",tr:"Ne kadar alırsan o kadar büyür, nedir?",bn:"যত নেবে তত বড় হবে?",fa:"هرچه بیشتر برداری بزرگ‌تر می‌شود؟"},o:{en:["Stone","Hole","Bag","Box"],ur:["پتھر","سوراخ","تھیلا","ڈبہ"],hi:["पत्थर","छेद","थैला","डिब्बा"],ar:["حجر","حفرة","حقيبة","صندوق"],fr:["Pierre","Trou","Sac","Boîte"],es:["Piedra","Agujero","Bolsa","Caja"],de:["Stein","Loch","Tasche","Kiste"],tr:["Taş","Delik","Çanta","Kutu"],bn:["পাথর","গর্ত","ব্যাগ","বাক্স"],fa:["سنگ","سوراخ","کیف","جعبه"]},c:1}
 ];
-const translations = {
-en:{start:"Start playing ▶",welcome:"Welcome to MINDORA!",desc:"Solve fun riddles, earn points and move from easy to harder levels. No maths — only brain games!",speak:"🔊 Speak",stop:"⏹ Stop voice",next:"Next ➜",correct:"✅ Correct! +10 points",wrong:"❌ Not quite. Correct answer: ",tip:"Correct answer = +10 points",question:"Question",easy:"EASY LEVEL",medium:"MEDIUM LEVEL",hard:"HARD LEVEL",done:"🎉 Game completed!"},
-ur:{start:"کھیل شروع کریں ▶",welcome:"MINDORA میں خوش آمدید!",desc:"مزے دار پہیلیاں حل کریں اور پوائنٹس حاصل کریں۔ ریاضی نہیں، صرف ذہنی کھیل!",speak:"🔊 سوال سنیں",stop:"⏹ آواز بند",next:"اگلا سوال ➜",correct:"✅ درست جواب! +10 پوائنٹس",wrong:"❌ درست جواب ہے: ",tip:"درست جواب = +10 پوائنٹس",question:"سوال",easy:"آسان مرحلہ",medium:"درمیانی مرحلہ",hard:"مشکل مرحلہ",done:"🎉 کھیل مکمل!"},
-hi:{start:"खेल शुरू करें ▶",welcome:"MINDORA में आपका स्वागत है!",desc:"मज़ेदार पहेलियाँ सुलझाएँ और अंक पाएँ। गणित नहीं, सिर्फ दिमागी खेल!",speak:"🔊 सुनें",stop:"⏹ आवाज़ बंद",next:"अगला ➜",correct:"✅ सही जवाब! +10 अंक",wrong:"❌ सही जवाब है: ",tip:"सही जवाब = +10 अंक",question:"सवाल",easy:"आसान स्तर",medium:"मध्यम स्तर",hard:"कठिन स्तर",done:"🎉 खेल पूरा हुआ!"},
-ar:{start:"ابدأ اللعب ▶",welcome:"مرحباً بك في MINDORA!",desc:"حل الألغاز الممتعة واجمع النقاط. بلا رياضيات، فقط ألعاب ذهنية!",speak:"🔊 استمع",stop:"⏹ إيقاف الصوت",next:"التالي ➜",correct:"✅ إجابة صحيحة! +10",wrong:"❌ الإجابة الصحيحة: ",tip:"الإجابة الصحيحة = 10 نقاط",question:"السؤال",easy:"سهل",medium:"متوسط",hard:"صعب",done:"🎉 اكتملت اللعبة!"},
-bn:{start:"খেলা শুরু ▶",welcome:"MINDORA-তে স্বাগতম!",desc:"মজার ধাঁধা সমাধান করুন, পয়েন্ট অর্জন করুন। গণিত নয়, শুধু বুদ্ধির খেলা!",speak:"🔊 শুনুন",stop:"⏹ শব্দ বন্ধ",next:"পরেরটি ➜",correct:"✅ সঠিক! +১০ পয়েন্ট",wrong:"❌ সঠিক উত্তর: ",tip:"সঠিক উত্তর = +১০ পয়েন্ট",question:"প্রশ্ন",easy:"সহজ",medium:"মাঝারি",hard:"কঠিন",done:"🎉 খেলা শেষ!"},
-ta:{start:"விளையாட்டைத் தொடங்கு ▶",welcome:"MINDORA-க்கு வரவேற்கிறோம்!",desc:"புதிர்களைத் தீர்த்து புள்ளிகள் பெறுங்கள். கணிதம் இல்லை; சிந்தனை விளையாட்டு!",speak:"🔊 கேளுங்கள்",stop:"⏹ ஒலியை நிறுத்து",next:"அடுத்து ➜",correct:"✅ சரி! +10",wrong:"❌ சரியான பதில்: ",tip:"சரியான பதில் = +10",question:"கேள்வி",easy:"எளிது",medium:"நடுத்தரம்",hard:"கடினம்",done:"🎉 விளையாட்டு முடிந்தது!"},
-te:{start:"ఆట ప్రారంభించండి ▶",welcome:"MINDORAకు స్వాగతం!",desc:"సరదా పొడుపుకథలు పరిష్కరించి పాయింట్లు పొందండి. గణితం లేదు!",speak:"🔊 వినండి",stop:"⏹ ఆపు",next:"తర్వాత ➜",correct:"✅ సరైనది! +10",wrong:"❌ సరైన సమాధానం: ",tip:"సరైన సమాధానం = +10",question:"ప్రశ్న",easy:"సులభం",medium:"మధ్యస్థం",hard:"కష్టం",done:"🎉 ఆట పూర్తయింది!"},
-id:{start:"Mulai bermain ▶",welcome:"Selamat datang di MINDORA!",desc:"Pecahkan teka-teki dan kumpulkan poin. Tanpa matematika, hanya permainan otak!",speak:"🔊 Dengarkan",stop:"⏹ Hentikan suara",next:"Berikutnya ➜",correct:"✅ Benar! +10 poin",wrong:"❌ Jawaban benar: ",tip:"Jawaban benar = +10 poin",question:"Pertanyaan",easy:"MUDAH",medium:"SEDANG",hard:"SULIT",done:"🎉 Permainan selesai!"},
-fr:{start:"Jouer ▶",welcome:"Bienvenue sur MINDORA !",desc:"Résolvez des énigmes amusantes. Pas de maths, seulement des jeux d'esprit !",speak:"🔊 Écouter",stop:"⏹ Arrêter",next:"Suivant ➜",correct:"✅ Correct ! +10",wrong:"❌ Bonne réponse : ",tip:"Bonne réponse = +10",question:"Question",easy:"FACILE",medium:"MOYEN",hard:"DIFFICILE",done:"🎉 Partie terminée !"},
-es:{start:"Jugar ▶",welcome:"¡Bienvenido a MINDORA!",desc:"Resuelve acertijos divertidos. Sin matemáticas, ¡solo juegos mentales!",speak:"🔊 Escuchar",stop:"⏹ Detener voz",next:"Siguiente ➜",correct:"✅ ¡Correcto! +10",wrong:"❌ Respuesta correcta: ",tip:"Respuesta correcta = +10",question:"Pregunta",easy:"FÁCIL",medium:"MEDIO",hard:"DIFÍCIL",done:"🎉 ¡Juego terminado!"}
-};
-let index=0,score=0,answered=false,lang="en";
-const $=id=>document.getElementById(id);
-function tr(k){return (translations[lang]||translations.en)[k]||translations.en[k]||k}
-function renderLabels(){ $("startBtn").textContent=tr("start");$("welcomeTitle").textContent=tr("welcome");$("welcomeText").textContent=tr("desc");$("speakBtn").textContent=tr("speak");$("stopBtn").textContent=tr("stop");$("nextBtn").textContent=tr("next");$("tip").textContent=tr("tip");document.documentElement.dir=lang==="ur"||lang==="ar"?"rtl":"ltr";}
-function level(){return index<15?tr("easy"):index<35?tr("medium"):tr("hard")}
-function render(){
- if(index>=riddles.length){$("game").classList.add("hidden");$("welcome").classList.remove("hidden");$("welcomeTitle").textContent=tr("done");$("welcomeText").textContent=`⭐ ${score} / ${riddles.length*10}`;$("startBtn").textContent="Play again ↻";return}
- const r=riddles[index];answered=false;$("qCount").textContent=`${tr("question")} ${index+1} / ${riddles.length}`;$("score").textContent="⭐ "+score;$("bar").style.width=(index/riddles.length*100)+"%";$("art").textContent=r[6];$("level").textContent=level();$("question").textContent=r[0];$("feedback").textContent="";$("nextBtn").disabled=true;$("done").textContent="";
- $("answers").innerHTML="";
- for(let i=0;i<4;i++){let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+r[i+1];b.onclick=()=>choose(i,b);$("answers").appendChild(b)}
-}
-function choose(n,btn){if(answered)return;answered=true;let r=riddles[index];[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===r[5])b.classList.add("good");else if(i===n)b.classList.add("bad")});if(n===r[5]){score+=10;$("feedback").textContent=tr("correct")}else{$("feedback").textContent=tr("wrong")+r[r[5]+1]}$("score").textContent="⭐ "+score;$("nextBtn").disabled=false}
-function speak(){let text=riddles[index][0];if(!("speechSynthesis" in window)){alert("Text-to-speech is not supported in this browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);let voices=speechSynthesis.getVoices();let map={en:"en",ur:"ur",hi:"hi",ar:"ar",bn:"bn",ta:"ta",te:"te",id:"id",fr:"fr",es:"es"};let v=voices.find(x=>x.lang.toLowerCase().startsWith(map[lang]));if(v)u.voice=v;u.lang=map[lang];speechSynthesis.speak(u)}
-$("startBtn").onclick=()=>{index=0;score=0;$("welcome").classList.add("hidden");$("game").classList.remove("hidden");render()};
-$("nextBtn").onclick=()=>{index++;render()};
-$("speakBtn").onclick=speak;$("stopBtn").onclick=()=>speechSynthesis.cancel();
-$("lang").onchange=e=>{lang=e.target.value;renderLabels();if(!$("game").classList.contains("hidden"))render()};
-renderLabels();
-</script>
-</body></html>
+let i=0,score=0,answered=false,order=[0,1,2,3];
+function shuffle(a){for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+function show(){let L=document.getElementById('lang').value;let q=Q[i];answered=false;order=shuffle([0,1,2,3]);document.getElementById('qq').innerText=(i+1)+". "+q.q[L];let h="";let letters=["A","B","C","D"];order.forEach((oi,idx)=>{h+='<button class="opt" onclick="check('+idx+')">'+letters[idx]+". "+q.o[L][oi]+'</button>';});document.getElementById('opts').innerHTML=h;}
+function check(idx){if(answered)return;answered=true;let L=document.getElementById('lang').value;let q=Q[i];if(order[idx]===q.c){score+=10;alert("✅ Correct! صحیح!");}else{alert("❌ Wrong! غلط! Correct = "+q.o[L][q.c]);}document.getElementById('score').innerText="Score: "+score;}
+function nextQ(){i=(i+1)%Q.length;show();}
+function speak(){let L=document.getElementById('lang').value;let map={en:'en-US',ur:'ur-PK',hi:'hi-IN',ar:'ar-SA',fr:'fr-FR',es:'es-ES',de:'de-DE',tr:'tr-TR',bn:'bn-BD',fa:'fa-IR'};let u=new SpeechSynthesisUtterance(Q[i].q[L]);u.lang=map[L];speechSynthesis.speak(u);}
+show();
+</script></body></html>
