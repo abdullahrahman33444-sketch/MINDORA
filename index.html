@@ -19,8 +19,7 @@ q.push({en:"What has words but never speaks?",ur:"کس میں الفاظ ہیں 
 {en:"What goes up when rain comes down?",ur:"بارش نیچے آتی ہے تو کیا اوپر جاتا ہے؟",ru:"Barish Neeche Aati Hai To Kya Upar Jata Hai?",a:["Umbrella / چھتری / Chhatri","Water / پانی / Pani","Cloud / بادل / Badal","River / دریا / Darya"],correct:0,pic:"lion_3d_021.png"},
 {en:"What has ears but cannot hear?",ur:"کس کے کان ہیں مگر سن نہیں سکتا؟",ru:"Kis Ke Kaan Hain Magar Sun Nahi Sakta?",a:["Corn / مکئی / Makai","Rabbit / خرگوش / Khargosh","Dog / کتا / Kutta","Elephant / ہاتھی / Hathi"],correct:0,pic:"buffalo_3d_022.png"},
 {en:"What can you catch but not throw?",ur:"کیا پکڑ سکتے ہو مگر پھینک نہیں سکتے؟",ru:"Kya Pakar Sakte Ho Magar Phenk Nahi Sakte?",a:["Cold / زکام / Zukam","Ball / گیند / Gaind","Stone / پتھر / Pathar","Apple / سیب / Seb"],correct:0,pic:"goat_3d_023.png"},
-{en:"What has many needles but cannot sew?",ur:"کس کے بہت سے کانٹے ہیں مگر سلائی نہیں کر سکتا؟",ru:"Kis Ke Bohat Se Kaante Hain Magar Silai Nahi Kar Sakta?",a:["Pine Tree / صنوبر / Sanobar","Tailor / درزی / Darzi","Fish / مچھلی / Machli","Bird / پرندہ / Parinda"],correct:0,pic:"elephant_3d_024.png"},
-{en:"What can fill a room without taking space?",ur:"کیا کمرہ بھر سکتا ہے مگر جگہ نہیں لیتا؟",ru:"Kya Kamra Bhar Sakta Hai Magar Jagah Nahi Leta?",a:["Light / روشنی / Roshni","Chair / کرسی / Kursi","Table / میز / Maiz","Bed / بستر / Bistar"],correct:0,pic:"peacock_3d_025.png"},
+{en:"What has many needles but cannot sew?",ur:"کس کے بہت سے کانٹے ہیں مگر سلائی نہیں کر سکتا؟",ru:"Kis Ke Bohat Se Kaante Hain Magar Silai Nahi Kar Sakta?",a:["Pine Tree / صنوبر / Sanobar","Tailor / درزی / Darzi","Fish / مچھلی / Machli","Bird / پرندہ / Parinda"],correct:0,pic:"elephant_3d_024.png"},{en:"What can fill a room without taking space?",ur:"کیا کمرہ بھر سکتا ہے مگر جگہ نہیں لیتا؟",ru:"Kya Kamra Bhar Sakta Hai Magar Jagah Nahi Leta?",a:["Light / روشنی / Roshni","Chair / کرسی / Kursi","Table / میز / Maiz","Bed / بستر / Bistar"],correct:0,pic:"peacock_3d_025.png"},
 {en:"What is always in front of you but cannot be seen?",ur:"کیا ہمیشہ سامنے ہے مگر نظر نہیں آتا؟",ru:"Kya Hamesha Samne Hai Magar Nazar Nahi Aata?",a:["Future / مستقبل / Mustaqbil","Past / ماضی / Maazi","Wall / دیوار / Dewar","Shadow / سایہ / Saya"],correct:0,pic:"horse_3d_026.png"},
 {en:"What gets bigger the more you take away?",ur:"کس میں سے جتنا نکالو وہ اتنی بڑی ہوتی ہے؟",ru:"Kis Mein Se Jitna Nikalo Wo Utni Bari Hoti Hai?",a:["Hole / سوراخ / Surakh","Box / ڈبہ / Dabba","Bag / بیگ / Bag","Bottle / بوتل / Bottle"],correct:0,pic:"tiger_3d_027.png"},
 {en:"What has a tongue but cannot talk?",ur:"کس کی زبان ہے مگر بول نہیں سکتا؟",ru:"Kis Ki Zuban Hai Magar Bol Nahi Sakta?",a:["Shoe / جوتا / Joota","Man / آدمی / Aadmi","Parrot / طوطا / Tota","Baby / بچہ / Bacha"],correct:0,pic:"deer_3d_028.png"},
@@ -550,3 +549,8 @@ function check(n,btn){if(answered)return;answered=true;let c=q[i];let all=docume
 function nextQ(){if(!answered){alert('Pehle Jawab Do!');return;}i++;if(i>=q.length){alert('Mubarak! 500 Khatam! Score: '+score+' Coins: '+coins);i=0;score=0;coins=0;}show();}
 show();
 </script></body></html>
+{en:"What has a face and two hands but no arms?",ur:"کس کا چہرہ اور دو ہاتھ ہیں مگر بازو نہیں؟",ru:"Kis Ka Chehra Aur Do Haath Hain Magar Bazu Nahi?",a:["Clock / گھڑی / Ghari","Man / آدمی / Aadmi","Monkey / بندر / Bandar","Robot / روبوٹ / Robot"],correct:0,pic:"parrot_3d_500.png"}
+
+);
+
+let i=0,score=0,coins=0,answered=false;
