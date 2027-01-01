@@ -1,5 +1,11 @@
-q.push(
-{en:"What has words but never speaks?",ur:"کس میں الفاظ ہیں مگر بولتا نہیں؟",ru:"Kis Mein Alfaaz Hain Magar Bolta Nahi?",a:["Book / کتاب / Kitaab","Man / آدمی / Aadmi","Radio / ریڈیو / Radio","Bird / پرندہ / Parinda"],correct:0,pic:"lion_3d_011.png"},
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINDORA</title>
+<style>body{font-family:sans-serif;background:#111;color:#fff;text-align:center;padding:20px}button{display:block;width:90%;max-width:400px;margin:10px auto;padding:15px;font-size:18px;border-radius:12px;border:0;background:#ffcc00}</style>
+</head><body>
+<h1>MINDORA 🧠</h1><h3 id="score">Score: 0</h3><h2 id="qq"></h2><div id="opts"></div><button onclick="nextQ()">Next ➡️</button>
+<script>let q=[]
+q.push({en:"What has words but never speaks?",ur:"کس میں الفاظ ہیں مگر بولتا نہیں؟",ru:"Kis Mein Alfaaz Hain Magar Bolta Nahi?",a:["Book / کتاب / Kitaab","Man / آدمی / Aadmi","Radio / ریڈیو / Radio","Bird / پرندہ / Parinda"],correct:0,pic:"lion_3d_011.png"},
 {en:"What has a ring but no finger?",ur:"کس میں انگوٹھی ہے مگر انگلی نہیں؟",ru:"Kis Mein Angoothi Hai Magar Ungli Nahi?",a:["Telephone / ٹیلی فون / Telephone","Hand / ہاتھ / Haath","Person / شخص / Shakhs","Glove / دستانہ / Dastana"],correct:0,pic:"buffalo_3d_012.png"},
 {en:"What has cities but no houses?",ur:"کس میں شہر ہیں مگر گھر نہیں؟",ru:"Kis Mein Shehar Hain Magar Ghar Nahi?",a:["Map / نقشہ / Naqsha","Book / کتاب / Kitaab","Road / سڑک / Sarak","Garden / باغ / Bagh"],correct:0,pic:"goat_3d_013.png"},
 {en:"What breaks without being touched?",ur:"کیا بغیر چھوئے ٹوٹ جاتا ہے؟",ru:"Kya Baghair Chhuye Toot Jata Hai?",a:["Promise / وعدہ / Wada","Glass / شیشہ / Sheesha","Stone / پتھر / Pathar","Wood / لکڑی / Lakri"],correct:0,pic:"elephant_3d_014.png"},
@@ -500,3 +506,8 @@ q.push(
 {en:"What has no life but grows?",ur:"کس میں جان نہیں مگر وہ بڑھتا ہے؟",ru:"Kis Mein Jaan Nahi Magar Wo Barhta Hai?",a:["Crystal / قلمی پتھر / Qalmi Pathar","Dog / کتا / Kutta","Bird / پرندہ / Parinda","Fish / مچھلی / Machli"],correct:0,pic:"elephant_3d_499.png"},
 {en:"What can be measured but has no length?",ur:"کیا ناپا جا سکتا ہے مگر لمبائی نہیں؟",ru:"Kya Napa Ja Sakta Hai Magar Lambai Nahi?",a:["Temperature / درجہ حرارت / Darja Hararat","Table / میز / Maiz","Road / سڑک / Sarak","Box / ڈبہ / Dabba"],correct:0,pic:"peacock_3d_500.png"}
 );
+let i=0,sc=0;
+function show(){let x=q[i];document.getElementById('qq').innerText=(i+1)+". "+x.en+"\n"+x.ur;let d=document.getElementById('opts');d.innerHTML='';x.a.forEach((op,idx)=>{let b=document.createElement('button');b.innerText=op;b.onclick=()=>{if(idx==x.correct){sc++;alert('Sahi Jawab! ✅')}else{alert('Ghalat! ❌ Sahi: '+x.a[x.correct])}document.getElementById('score').innerText='Score: '+sc};d.appendChild(b)})}
+function nextQ(){i++;if(i>=q.length){alert('Game Khatam! Score: '+sc);i=0;sc=0}show()}
+show();
+</script></body></html>
