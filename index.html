@@ -542,15 +542,8 @@ q.push({en:"What has words but never speaks?",ur:"کس میں الفاظ ہیں 
 {en:"What has many rings but no fingers?",ur:"کس کے بہت سے حلقے ہیں مگر انگلیاں نہیں؟",ru:"Kis Ke Bohat Se Halqay Hain Magar Ungliyan Nahi?",a:["Tree / درخت / Darakht","Hand / ہاتھ / Haath","Glove / دستانہ / Dastana","Person / انسان / Insaan"],correct:0,pic:"deer_3d_498.png"},
 {en:"What has a golden head and tail but no body?",ur:"کس کا سنہری سر اور دم ہے مگر جسم نہیں؟",ru:"Kis Ka Sunehri Sar Aur Dum Hai Magar Jism Nahi?",a:["Coin / سکہ / Sikka","Fish / مچھلی / Machli","Bird / پرندہ / Parinda","Snake / سانپ / Saanp"],correct:0,pic:"monkey_3d_499.png"},
 {en:"What has a face and two hands but no arms?",ur:"کس کا چہرہ اور دو ہاتھ ہیں مگر بازو نہیں؟",ru:"Kis Ka Chehra Aur Do Haath Hain Magar Bazu Nahi?",a:["Clock / گھڑی / Ghari","Man / آدمی / Aadmi","Monkey / بندر / Bandar","Robot / روبوٹ / Robot"],correct:0,pic:"parrot_3d_500.png"}
-let i=0,score=0,coins=0,answered=false;
-function speak(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='ur-PK';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
-function show(){answered=false;let c=q[i];document.getElementById('qq').innerHTML=c.en+'<br>'+c.ur+'<br>'+c.ru+'<br><button onclick="speak(\''+c.ru+'\')">🔊 Bol Kar Suno</button>';let letters=['A','B','C','D'];let h='';c.a.forEach((x,n)=>{h+='<button id="btn'+n+'" onclick="check('+n+',this)">'+letters[n]+'. '+x+'</button>'});document.getElementById('opts').innerHTML=h;document.getElementById('score').innerText='Score: '+score+' | Coins: '+coins+' | Question: '+(i+1)+'/'+q.length;}
-function check(n,btn){if(answered)return;answered=true;let c=q[i];let all=document.querySelectorAll('#opts button');if(n==c.correct){score++;coins+=10;btn.style.background='green';btn.style.color='white';}else{btn.style.background='red';btn.style.color='white';all[c.correct].style.background='green';all[c.correct].style.color='white';}document.getElementById('score').innerText='Score: '+score+' | Coins: '+coins+' | Question: '+(i+1)+'/'+q.length;}
-function nextQ(){if(!answered){alert('Pehle Jawab Do!');return;}i++;if(i>=q.length){alert('Mubarak! 500 Khatam! Score: '+score+' Coins: '+coins);i=0;score=0;coins=0;}show();}
-show();
-</script></body></html>
-{en:"What has a face and two hands but no arms?",ur:"کس کا چہرہ اور دو ہاتھ ہیں مگر بازو نہیں؟",ru:"Kis Ka Chehra Aur Do Haath Hain Magar Bazu Nahi?",a:["Clock / گھڑی / Ghari","Man / آدمی / Aadmi","Monkey / بندر / Bandar","Robot / روبوٹ / Robot"],correct:0,pic:"parrot_3d_500.png"}
-
+};pic:"parrot_3d_500.png"}
 );
 
 let i=0,score=0,coins=0,answered=false;
+
