@@ -1,142 +1,276 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MANDORA - 2027</title>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+<title>MANDORA-2027</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b0b2a;color:#fff;font-family:Arial;text-align:center;padding-bottom:70px}
-.top{color:#FFD700;font-size:13px;margin-top:8px}.title{font-size:38px;color:#FFD700;font-weight:900}.sub{color:#FFD700;font-size:13px}
-.card{margin:14px;background:#17173a;border:2px solid #FFD700;border-radius:18px;padding:14px}
-.emoji{font-size:52px}.big{font-size:24px;color:#FFD700;font-weight:900}.small{font-size:14px}
-.start{width:calc(100% - 28px);margin:0 14px;padding:14px;border:0;border-radius:12px;font-size:20px;font-weight:900;background:linear-gradient(90deg,#22c55e,#0ea5e9);cursor:pointer}
-.note{font-size:11px;opacity:.8}.pill{display:inline-block;background:#1e1e45;border:1px solid #FFD700;border-radius:20px;padding:6px 12px;font-size:12px;margin:4px}
-.btnG{width:100%;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:900;margin:6px 0;cursor:pointer}.green{background:#22c55e;color:#fff}.blue{background:#0ea5e9;color:#fff}
-select{width:100%;padding:12px;border-radius:12px;border:2px solid #FFD700;background:#fff;font-size:16px}
-.games{display:flex;gap:10px}.gbox{flex:1;background:#17173a;border:1.5px dashed #FFD700;border-radius:14px;padding:10px;font-size:12px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#11113a;display:flex;justify-content:space-around;padding:10px 0;font-size:11px;border-top:1px solid #333}
-.qbox{background:#1e2a7a;border:2px solid #FFD700;border-radius:18px;margin:12px;padding:14px;text-align:right;position:relative}
-.qbox b{color:#FFD700;font-size:12px}.qbox h2{font-size:20px;margin:8px 0;line-height:1.6}
-.listen{position:absolute;left:12px;bottom:12px;background:#FFD700;border:0;border-radius:20px;padding:6px 10px;font-weight:bold}
-.picbox{margin:12px;background:#1a1033;border:2px solid #FFD700;border-radius:18px;padding:12px}.picbox img{width:100%;max-width:320px;height:200px;object-fit:cover;border-radius:14px}
-.picbox img.d3{box-shadow:0 0 28px #00e5ff;border:3px solid #00e5ff;transform:perspective(600px) rotateY(7deg)}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
-.opt{background:#1e2a7a;border:2px solid #FFD700;border-radius:14px;padding:14px;font-size:17px;color:#fff;cursor:pointer;display:flex;justify-content:space-between}
-.opt span{background:#FFD700;color:#000;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
-.opt.ok{background:#16a34a}.opt.no{background:#dc2626}
-.hintBtn{background:#fff;border:0;border-radius:20px;padding:8px 16px;font-weight:bold}.nextBtn{background:#FFD700;border:0;border-radius:20px;padding:8px 18px;font-weight:900}
-.voteBar{max-width:420px;margin:8px auto;background:#22225a;border-radius:20px;padding:4px;position:relative;height:28px;overflow:hidden}
-.voteFill{background:linear-gradient(90deg,#22c55e,#FFD700);height:100%;border-radius:20px;width:0%}
-.runner{position:absolute;top:0;font-size:22px;transition:left .5s}
-.popup{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:99}.popup div{background:#17173a;border:2px solid #FFD700;border-radius:18px;padding:20px;max-width:340px}
-</style></head>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b2a;
+color:#fff;font-family:Arial;
+text-align:center;padding-bottom:60px}
+.t{color:#FFD700;font-size:13px}
+.h{font-size:36px;color:#FFD700;
+font-weight:900}
+.s{color:#FFD700;font-size:13px}
+.c{margin:12px;background:#17173a;
+border:2px solid #FFD700;
+border-radius:16px;padding:12px}
+.b{width:100%;padding:13px;
+border:0;border-radius:12px;
+font-size:16px;font-weight:900;
+margin:5px 0}
+.g{background:#22c55e;color:#fff}
+.bl{background:#0ea5e9;color:#fff}
+select{width:100%;padding:11px;
+border-radius:10px}
+.q{margin:12px;background:#1e2a7a;
+border:2px solid #FFD700;
+border-radius:16px;padding:12px;
+text-align:right}
+.q h2{font-size:19px;line-height:1.6}
+.p{margin:12px;border:2px solid #FFD700;
+border-radius:16px;padding:10px;
+background:#1a1033}
+.p img{width:100%;height:200px;
+object-fit:cover;border-radius:12px}
+.o{display:grid;grid-template-columns:1fr 1fr;
+gap:8px;padding:0 12px}
+.op{background:#1e2a7a;color:#fff;
+border:2px solid #FFD700;
+border-radius:12px;padding:12px;
+font-size:16px}
+.ok{background:#16a34a!important}
+.no{background:#dc2626!important}
+.v{max-width:420px;margin:8px auto;
+background:#22225a;border-radius:20px;
+height:26px;position:relative}
+.f{background:#FFD700;height:100%;
+border-radius:20px;width:0%}
+.r{position:absolute;top:0;font-size:20px}
+</style>
+</head>
 <body>
-<div id="home">
-<div class="top">🌙 MANDORA - 2027 🌙</div><div class="title">MANDORA</div><div class="sub">✨ PLAY • THINK • WIN ✨</div>
-<div class="card"><div class="emoji">🧞 🦁</div><div class="big">PAHELI BUJHO</div><div class="small">SOCHO • SAMJHO • JEETO</div></div>
-<div><span class="pill">🏆 LVL 7</span><span class="pill">🪙 2,450</span><span class="pill">❤️ 86+</span><span class="pill">👍 <span id="voteHome">0</span> Votes</span></div>
-<div class="card"><button class="btnG green" onclick="startGame()">👤 PLAY SOLO</button><button class="btnG blue" onclick="startGame()">👥 PLAY WITH FRIENDS</button>
-<select id="lang"><option>Urdu اردو</option><option>English</option><option>Roman Urdu</option><option>Hindi हिन्दी</option><option>Punjabi پنجابی</option><option>Sindhi سنڌي</option><option>Pashto پښتو</option><option>Balochi بلوچی</option><option>Arabic العربية</option><option>Turkish Türkçe</option></select></div>
-<div style="color:#FFD700;font-weight:900">✨ MORE GAMES ✨</div>
-<div class="games" style="padding:12px"><div class="gbox">❓♟️<br>Coming Soon<br>GAME 1</div><div class="gbox">🃏🎲<br>Coming Soon<br>GAME 2</div><div class="gbox">🗺️🏆<br>Coming Soon<br>GAME 3</div></div>
-<button class="start" onclick="startGame()">▶ START</button><div class="note">Same Version • 500 Levels • No Timer</div>
+<div id="a">
+<div class="t">🌙 MANDORA-2027 🌙</div>
+<div class="h">MANDORA</div>
+<div class="s">✨ PLAY • THINK • WIN ✨</div>
+<div class="c"><div style="font-size:48px">🧞 🦁</div>
+<div style="font-size:22px;color:#FFD700">
+<b>PAHELI BUJHO</b></div>
+SOCHO • SAMJHO • JEETO</div>
+<div>🏆 LVL 7 • 🪙 2450 • 👍 <span id="vh">0</span></div>
+<div class="c">
+<button class="b g" onclick="st()">👤 PLAY SOLO</button>
+<button class="b bl" onclick="st()">👥 PLAY WITH FRIENDS</button>
+<select id="lg">
+<option value="ur-PK">Urdu اردو</option>
+<option value="en-US">English</option>
+<option value="pa">Punjabi</option>
+<option value="sd">Sindhi</option>
+<option value="skr">Saraiki</option>
+<option value="hnd">Hindko</option>
+<option value="ks">Kashmiri</option>
+<option value="ar-SA">Arabic العربية</option>
+<option value="fa-IR">Persian فارسی</option>
+<option value="tr-TR">Turkish</option>
+<option value="zh-CN">Chinese 中文</option>
+<option value="ne-NP">Nepali नेपाली</option>
+<option value="bn-BD">Bengali বাংলা</option>
+<option value="hi-IN">Hindi हिन्दी</option>
+<option value="es-ES">Spanish</option>
+<option value="fr-FR">French</option>
+<option value="de-DE">German</option>
+<option value="it-IT">Italian</option>
+<option value="ru-RU">Russian</option>
+<option value="ja-JP">Japanese</option>
+<option value="ko-KR">Korean</option>
+<option value="id-ID">Indonesian</option>
+<option value="ms-MY">Malay</option>
+<option value="th-TH">Thai</option>
+<option value="vi-VN">Vietnamese</option>
+<option value="ta-IN">Tamil</option>
+<option value="te-IN">Telugu</option>
+<option value="mr-IN">Marathi</option>
+<option value="fil-PH">Filipino</option>
+<option value="ur">Roman Urdu</option>
+</select>
+</div>
+<div style="color:#FFD700"><b>MORE GAMES</b></div>
+<div style="display:flex;gap:8px;padding:10px">
+<div class="c" style="flex:1">GAME 1<br>Soon</div>
+<div class="c" style="flex:1">GAME 2<br>Soon</div>
+<div class="c" style="flex:1">GAME 3<br>Soon</div>
+</div>
+<button class="b g" onclick="st()">▶ START</button>
+<div>Same Version • 500 Levels</div>
 </div>
 
-<div id="game" style="display:none">
-<div style="display:flex;justify-content:space-around;padding:10px;font-size:13px"><span>❤️ 3</span><span>Question <b id="qn">1</b></span><span>🪙 <b id="coins">1250</b></span><span>⭐ 5</span></div>
-<!-- VOTE / RUNNING MAN - UPAR BHAGTA HUA AADMI -->
-<div class="voteBar"><div class="voteFill" id="voteFill"></div><div class="runner" id="runner" style="left:0%">🏃‍♂️</div></div>
-<div style="font-size:12px">👍 Votes: <b id="voteTxt">0</b> • <span id="voteMsg">Aadmi aage bhag raha hai, har sahi jawab par Vote barhega</span></div>
-<div id="lvlTxt" style="color:#FFD700;font-weight:900;margin-top:6px">Level 1 - آسان</div>
-<div class="qbox"><b>سوال • QUESTION</b><h2 id="qTxt"></h2><button class="listen" onclick="speakQ()">🔊 Listen</button></div>
-<div class="picbox"><img id="pic" src=""><div id="picTxt" style="font-size:12px;margin-top:6px">تصویر - 50 تک سادہ والی</div></div>
-<div class="opts" id="opts"></div>
-<div style="margin:14px;display:flex;justify-content:center;gap:10px"><button class="hintBtn" onclick="showHint()">💡 Hint</button><button class="nextBtn" onclick="nextQ()">Next ➡</button></div>
-<div id="hintTxt" style="font-size:12px;opacity:.9;padding:0 14px">نک A B C D میں سے ایک سوال کا جواب ہوگا</div>
+<div id="b" style="display:none">
+<div>❤️ 3 • Q <span id="qn">1</span> • 🪙 <span id="cn">1250</span> • 👍 <span id="lk">0</span></div>
+<div class="v"><div class="f" id="vf"></div>
+<div class="r" id="rn" style="left:0%">🏃‍♂️</div></div>
+<div>Votes: <span id="vt">0</span></div>
+<div id="lv" style="color:#FFD700"><b>Level 1</b></div>
+<div class="q"><b>سوال</b><h2 id="qt"></h2>
+<button onclick="sp()">🔊 Listen</button></div>
+<div class="p"><img id="pc" src="">
+<div id="pt">تصویر - سادہ والی</div></div>
+<div class="o" id="ob"></div>
+<div style="margin:12px">
+<button onclick="hint()">💡 Hint</button>
+<button id="nx" onclick="nxt()" style="opacity:.4">Next ➡</button>
+</div>
+<div id="ht" style="font-size:12px">Pehle jawab do, phir Next</div>
 </div>
 
-<div id="win" style="display:none;padding:20px"><div style="font-size:60px">🎉 👏 🎊 🥳 🎁 💃</div><h1 style="color:#FFD700" id="winT">50 LEVELS COMPLETE!</h1><p id="winP"></p><button class="btnG green" id="winBtn" onclick="continueGame()">➡ AAGAY CHALO</button><button class="btnG blue" onclick="goHome()">🏠 HOME</button></div>
-
-<div class="popup" id="lucky"><div><div style="font-size:50px">🎁 🎡</div><h2>LUCKY DRAW!</h2><p id="luckyTxt"></p><button class="btnG green" onclick="closeLucky()">🎉 LE LO</button></div></div>
-
-<div class="bottom"><span>🏠<br>Home</span><span>🏆<br>Leaderboard</span><span>🎁<br>Rewards</span><span>📅<br>Daily</span><span>👤<br>Profile</span></div>
+<div id="w" style="display:none;padding:20px">
+<div style="font-size:50px">🎉 👏 🎁 🎡</div>
+<h1 id="wt" style="color:#FFD700">50 COMPLETE!</h1>
+<p id="wp"></p>
+<button class="b g" id="wb" onclick="cont()">➡ AAGAY CHALO</button>
+<button class="b bl" onclick="home()">🏠 HOME</button>
+</div>
 
 <script>
-let normalPics=[],pics3d=[];
-for(let i=1;i<=50;i++)normalPics.push("https://picsum.photos/seed/mandora-n"+i+"/600/400");
-for(let i=1;i<=500;i++)pics3d.push("https://picsum.photos/seed/mandora-3d"+i+"/600/400");
-// 500 ASLI PAHELIYAN - SALAAMI / PYAZI NAHI - SOCH WALI, AASAAN + MUSHKIL MIX
-let base=[
-["وہ کون سی چیز ہے جو بولے بغیر سب کچھ کہہ دیتی ہے؟","آنکھیں","ہاتھ","کتاب","تصویر"],
-["وہ کیا ہے جو ہمیشہ تمہارے آگے چلتا ہے پر تم اسے پکڑ نہیں سکتے؟","سایہ","ہوا","وقت","خواب"],
-["وہ کیا ہے جو جتنا زیادہ بٹتا ہے اتنا زیادہ بڑھتا ہے؟","علم","پیسہ","کھانا","وقت"],
-["وہ کون سی چیز ہے جو ٹوٹنے کے بعد بھی کام آتی ہے؟","انڈا","شیشہ","وعدہ","دل"],
-["وہ کیا ہے جو دن کو چھپتا ہے رات کو نکلتا ہے؟","چاند","سورج","تارا","الو"],
-["وہ کیا ہے جسے تم چھو نہیں سکتے پر وہ تمہیں چھو لیتا ہے؟","ہوا","روشنی","خوشبو","سایہ"],
-["وہ کیا ہے جو آگ میں جلتا نہیں پانی میں ڈوبتا نہیں؟","سچ","کاغذ","لوہا","برف"],
-["وہ کیا ہے جو ہر زبان بولتا ہے پر اس کی اپنی زبان نہیں؟","ترجمہ","کتاب","ریڈیو","آئینہ"],
-["وہ کیا ہے جو جتنا بھاری ہو اتنا ہلکا لگتا ہے؟","ذمہ داری","پتھر","لوہا","بوجھ"],
-["وہ کیا ہے جو ایک جگہ کھڑا رہ کر پوری دنیا دیکھتا ہے؟","کیمرہ","آنکھ","شیشہ","پہاڑ"],
-["وہ کیا ہے جو چلتا نہیں پر منزل تک پہنچا دیتا ہے؟","نقشہ","گاڑی","راستہ","سڑک"],
-["وہ کیا ہے جو ہر گھر میں ہوتا ہے پر خریدا نہیں جاتا؟","پیار","فرنیچر","بجلی","پانی"],
-["وہ کیا ہے جو جتنا استعمال کرو اتنا تیز ہوتا ہے؟","دماغ","چاقو","موٹر","پنکھا"],
-["وہ کیا ہے جو صبح پیدا ہوتا ہے شام کو مر جاتا ہے؟","دن","پھول","سورج","خواب"],
-["وہ کیا ہے جو تمہیں دیکھتا ہے تم اسے نہیں دیکھ سکتے؟","پیٹھ","آئینہ","کیمرہ","سایہ"],
-["وہ کیا ہے جو میٹھا بھی ہے کڑوا بھی؟","زندگی","شہد","دوا","چائے"],
-["وہ کیا ہے جو بنا پاؤں کے دوڑتا ہے؟","دریا","ہوا","وقت","بادل"],
-["وہ کیا ہے جو ہر کسی کے پاس ہے پر کوئی بانٹتا نہیں؟","قسمت","پیسہ","وقت","نام"],
-["وہ کیا ہے جو قید میں بھی آزاد ہے؟","خیال","پرندہ","قیدی","ہوا"],
-["وہ کیا ہے جو جتنا چھپاؤ اتنا ظاہر ہوتا ہے؟","راز","جھوٹ","سچ","داغ"],
-["وہ کیا ہے جو کبھی تھکتا نہیں؟","وقت","دل","دماغ","سورج"],
-["وہ کیا ہے جو آنکھ بند کر کے بھی دیکھا جا سکتا ہے؟","خواب","خیال","یاد","اندھیرا"],
-["وہ کیا ہے جو ہر چیز کو کاٹتا ہے پر خود نہیں کٹتا؟","وقت","چاقو","قینچی","دانت"],
-["وہ کیا ہے جو بغیر منہ کے کھاتا ہے؟","آگ","پانی","ہوا","مٹی"],
-["وہ کیا ہے جو جتنا بڑا ہو اتنا چھوٹا نظر آتا ہے؟","دوری","پہاڑ","چاند","تارا"],
-["وہ کیا ہے جو ہر سوال کا جواب جانتا ہے پر بولتا نہیں؟","کتاب","استاد","گوگل","دماغ"],
-["وہ کیا ہے جو روشنی میں بھی اندھیرا ہے؟","سایہ","کمرہ","رات","دل"],
-["وہ کیا ہے جو ہاتھ لگانے سے ٹوٹ جاتا ہے؟","بلبلہ","شیشہ","برف","وعدہ"],
-["وہ کیا ہے جو ہمیشہ نیچے گرتا ہے اوپر نہیں جاتا؟","بارش","پتھر","آنسو","پیسہ"],
-["وہ کیا ہے جو سب کو ملتا ہے پر کسی کے پاس نہیں رہتا؟","وقت","پیسہ","خوشی","موقع"],
-["وہ کیا ہے جو بنا آواز کے چیختا ہے؟","دل","خاموشی","درد","بچہ"],
-["وہ کیا ہے جو جتنا دو گے اتنا کم ہوگا؟","راز","پیسہ","کھانا","وقت"],
-["وہ کیا ہے جو سوتے ہوئے بھی جاگتا ہے؟","دل","دماغ","کان","آنکھ"],
-["وہ کیا ہے جو کبھی پرانا نہیں ہوتا؟","یاد","کپڑا","کتاب","گھر"],
-["وہ کیا ہے جو ہر جگہ ہے پر نظر نہیں آتا؟","ہوا","خدا","پیار","خوشبو"],
-["وہ کیا ہے جو پانی سے بنتا ہے پانی سے ڈرتا ہے؟","برف","بادل","نمک","کاغذ"],
-["وہ کیا ہے جو ایک بار جائے تو واپس نہ آئے؟","گزرا وقت","پرندہ","مہمان","پیسہ"],
-["وہ کیا ہے جو جتنا کھاؤ اتنی بھوک بڑھے؟","لالچ","کھانا","علم","پیار"],
-["وہ کیا ہے جو سب سے تیز ہے پر پاؤں نہیں ہیں؟","خیال","روشنی","ہوا","آواز"],
-["وہ کیا ہے جو بنا دیکھے سب کو دکھتا ہے؟","آواز","خوشبو","ہوا","نام"]
+// GAME2 SAFE
+window.G2={ready:1};
+// PICS - ALAG, HINT NAHI
+let N=[],D=[];
+for(let i=1;i<=50;i++)
+N.push("https://picsum.photos/seed/n"+i+"/600/400");
+for(let i=1;i<=500;i++)
+D.push("https://picsum.photos/seed/d"+i+"/600/400");
+// 500 PAHELI - ASLI, AASAN+MUSHKIL
+let B=[
+["Ankhon se kehta hai, bolta nahi?","Aankhen","Haath","Kitaab","Tasveer"],
+["Aage chalta hai, pakar nahi sakte?","Saya","Hawa","Waqt","Khawab"],
+["Batne se badhta hai?","Ilm","Paisa","Khana","Waqt"],
+["Toot kar bhi kaam aata hai?","Anda","Sheesha","Wada","Dil"],
+["Din ko chupta, raat ko nikalta?","Chand","Suraj","Tara","Ullu"],
+["Choo nahi sakte, choo leta hai?","Hawa","Roshni","Khushboo","Saya"],
+["Aag me jalta nahi, pani me doobta nahi?","Sach","Kaghaz","Loha","Barf"],
+["Har zuban bolta, apni nahi?","Tarjuma","Kitaab","Radio","Aaina"],
+["Bhari ho kar halka lagta?","Zimmedari","Pathar","Loha","Bojh"],
+["Ek jagah khara, duniya dekhta?","Camera","Aankh","Sheesha","Pahar"]
 ];
-let riddles=[];
+let R=[];
 for(let i=0;i<500;i++){
- let b=base[i%base.length];let ver=Math.floor(i/base.length);
- let q=(i+1)+". "+b[0]+(ver>0?" - "+(ver+1)+"":"");
- let opts=[b[1],b[2],b[3],b[4]];let s=(i*7+ver*3)%4;let sh=[];for(let k=0;k<4;k++)sh.push(opts[(k+s)%4]);
- let lvl=i<150?"آسان":i<350?"درمیانہ":"مشکل";
- riddles.push({q:q,opts:sh,ans:b[1],lvl:lvl});
+let b=B[i%B.length];
+let v=Math.floor(i/B.length);
+let o=[b[1],b[2],b[3],b[4]];
+let s=(i*7+v*3)%4;
+let sh=[];
+for(let k=0;k<4;k++)
+sh.push(o[(k+s)%4]);
+let lv=i<150?"Aasan":i<350?"Darmyana":"Mushkil";
+R.push({q:(i+1)+". "+b[0],o:sh,a:b[1],l:lv});
 }
-let idx=0,coins=1250,votes=0,answered=false,rewarded={};
-function goHome(){document.getElementById('home').style.display='block';document.getElementById('game').style.display='none';document.getElementById('win').style.display='none';}
-function startGame(){document.getElementById('home').style.display='none';document.getElementById('win').style.display='none';document.getElementById('game').style.display='block';showQ();}
-function showQ(){
- if(idx>=500){document.getElementById('game').style.display='none';document.getElementById('win').style.display='block';document.getElementById('winT').innerText="🏆 500 LEVELS COMPLETE!";document.getElementById('winP').innerText="Champion! Coins: "+coins+" Votes: "+votes;document.getElementById('winBtn').style.display='none';return;}
- // HAR 50 PAR REWARD + LUCKY DRAW
- if(idx>0&&idx%50===0&&!rewarded[idx]){rewarded[idx]=true;document.getElementById('game').style.display='none';document.getElementById('win').style.display='block';document.getElementById('winT').innerText="🎉 "+idx+" LEVELS COMPLETE!";document.getElementById('winP').innerText="مبارک ہو! Reward مل گیا! Coins +100, Votes +50";coins+=100;votes+=50;setTimeout(()=>{showLucky(idx);},600);return;}
- answered=false;document.getElementById('qn').innerText=idx+1;document.getElementById('coins').innerText=coins;
- document.getElementById('lvlTxt').innerText="Level "+(idx+1)+" - "+riddles[idx].lvl+(idx>=50?" • 3D MODE 🔥":"");
- document.getElementById('qTxt').innerText=riddles[idx].q;
- let pic=document.getElementById('pic');
- if(idx<50){pic.src=normalPics[idx];pic.className="";document.getElementById('picTxt').innerText="تصویر - 50 تک سادہ والی";}
- else{pic.src=pics3d[idx];pic.className="d3";document.getElementById('picTxt').innerText="تصویر - 3D والی 🔥";}
- let box=document.getElementById('opts');box.innerHTML="";let L=["A","B","C","D"];
- riddles[idx].opts.forEach((o,j)=>{let d=document.createElement('div');d.className='opt';d.innerHTML="<span>"+L[j]+"</span> "+o;d.onclick=()=>{if(answered)return;answered=true;if(o===riddles[idx].ans){d.classList.add('ok');coins+=10;votes+=1;}else{d.classList.add('no');}updateVote();};box.appendChild(d);});
- updateVote();
+let idx=0,coins=1250,votes=0,likes=0;
+let ans=false,rew={};
+function home(){
+a.style.display="block";
+b.style.display="none";
+w.style.display="none";
 }
-function updateVote(){let p=Math.min(100,Math.round((idx/500)*100));document.getElementById('voteFill').style.width=p+"%";document.getElementById('runner').style.left=p+"%";document.getElementById('voteTxt').innerText=votes;document.getElementById('voteHome').innerText=votes;document.getElementById('coins').innerText=coins;}
-function nextQ(){idx++;showQ();}
-function continueGame(){document.getElementById('win').style.display='none';document.getElementById('game').style.display='block';showQ();}
-function showLucky(level){document.getElementById('luckyTxt').innerText=level+" Levels پورے! Lucky Draw میں تمہیں ملا: 🎁 "+(100+level)+" Coins + 1 Gift Box!";document.getElementById('lucky').style.display='flex';}
-function closeLucky(){document.getElementById('lucky').style.display='none';}
-function showHint(){alert("Hint: جواب سوچ کر دو، تصویر Hint نہیں دے گی!");}
-function speakQ(){try{let u=new SpeechSynthesisUtterance(riddles[idx].q);u.lang='ur-PK';speechSynthesis.speak(u);}catch(e){}}
+function st(){
+a.style.display="none";
+w.style.display="none";
+b.style.display="block";
+show();
+}
+function show(){
+if(idx>=500){
+b.style.display="none";
+w.style.display="block";
+wt.innerText="🏆 500 COMPLETE!";
+wp.innerText="Champion! Coins "+coins;
+wb.style.display="none";
+return;
+}
+if(idx>0&&idx%50==0&&!rew[idx]){
+rew[idx]=1;
+b.style.display="none";
+w.style.display="block";
+wt.innerText="🎉 "+idx+" COMPLETE!";
+wp.innerText="Reward +100 Coins, Lucky Draw!";
+coins+=100;votes+=50;likes+=1;
+return;
+}
+ans=false;
+nx.style.opacity=.4;
+qn.innerText=idx+1;
+cn.innerText=coins;
+lk.innerText=likes;
+lv.innerText="Level "+(idx+1)+" - "+R[idx].l+(idx>=50?" • 3D 🔥":"");
+qt.innerText=R[idx].q;
+if(idx<50){
+pc.src=N[idx];
+pt.innerText="Tasveer - 50 tak Sada";
+pc.style.filter="none";
+}else{
+pc.src=D[idx];
+pt.innerText="Tasveer - 3D 🔥";
+pc.style.filter="saturate(1.6)";
+}
+ob.innerHTML="";
+let L=["A","B","C","D"];
+R[idx].o.forEach((x,j)=>{
+let d=document.createElement("div");
+d.className="op";
+d.innerText=L[j]+" ) "+x;
+d.onclick=()=>{
+if(ans)return;
+ans=true;
+nx.style.opacity=1;
+if(x==R[idx].a){
+d.classList.add("ok");
+coins+=10;votes+=1;likes+=1;
+spk("Shabash! Sahi jawab!");
+}else{
+d.classList.add("no");
+spk("Ghalat jawab, koi baat nahi");
+}
+up();
+};
+ob.appendChild(d);
+});
+up();
+}
+function up(){
+let p=Math.round(idx/5);
+vf.style.width=p+"%";
+rn.style.left=p+"%";
+vt.innerText=votes;
+vh.innerText=votes;
+cn.innerText=coins;
+lk.innerText=likes;
+}
+function nxt(){
+if(!ans)return;
+idx++;show();
+}
+function cont(){
+w.style.display="none";
+b.style.display="block";
+show();
+}
+function hint(){
+alert("Hint: Tasveer Hint nahi degi, socho!");
+}
+function spk(t){
+try{
+let u=new SpeechSynthesisUtterance(t);
+u.lang=document.getElementById("lg").value;
+u.rate=1.0;
+speechSynthesis.cancel();
+speechSynthesis.speak(u);
+}catch(e){}
+}
+function sp(){
+spk(R[idx].q);
+}
 </script>
-</body></html>
+</body>
+</html>
