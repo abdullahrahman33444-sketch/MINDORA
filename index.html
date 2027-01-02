@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MANDORA - 2027 - 3D - V2 - MIC</title>
+<title>MANDORA - 2027 - Picture Wala - Final</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(180deg,#2b0a5e,#0b0b2a 60%,#1a0b3a);color:#fff;font-family:Arial;text-align:center;padding-bottom:75px}
-.h{font-size:44px;font-weight:900;background:linear-gradient(180deg,#fff7ae,#FFD700 45%,#ff8a00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 4px 0 #7a2b00,0 8px 18px rgba(255,215,0,.7)}
+.h{font-size:46px;font-weight:900;background:linear-gradient(180deg,#fff7ae,#FFD700 45%,#ff8a00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 4px 0 #7a2b00,0 10px 22px rgba(255,215,0,.8)}
 .s{color:#FFD700;font-size:14px;font-weight:900;letter-spacing:2px}
-.c{margin:14px;background:linear-gradient(180deg,#2a1a6a,#17173a);border:2px solid #FFD700;border-radius:20px;padding:16px;box-shadow:0 10px 25px rgba(0,0,0,.5)}
-.b{width:100%;padding:15px;border:0;border-radius:14px;font-size:18px;font-weight:900;margin:6px 0;cursor:pointer}
+.c{margin:14px;background:linear-gradient(180deg,#2a1a6a,#17173a);border:2px solid #FFD700;border-radius:22px;padding:16px;box-shadow:0 12px 28px rgba(0,0,0,.55)}
+.b{width:100%;padding:15px;border:0;border-radius:14px;font-size:18px;font-weight:900;margin:6px 0;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.35)}
 .g{background:linear-gradient(90deg,#22c55e,#0ea5e9);color:#fff}
 .bl{background:linear-gradient(90deg,#0ea5e9,#6a2fd6);color:#fff}
 select{width:100%;padding:13px;border-radius:12px;font-size:15px;font-weight:700;border:2px solid #FFD700}
-.q{margin:14px;background:#fff;color:#111;border:2px solid #FFD700;border-radius:18px;padding:14px;text-align:left}
+.q{margin:14px;background:#fff;color:#111;border:2px solid #FFD700;border-radius:20px;padding:14px;text-align:left;box-shadow:0 10px 22px rgba(0,0,0,.4)}
 .q h2{line-height:1.6;margin:8px 0;font-size:20px}
-.pe{font-size:120px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
-.pe.d3{font-size:150px;filter:drop-shadow(0 0 22px #00e5ff)}
+.pe{font-size:120px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}
+.pe.d3{font-size:155px;filter:drop-shadow(0 0 24px #00e5ff) drop-shadow(0 12px 20px rgba(0,0,0,.5))}
 .o{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
 .op{background:linear-gradient(180deg,#2a3ad6,#1e2a7a);color:#fff;border:2px solid #FFD700;border-radius:14px;padding:14px;font-size:18px;cursor:pointer;text-align:left;min-height:56px}
 .op span{background:#FFD700;color:#000;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;float:right}
@@ -33,34 +33,36 @@ select{width:100%;padding:13px;border-radius:12px;font-size:15px;font-weight:700
 .pop{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:99}
 .pop div{background:#17173a;border:2px solid #FFD700;border-radius:18px;padding:20px;max-width:320px}
 .speakMid{width:100%;padding:13px;border:0;border-radius:12px;font-weight:900;font-size:16px;margin-top:8px;cursor:pointer}
-.micBtn{background:#dc2626;color:#fff;font-size:18px;padding:15px;box-shadow:0 4px 0 #7f1d1d}
+.micBtn{background:#dc2626;color:#fff;font-size:18px;padding:15px}
 .bottomBtns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 8px}
 .bottomBtns button{flex:1;min-width:60px;padding:10px 6px;border:0;border-radius:20px;font-weight:900;font-size:13px;cursor:pointer}
-.newTag{background:#dc2626;color:#fff;font-weight:900;padding:8px;border-radius:10px;margin:10px;font-size:14px}
+.wheel{width:220px;height:220px;border-radius:50%;margin:12px auto;border:6px solid #FFD700;background:conic-gradient(#FFD700 0 45deg,#22c55e 45deg 90deg,#0ea5e9 90deg 135deg,#6a2fd6 135deg 180deg,#dc2626 180deg 225deg,#ff8a00 225deg 270deg,#FFD700 270deg 315deg,#22c55e 315deg 360deg);display:flex;align-items:center;justify-content:center;transition:transform 2.5s ease;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+.wheelInner{width:70px;height:70px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px}
 </style>
 </head>
 <body>
+<!-- 1 - HOME - PICTURE WALI -->
 <div id="homePage">
-<div class="newTag">🔥 NEW VERSION 3D - MIC WALA - V2 🔥</div>
-<div style="font-size:12px;color:#FFD700;font-weight:900;letter-spacing:2px">⭐ MANDORA - 2027 ⭐</div>
+<div style="font-size:12px;color:#FFD700;font-weight:900;letter-spacing:2px;margin-top:10px">⭐ MANDORA - 2027 ⭐</div>
 <div class="h">MANDORA</div>
 <div class="s">PLAY - THINK - WIN</div>
+<div style="font-size:11px;color:#c4b5fd">👑 دماغ گھمانے والی گیم 👑</div>
 <div class="c">
-<div style="font-size:68px">🧞 🦁</div>
+<div style="font-size:72px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.6))">🧞 🦁</div>
 <div style="font-size:26px;color:#FFD700;font-weight:900">PAHELI BUJHO</div>
 <div style="font-size:13px">SOCHO - SAMJHO - JEETO</div>
 <div style="font-size:11px;color:#a5f3fc;margin-top:6px">✨ 3D • Colourful • Plus • MIC ✨</div>
 </div>
 <button class="b" style="background:linear-gradient(90deg,#22c55e,#0ea5e9);color:#fff" onclick="document.getElementById('homePage').style.display='none';document.getElementById('menuPage').style.display='block';">▶ START</button>
-<div style="font-size:11px;color:#FFD700;font-weight:700">Same Version • 500 Levels • No Timer • No Repeat • V2</div>
+<div style="font-size:11px;color:#FFD700;font-weight:700">Same Version • 500 Levels • No Timer • No Repeat</div>
 </div>
+<!-- 3 - MENU - PICTURE WALI -->
 <div id="menuPage" style="display:none">
 <div style="display:flex;justify-content:space-between;padding:10px;font-size:13px"><span>LVL 7</span><span>2450+</span><span>86+</span><span>Votes <span id="vh">0</span></span><span>Setting</span></div>
 <div class="h" style="font-size:36px">MANDORA</div>
 <div class="s">PLAY - THINK - WIN</div>
-<div class="newTag" style="margin:6px 14px">🔥 NEW V2 - 3D - MIC WALA 🔥</div>
 <div class="c">
-<div style="font-size:52px">🧞 🧠 🦁</div>
+<div style="font-size:54px">🧞 🧠 🦁</div>
 <div style="font-size:24px;color:#FFD700;font-weight:900">PAHELI BUJHO</div>
 <button class="b g" onclick="document.getElementById('menuPage').style.display='none';document.getElementById('quizPage').style.display='block';show();">PLAY SOLO</button>
 <button class="b bl" onclick="document.getElementById('menuPage').style.display='none';document.getElementById('quizPage').style.display='block';show();">PLAY WITH FRIENDS</button>
@@ -75,18 +77,19 @@ select{width:100%;padding:13px;border-radius:12px;font-size:15px;font-weight:700
 <div class="gb">🔒<br><b>GAME 3</b><br>Coming Soon</div>
 </div>
 </div>
+<!-- 2 - PLAY - PICTURE WALI + MIC BEECH ME -->
 <div id="quizPage" style="display:none">
 <div style="display:flex;justify-content:space-between;padding:10px;font-size:13px"><span>❤️ Heart 3</span><span>Question <span id="qn">1</span> / 500</span><span>🪙 Coins <span id="cn">1250</span></span><span>⭐ Star 5</span></div>
 <div class="v"><div class="f" id="vf"></div><div class="r" id="rn" style="left:0%">🏃‍♂️</div></div>
 <div style="font-size:12px">Votes: <span id="vt">0</span> - Likes: <span id="lk">0</span></div>
 <div id="lv" style="color:#FFD700"><b>Level 1 - 500 / 1</b></div>
-<div class="q"><b>QUESTION - V2 - MIC WALA</b><h2 id="qt"></h2>
+<div class="q"><b>QUESTION</b><h2 id="qt"></h2>
 <button class="speakMid" style="background:#FFD700" onclick="listenQ()">🔊 SOUND - بول کر سنو</button>
-<button class="speakMid micBtn" onclick="startMic()">🎤 MIC - بول کر جواب دو - MIC DABAO</button>
+<button class="speakMid micBtn" onclick="startMic()">🎤 MIC - بول کر جواب دو</button>
 <div id="micMsg" style="font-size:13px;font-weight:900;color:#dc2626;margin-top:6px;display:none"></div>
 <button class="speakMid" style="background:#00e5ff" onclick="speakAns()">🔊 بول کر جواب بتاؤ - Speak Answer</button>
 </div>
-<div style="margin:14px;background:linear-gradient(180deg,#1a1033,#2a1a6a);border:2px solid #FFD700;border-radius:18px;padding:14px"><div class="pe" id="pe">🦁</div><div id="pt" style="font-size:12px;margin-top:6px">Picture - 50 / 1 - Normal till 50</div></div>
+<div style="margin:14px;background:linear-gradient(180deg,#1a1033,#2a1a6a);border:2px solid #FFD700;border-radius:20px;padding:14px"><div class="pe" id="pe">🦁</div><div id="pt" style="font-size:12px;margin-top:6px">Picture - 50 / 1 - Normal till 50</div></div>
 <div class="o" id="ob"></div>
 <div id="ansMsg" style="color:#FFD700;font-weight:900;margin:10px;display:none"></div>
 <div class="bottomBtns">
@@ -98,14 +101,20 @@ select{width:100%;padding:13px;border-radius:12px;font-size:15px;font-weight:700
 </div>
 <div style="font-size:12px;margin-top:6px">Answer first, then Next will come</div>
 </div>
+<!-- 4 - REWARD - PICTURE WALI - LUCKY DRAW -->
 <div id="winPage" style="display:none;padding:20px">
-<div style="font-size:50px">🎉 👏 🎁 🎡</div>
-<h1 id="wt" style="color:#FFD700">50 COMPLETE!</h1><p id="wp"></p>
-<div style="background:#17173a;border:2px dashed #FFD700;border-radius:14px;padding:12px;margin:10px;font-size:14px">🎁 LUCKY DRAW - Reward +100 Coins 🎁<br>3D START!</div>
-<button class="b g" id="wb" onclick="document.getElementById('winPage').style.display='none';document.getElementById('quizPage').style.display='block';show();">CONTINUE</button>
+<div style="font-size:14px;color:#FFD700;font-weight:900">🎉 MANDORA - REWARD 🎉</div>
+<div style="font-size:42px;font-weight:900;color:#FFD700;text-shadow:0 4px 0 #7a2b00">50 COMPLETE!</div>
+<div style="font-size:46px">🧞 👑 🦁</div>
+<div class="wheel" id="wheel"><div class="wheelInner">🎡</div></div>
+<div style="font-size:13px;color:#FFD700">👆 پہیے پر دباؤ - Lucky Draw گھومے گا</div>
+<div id="winMsg" style="font-weight:900;color:#FFD700;margin:8px">Reward +100 Coins + Lucky Draw!</div>
+<button class="b" style="background:#FFD700;color:#000" onclick="spinWheel()">🎡 LUCKY DRAW GHUMAO</button>
+<p id="wp"></p>
+<button class="b g" id="wb" onclick="document.getElementById('winPage').style.display='none';document.getElementById('quizPage').style.display='block';show();">▶ CONTINUE - 3D START</button>
 <button class="b bl" onclick="document.getElementById('winPage').style.display='none';document.getElementById('menuPage').style.display='block';">HOME</button>
 </div>
-<div id="ultra" style="display:none;margin:14px;background:#0b0b2a;border:2px solid #FFD700;border-radius:18px;padding:10px">
+<div id="ultra" style="display:none;margin:14px;background:#0b0b2a;border:2px solid #FFD700;border-radius:20px;padding:10px">
 <div style="display:flex;justify-content:space-between;font-size:12px"><span>MANDORA - Play Think Win</span><span>0</span></div>
 <div style="color:#FFD700;font-weight:900;font-size:22px;margin-top:6px">ULTRA SANSAR</div>
 <div style="font-size:12px">Gravity Puzzle Adventure</div>
@@ -168,4 +177,54 @@ B.push(["وہ کیا ہے جو ہنستا ہے پر منہ نہیں رکھتا؟
 B.push(["وہ کیا ہے جو گھومتا ہے پر چکر نہیں آتا؟|What spins but never dizzy?","زمین|Earth","پنکھا|Fan","بچہ|Child","پہیہ|Wheel"]);
 B.push(["وہ کیا ہے جو سست ہے پر کاہل نہیں؟|What is slow but not lazy?","کچھوا|Turtle","وقت|Time","دریا|River","بچہ|Child"]);
 B.push(["وہ کیا ہے جو موٹا ہے پر ہاتھی نہیں؟|What is thick but not elephant?","کتاب|Book","دیوار|Wall","درخت|Tree","دل|Heart"]);
-B.push(["وہ کیا ہے جو پتلا ہے پر دھاگہ نہیں؟|What is thin b
+B.push(["وہ کیا ہے جو پتلا ہے پر دھاگہ نہیں؟|What is thin but not thread?","ہوا|Air","کاغذ|Paper","بات|Talk","سایہ|Shadow"]);
+B.push(["وہ کیا ہے جو چوکور ہے پر ڈبہ نہیں؟|What is square but not box?","کھڑکی|Window","کتاب|Book","کمرہ|Room","تصویر|Picture"]);
+B.push(["وہ کیا ہے جو اندھیرا ہے پر رات نہیں؟|What is dark but not night?","آنکھ|Eye","کمرہ|Room","دل|Heart","غار|Cave"]);
+B.push(["وہ کیا ہے جو کڑوا ہے پر زہر نہیں؟|What is bitter but not poison?","سچ|Truth","نیم|Neem","دوا|Medicine","یاد|Memory"]);
+B.push(["وہ کیا ہے جو بند ہوتا ہے پر تالا نہیں؟|What closes but has no lock?","آنکھ|Eye","منہ|Mouth","کتاب|Book","دل|Heart"]);
+B.push(["وہ کیا ہے جو نیچا ہے پر گڑھا نہیں؟|What is low but not pit?","آواز|Voice","زمین|Earth","دل|Heart","سایہ|Shadow"]);
+B.push(["وہ کیا ہے جو جلتا ہے پر راکھ نہیں بنتا؟|What burns but makes no ash?","پیاس|Thirst","لکڑی|Wood","کاغذ|Paper","آگ|Fire"]);
+function makeDeck(){var arr=[];for(var i=0;i<B.length;i++)arr.push(i);for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
+var deck=makeDeck();var deckPos=0;
+function nextQ(){if(deckPos>=deck.length){deck=makeDeck();deckPos=0;}var bi=deck[deckPos++];var qItem=B[bi];var qp=qItem[0].split("|");var opts=[];for(var k=1;k<=4;k++){var p=qItem[k].split("|");opts.push({u:p[0],e:p[1]});}var s=Math.floor(Math.random()*4);var sh=[];for(var k=0;k<4;k++)sh.push(opts[(k+s)%4]);return {qu:qp[0],qe:qp[1],o:sh,au:opts[0].u,ae:opts[0].e};}
+var R=[];for(var i=0;i<500;i++){var qq=nextQ();qq.l=i<150?"Easy":i<350?"Medium":"Hard";R.push(qq);}
+var picDeck=[];for(var i=0;i<EM.length;i++)picDeck.push(i);for(var i=picDeck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=picDeck[i];picDeck[i]=picDeck[j];picDeck[j]=t;}var picPos=0;function nextPic(){if(picPos>=picDeck.length){picDeck=[];for(var i=0;i<EM.length;i++)picDeck.push(i);for(var i=picDeck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=picDeck[i];picDeck[i]=picDeck[j];picDeck[j]=t;}picPos=0;}return EM[picDeck[picPos++]];}
+var picUsed={};
+function getLang(){return document.getElementById("langSel").value;}
+function isUr(){var l=getLang();return l=="ur-PK"||l=="ur";}
+function curQ(){if(isUr())return R[idx].qu;return R[idx].qe;}
+function curO(o){if(isUr())return o.u;return o.e;}
+function curA(){if(isUr())return R[idx].au;return R[idx].ae;}
+function show(){
+if(idx>=500){document.getElementById("quizPage").style.display="none";document.getElementById("winPage").style.display="block";document.getElementById("wt").innerText="500 COMPLETE!";document.getElementById("wp").innerText="Champion! Coins "+coins;return;}
+if(idx>0&&idx%50==0&&!rew[idx]){rew[idx]=1;document.getElementById("quizPage").style.display="none";document.getElementById("winPage").style.display="block";document.getElementById("wp").innerText="Reward +100 Coins, Lucky Draw! 3D START!";coins+=100;votes+=50;likes+=1;return;}
+ans=false;document.getElementById("nx").style.opacity=.4;document.getElementById("qn").innerText=idx+1;document.getElementById("cn").innerText=coins;document.getElementById("lk").innerText=likes;document.getElementById("ansMsg").style.display="none";document.getElementById("micMsg").style.display="none";
+document.getElementById("lv").innerText="Level "+(idx+1)+" - 500 / "+(idx+1)+" - "+R[idx].l;
+document.getElementById("qt").innerText=(idx+1)+". "+curQ();
+if(!picUsed[idx]){picUsed[idx]=nextPic();}
+document.getElementById("pe").innerText=picUsed[idx];
+if(idx<50){document.getElementById("pe").className="pe";document.getElementById("pt").innerText="Picture - 50 / "+(idx+1)+" - Normal till 50";}else{document.getElementById("pe").className="pe d3";document.getElementById("pt").innerText="Picture - 3D - "+(idx+1)+" - 3D + Entertainment!";}
+var ob=document.getElementById("ob");ob.innerHTML="";var L=["A","B","C","D"];
+R[idx].o.forEach(function(x,j){var d=document.createElement("div");d.className="op";d.dataset.v=curO(x);d.innerHTML="<span>"+L[j]+"</span> "+curO(x);d.onclick=function(){if(ans)return;ans=true;document.getElementById("nx").style.opacity=1;if(curO(x)==curA()){d.classList.add("ok");coins+=10;votes+=1;likes+=1;document.getElementById("ansMsg").style.display="block";document.getElementById("ansMsg").innerText="Sahi Jawab! Vote +1";spk("Shabash! Sahi jawab diya hai!");}else{d.classList.add("no");var all=document.querySelectorAll(".op");all.forEach(function(el){if(el.dataset.v==curA())el.classList.add("ok");});document.getElementById("ansMsg").style.display="block";document.getElementById("ansMsg").innerText="Sahi Jawab: "+curA();spk("Galat jawab! Sahi jawab hai "+curA());}up();};ob.appendChild(d);});up();}
+function up(){var p=Math.round(idx/5);document.getElementById("vf").style.width=p+"%";document.getElementById("rn").style.left=p+"%";document.getElementById("vt").innerText=votes;document.getElementById("vh").innerText=votes;document.getElementById("cn").innerText=coins;document.getElementById("lk").innerText=likes;}
+function nxt(){if(!ans)return;try{speechSynthesis.cancel();}catch(e){}idx++;show();}
+function back(){if(idx<=0)return;try{speechSynthesis.cancel();}catch(e){}idx--;rew[idx]=1;show();}
+function hint(){alert("Hint: Picture will not give hint!");}
+function spk(t){try{var u=new SpeechSynthesisUtterance(t);u.lang=getLang();u.rate=0.60;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function listenQ(){spk(curQ());}
+function speakAns(){var s="Option A "+curO(R[idx].o[0])+" . Option B "+curO(R[idx].o[1])+" . Option C "+curO(R[idx].o[2])+" . Option D "+curO(R[idx].o[3]);spk(s);}
+function startMic(){
+var m=document.getElementById("micMsg");m.style.display="block";m.innerText="🎤 MIC ON - Bolo... Sun raha hoon...";
+try{var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){m.innerText="MIC is browser me nahi hai - Chrome me kholo";return;}var rec=new SR();rec.lang=getLang();rec.onresult=function(e){var said=e.results[0][0].transcript;m.innerText="Tumne bola: "+said;var a=curA().toLowerCase();if(said.toLowerCase().indexOf(a)>-1||a.indexOf(said.toLowerCase())>-1){m.innerText="Shabash! Tumne sahi bola: "+said;spk("Shabash! Tumne sahi bola");if(!ans){ans=true;document.getElementById("nx").style.opacity=1;coins+=10;votes+=1;up();}}else{m.innerText="Tumne bola: "+said+" - Sahi Jawab: "+curA();spk("Sahi jawab hai "+curA());}};rec.onerror=function(){m.innerText="MIC ne suna nahi - Dobara dabao";};rec.start();}catch(e){m.innerText="MIC Error - Dobara dabao";}
+}
+function spinWheel(){var w=document.getElementById("wheel");var deg=Math.floor(Math.random()*360)+1440;w.style.transform="rotate("+deg+"deg)";setTimeout(function(){var prizes=["+100 Coins","+50 Coins","x2","JACKPOT","Star x3","+100 Coins"];var p=prizes[Math.floor(Math.random()*prizes.length)];document.getElementById("winMsg").innerText="🎉 Lucky Draw - Tumko Mila: "+p+" 🎉";spk("Mubarak ho! Tumko mila "+p);},2600);}
+function showNav(name){document.getElementById("popT").innerText=name;document.getElementById("popP").innerText="Coins: "+coins+" | Level: "+(idx+1)+" | Likes: "+likes+" | Votes: "+votes;document.getElementById("pop").style.display="flex";}
+var uX=45,uY=95,uG=1,uC=3,uL=5;
+function uMove(d){uX=Math.max(5,Math.min(85,uX+d));document.getElementById("uBoy").style.left=uX+"%";}
+function uJump(){uY=45;document.getElementById("uBoy").style.top=uY+"px";setTimeout(function(){uY=95;document.getElementById("uBoy").style.top="95px";},400);}
+function uGrav(){uG=uG==1?-1:1;document.getElementById("uBoy").style.transform=uG==1?"scaleY(1)":"scaleY(-1)";}
+function uGetStar(){if(uC>=5)return;uC++;document.getElementById("uCr").innerText=uC;document.getElementById("uStar").style.display="none";if(uC>=5)alert("5 Crystal mil gaye! Ab Portal me jao!");}
+function uPortal(){if(uC<5){alert("Pehle 5 Crystal jama karo! Abhi "+uC+" / 5 hain - Star par click karo!");return;}uL++;uC=0;document.getElementById("uLvl").innerText=uL;document.getElementById("uCr").innerText="0";document.getElementById("uStar").style.display="block";alert("Sahi Portal! Level "+uL+" khul gaya!");}
+</script>
+</body>
+</html>
