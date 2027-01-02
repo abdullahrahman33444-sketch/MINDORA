@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,14 +11,14 @@
 .b{width:100%;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:900;margin:5px 0;cursor:pointer}
 .g{background:#22c55e;color:#fff}.bl{background:#0ea5e9;color:#fff}
 select{width:100%;padding:11px;border-radius:10px}
-.q{margin:12px;background:#1e2a7a;border:2px solid #FFD700;border-radius:16px;padding:12px;text-align:right;position:relative}
+.q{margin:12px;background:#1e2a7a;border:2px solid #FFD700;border-radius:16px;padding:12px;text-align:left;position:relative}
 .q h2{font-size:19px;line-height:1.6}.q b{color:#FFD700;font-size:12px}
-.ls{position:absolute;left:10px;bottom:10px;background:#FFD700;border:0;border-radius:20px;padding:5px 10px;font-weight:bold}
+.ls{position:absolute;right:10px;bottom:10px;background:#FFD700;border:0;border-radius:20px;padding:5px 10px;font-weight:bold}
 .p{margin:12px;background:#1a1033;border:2px solid #FFD700;border-radius:16px;padding:12px}
 .pe{font-size:110px}.pe.d3{font-size:130px;filter:drop-shadow(0 0 18px #00e5ff);transform:perspective(600px) rotateY(10deg)}
 .o{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}
-.op{background:#1e2a7a;color:#fff;border:2px solid #FFD700;border-radius:12px;padding:12px;font-size:16px;cursor:pointer;text-align:right}
-.op span{background:#FFD700;color:#000;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;float:left}
+.op{background:#1e2a7a;color:#fff;border:2px solid #FFD700;border-radius:12px;padding:12px;font-size:16px;cursor:pointer;text-align:left}
+.op span{background:#FFD700;color:#000;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;float:right}
 .ok{background:#16a34a!important}.no{background:#dc2626!important}
 .v{max-width:420px;margin:8px auto;background:#22225a;border-radius:20px;height:26px;position:relative}
 .f{background:#FFD700;height:100%;border-radius:20px;width:0%}.r{position:absolute;top:0;font-size:20px}
@@ -28,77 +28,77 @@ select{width:100%;padding:11px;border-radius:10px}
 </head>
 <body>
 <div id="a">
-<div class="t">🌙 منڈورا - 2027 🌙</div>
-<div class="h">MANDORA منڈورا</div><div class="s">✨ کھیلو • سوچو • جیتو ✨</div>
-<div class="c"><div style="font-size:50px">🧞 🦁</div><div style="font-size:22px;color:#FFD700"><b>پہیلی بجھو</b></div>سوچو • سمجھو • جیتو</div>
-<button class="b" style="background:linear-gradient(90deg,#22c55e,#0ea5e9);color:#000" onclick="goMenu()">▶ شروع کرو START</button>
-<div style="font-size:11px">وہی ورژن • 500 لیول • No Timer</div>
+<div class="t">🌙 MANDORA - 2027 🌙</div>
+<div class="h">MANDORA</div><div class="s">✨ PLAY • THINK • WIN ✨</div>
+<div class="c"><div style="font-size:50px">🧞 🦁</div><div style="font-size:22px;color:#FFD700"><b>PAHELI BUJHO</b></div>SOCHO • SAMJHO • JEETO</div>
+<button class="b" style="background:linear-gradient(90deg,#22c55e,#0ea5e9);color:#000" onclick="goMenu()">▶ START</button>
+<div style="font-size:11px">Same Version • 500 Levels • No Timer</div>
 </div>
 <div id="m" style="display:none">
-<div style="display:flex;justify-content:space-between;padding:10px;font-size:13px"><span>🏆 لیول 7</span><span>🪙 2,450+</span><span>⭐ 86+</span><span>👍 <span id="vh">0</span></span><span>⚙️</span></div>
-<div class="h" style="font-size:32px">MANDORA منڈورا</div><div class="s">✨ کھیلو • سوچو • جیتو ✨</div>
-<div class="c"><div style="font-size:42px">🧞 🧠 🦁</div><div style="font-size:22px;color:#FFD700"><b>پہیلی بجھو</b></div>
-<button class="b g" onclick="st()">👤 اکیلے کھیلو PLAY SOLO</button><button class="b bl" onclick="st()">👥 دوستوں کے ساتھ PLAY WITH FRIENDS</button></div>
-<!-- URDU PEHLE NUMBER PAR - 30 ZUBANAIN -->
+<div style="display:flex;justify-content:space-between;padding:10px;font-size:13px"><span>🏆 LVL 7</span><span>🪙 2,450+</span><span>⭐ 86+</span><span>👍 <span id="vh">0</span></span><span>⚙️</span></div>
+<div class="h" style="font-size:32px">MANDORA</div><div class="s">✨ PLAY • THINK • WIN ✨</div>
+<div class="c"><div style="font-size:42px">🧞 🧠 🦁</div><div style="font-size:22px;color:#FFD700"><b>PAHELI BUJHO</b></div>
+<button class="b g" onclick="st()">👤 PLAY SOLO</button><button class="b bl" onclick="st()">👥 PLAY WITH FRIENDS</button></div>
 <select id="lg">
-<option value="ur-PK">1. Urdu اردو - Pakistan</option><option value="en-US">2. English</option><option value="ur">3. Roman Urdu</option><option value="pa">4. Punjabi پنجابی</option><option value="sd">5. Sindhi سنڌي</option><option value="skr">6. Saraiki سرائیکی</option><option value="hnd">7. Hindko ہندکو</option><option value="ks">8. Kashmiri کشمیری</option><option value="ar-SA">9. Arabic العربية</option><option value="fa-IR">10. Persian فارسی</option><option value="tr-TR">11. Turkish</option><option value="zh-CN">12. Chinese 中文</option><option value="ne-NP">13. Nepali नेपाली</option><option value="bn-BD">14. Bengali বাংলা</option><option value="hi-IN">15. Hindi हिन्दी</option><option value="es-ES">16. Spanish</option><option value="fr-FR">17. French</option><option value="de-DE">18. German</option><option value="it-IT">19. Italian</option><option value="ru-RU">20. Russian</option><option value="ja-JP">21. Japanese</option><option value="ko-KR">22. Korean</option><option value="id-ID">23. Indonesian</option><option value="ms-MY">24. Malay</option><option value="th-TH">25. Thai</option><option value="vi-VN">26. Vietnamese</option><option value="ta-IN">27. Tamil</option><option value="te-IN">28. Telugu</option><option value="mr-IN">29. Marathi</option><option value="fil-PH">30. Filipino</option>
+<option value="ur-PK">1. Urdu اردو</option><option value="en-US">2. English</option><option value="pa">3. Punjabi</option><option value="sd">4. Sindhi</option><option value="skr">5. Saraiki</option><option value="hnd">6. Hindko</option><option value="ks">7. Kashmiri</option><option value="ar-SA">8. Arabic</option><option value="fa-IR">9. Persian</option><option value="tr-TR">10. Turkish</option><option value="zh-CN">11. Chinese</option><option value="ne-NP">12. Nepali</option><option value="bn-BD">13. Bengali</option><option value="hi-IN">14. Hindi</option><option value="es-ES">15. Spanish</option><option value="fr-FR">16. French</option><option value="de-DE">17. German</option><option value="it-IT">18. Italian</option><option value="ru-RU">19. Russian</option><option value="ja-JP">20. Japanese</option><option value="ko-KR">21. Korean</option><option value="id-ID">22. Indonesian</option><option value="ms-MY">23. Malay</option><option value="th-TH">24. Thai</option><option value="vi-VN">25. Vietnamese</option><option value="ta-IN">26. Tamil</option><option value="te-IN">27. Telugu</option><option value="mr-IN">28. Marathi</option><option value="fil-PH">29. Filipino</option><option value="ur">30. Roman Urdu</option>
 </select>
-<div style="color:#FFD700"><b>✨ مزید گیمز MORE GAMES ✨</b></div>
-<div class="gm" style="padding:10px"><div class="gb">🔒 ♟️<br>جلد آ رہی ہے<br>GAME 1</div><div class="gb">🔒 🃏<br>جلد آ رہی ہے<br>GAME 2</div><div class="gb">🔒 🗺️<br>جلد آ رہی ہے<br>GAME 3</div></div>
+<div style="color:#FFD700"><b>✨ MORE GAMES ✨</b></div>
+<div class="gm" style="padding:10px"><div class="gb">🔒 ♟️<br>Coming Soon<br>GAME 1</div><div class="gb">🔒 🃏<br>Coming Soon<br>GAME 2</div><div class="gb">🔒 🗺️<br>Coming Soon<br>GAME 3</div></div>
 </div>
 <div id="b" style="display:none">
-<div style="display:flex;justify-content:space-between;padding:10px;font-size:13px"><span>❤️ 3</span><span>سوال Question <span id="qn">1</span> / 500</span><span>🪙 <span id="cn">1250</span></span><span>⭐ 5</span></div>
+<div style="display:flex;justify-content:space-between;padding:10px;font-size:13px"><span>❤️ 3</span><span>Question <span id="qn">1</span> / 500</span><span>🪙 <span id="cn">1250</span></span><span>⭐ 5</span></div>
 <div class="v"><div class="f" id="vf"></div><div class="r" id="rn" style="left:0%">🏃‍♂️</div></div>
-<div style="font-size:12px">👍 ووٹ Votes: <span id="vt">0</span> • لائک Like: <span id="lk">0</span></div>
-<div id="lv" style="color:#FFD700"><b>لیول Level 1 - 500 / 1</b></div>
-<div class="q"><b>سوال • QUESTION</b><h2 id="qt"></h2><button class="ls" onclick="sp()">🔊 سنو Listen</button></div>
-<div class="p"><div class="pe" id="pe">🦁</div><div id="pt" style="font-size:12px;margin-top:6px">تصویر - 50 / 1 - 50 تک سادہ والی</div></div>
+<div style="font-size:12px">Votes: <span id="vt">0</span> • Likes: <span id="lk">0</span></div>
+<div id="lv" style="color:#FFD700"><b>Level 1 - 500 / 1</b></div>
+<div class="q"><b>QUESTION • سوال</b><h2 id="qt"></h2><button class="ls" onclick="sp()">🔊 Listen</button></div>
+<div class="p"><div class="pe" id="pe">🦁</div><div id="pt" style="font-size:12px;margin-top:6px">Picture - 50 / 1 - Normal till 50</div></div>
 <div class="o" id="ob"></div>
-<div style="margin:12px;display:flex;justify-content:center;gap:10px"><button onclick="hint()" style="background:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:bold">💡 اشارہ Hint</button><button id="nx" onclick="nxt()" style="background:#FFD700;border:0;border-radius:20px;padding:8px 16px;font-weight:900;opacity:.4">اگلا Next ➡</button><button onclick="sp()" style="background:#FFD700;border:0;border-radius:50%;width:38px;height:38px">🔊</button></div>
-<div id="ht" style="font-size:12px">پہلے جواب دو، پھر اگلا آئے گا</div>
+<div style="margin:12px;display:flex;justify-content:center;gap:10px"><button onclick="hint()" style="background:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:bold">💡 Hint</button><button id="nx" onclick="nxt()" style="background:#FFD700;border:0;border-radius:20px;padding:8px 16px;font-weight:900;opacity:.4">Next ➡</button><button onclick="sp()" style="background:#FFD700;border:0;border-radius:50%;width:38px;height:38px">🔊</button></div>
+<div id="ht" style="font-size:12px">Answer first, then Next will come</div>
 </div>
-<div id="w" style="display:none;padding:20px"><div style="font-size:50px">🎉 👏 🎁 🎡</div><h1 id="wt" style="color:#FFD700">50 مکمل COMPLETE!</h1><p id="wp"></p><button class="b g" id="wb" onclick="cont()">➡ آگے چلو AAGAY CHALO</button><button class="b bl" onclick="goMenu()">🏠 ہوم HOME</button></div>
-<div class="bot"><span>🏠<br>ہوم Home</span><span>🏆<br>لیڈر بورڈ</span><span>🎁<br>انعام</span><span>📅<br>روزانہ</span><span>👤<br>پروفائل</span></div>
+<div id="w" style="display:none;padding:20px"><div style="font-size:50px">🎉 👏 🎁 🎡</div><h1 id="wt" style="color:#FFD700">50 COMPLETE!</h1><p id="wp"></p><button class="b g" id="wb" onclick="cont()">➡ CONTINUE</button><button class="b bl" onclick="goMenu()">🏠 HOME</button></div>
+<div class="bot"><span>🏠<br>Home</span><span>🏆<br>Leaderboard</span><span>🎁<br>Rewards</span><span>📅<br>Daily</span><span>👤<br>Profile</span></div>
 <script>
-window.GAME2={ready:1,slot:"game2"};
+// GAME 2 SAFE - ALAG SYSTEM, IS GAME KO NUQSAN NAHI HOGA
+window.GAME2={ready:1,slot:"game2",version:"separate"};
 let EM=["🦁","🐘","🐴","🦊","🐯","🦄","🐻","🐼","🐨","🐵","🦉","🦚","🐢","🐬","🦋","🌸","🌙","⭐","🍎","🍇","⚽","🎸","🚗","✈️","🏰","📚","💎","👑","🎁","🎈"];
+// SAWAL - URDU + ENGLISH DONO MEIN
 let B=[
-["کس کے پاس الفاظ ہیں لیکن وہ بولتا نہیں؟","کتاب","گاڑی","پنکھا","کتا"],
-["وہ کیا ہے جو اوپر جاتا ہے نیچے نہیں آتا؟","عمر","دھوپ","پیسہ","ہوا"],
-["وہ کیا ہے جس کی آنکھ ہے پر دیکھ نہیں سکتا؟","سوئی","شیشہ","دروازہ","کتاب"],
-["وہ کیا ہے جو ہمیشہ آتا ہے کبھی پہنچتا نہیں؟","کل","آج","رات","صبح"],
-["وہ کیا ہے جو ٹوٹے تو آواز نہیں آتی؟","وعدہ","شیشہ","انڈا","دل"],
-["وہ کیا ہے جس کے دانت ہیں پر کاٹ نہیں سکتا؟","کنگھی","چابی","آری","زنجیر"],
-["وہ کیا ہے جو پانی میں رہتا ہے پر گیلا نہیں ہوتا؟","سایہ","مچھلی","کنول","برف"],
-["وہ کیا ہے جو جتنا نکالو اتنا بڑھتا ہے؟","علم","کنواں","گڑھا","دماغ"],
-["وہ کیا ہے جو صرف بولنے پر ٹوٹتا ہے؟","خاموشی","وعدہ","شیشہ","دل"],
-["وہ کیا ہے جو سب کے پاس ہے پر کوئی دیکھ نہیں سکتا؟","نام","سانس","خواب","نصیب"]
+["کس کے پاس الفاظ ہیں لیکن وہ بولتا نہیں؟|Who has words but never speaks?","کتاب|Book","گاڑی|Car","پنکھا|Fan","کتا|Dog"],
+["وہ کیا ہے جو اوپر جاتا ہے نیچے نہیں آتا؟|What goes up but never comes down?","عمر|Age","دھوپ|Sunlight","پیسہ|Money","ہوا|Air"],
+["وہ کیا ہے جس کی آنکھ ہے پر دیکھ نہیں سکتا؟|What has an eye but cannot see?","سوئی|Needle","شیشہ|Mirror","دروازہ|Door","کتاب|Book"],
+["وہ کیا ہے جو ہمیشہ آتا ہے کبھی پہنچتا نہیں؟|What always comes but never arrives?","کل|Tomorrow","آج|Today","رات|Night","صبح|Morning"],
+["وہ کیا ہے جو ٹوٹے تو آواز نہیں آتی؟|What breaks without sound?","وعدہ|Promise","شیشہ|Glass","انڈا|Egg","دل|Heart"],
+["وہ کیا ہے جس کے دانت ہیں پر کاٹ نہیں سکتا؟|What has teeth but cannot bite?","کنگھی|Comb","چابی|Key","آری|Saw","زنجیر|Chain"],
+["وہ کیا ہے جو پانی میں رہتا ہے پر گیلا نہیں ہوتا؟|What lives in water but never gets wet?","سایہ|Shadow","مچھلی|Fish","کنول|Lotus","برف|Ice"],
+["وہ کیا ہے جو جتنا نکالو اتنا بڑھتا ہے؟|What grows the more you take from it?","علم|Knowledge","کنواں|Well","گڑھا|Pit","دماغ|Brain"],
+["وہ کیا ہے جو صرف بولنے پر ٹوٹتا ہے؟|What breaks only when you speak?","خاموشی|Silence","وعدہ|Promise","شیشہ|Glass","دل|Heart"],
+["وہ کیا ہے جو سب کے پاس ہے پر کوئی دیکھ نہیں سکتا؟|What everyone has but no one can see?","نام|Name","سانس|Breath","خواب|Dream","نصیب|Fate"]
 ];
 let R=[];
-for(let i=0;i<500;i++){let b=B[i%B.length];let v=Math.floor(i/B.length);let o=[b[1],b[2],b[3],b[4]];let s=(i*7+v*3)%4;let sh=[];for(let k=0;k<4;k++)sh.push(o[(k+s)%4]);let lv=i<150?"آسان":i<350?"درمیانہ":"مشکل";R.push({q:(i+1)+". "+b[0],o:sh,a:b[1],l:lv});}
+for(let i=0;i<500;i++){let b=B[i%B.length];let v=Math.floor(i/B.length);let parts=b[0].split("|");let q=(i+1)+". "+parts[0]+"<br><span style='font-size:15px;opacity:.8'>"+parts[1]+"</span>"+(v>0?" - "+(v+1):"");let opts=[];for(let k=1;k<=4;k++){let p=b[k].split("|");opts.push(p[0]+" / "+p[1]);}let ans=opts[0];let s=(i*7+v*3)%4;let sh=[];for(let k=0;k<4;k++)sh.push(opts[(k+s)%4]);let lv=i<150?"Easy":i<350?"Medium":"Hard";R.push({q:q,o:sh,a:ans,l:lv,plain:parts[0]+" "+parts[1]});}
 let idx=0,coins=1250,votes=0,likes=0,ans=false,rew={};
 function goMenu(){a.style.display="none";b.style.display="none";w.style.display="none";m.style.display="block";}
 function st(){a.style.display="none";m.style.display="none";w.style.display="none";b.style.display="block";show();}
 function show(){
-if(idx>=500){b.style.display="none";w.style.display="block";wt.innerText="🏆 500 مکمل COMPLETE!";wp.innerText="Champion! Coins "+coins;wb.style.display="none";return;}
-if(idx>0&&idx%50==0&&!rew[idx]){rew[idx]=1;b.style.display="none";w.style.display="block";wt.innerText="🎉 "+idx+" مکمل COMPLETE!";wp.innerText="مبارک ہو! Reward +100 Coins, Lucky Draw! 🎁🎡";coins+=100;votes+=50;likes+=1;return;}
+if(idx>=500){b.style.display="none";w.style.display="block";wt.innerText="🏆 500 COMPLETE!";wp.innerText="Champion! Coins "+coins;wb.style.display="none";return;}
+if(idx>0&&idx%50==0&&!rew[idx]){rew[idx]=1;b.style.display="none";w.style.display="block";wt.innerText="🎉 "+idx+" COMPLETE!";wp.innerText="Reward +100 Coins, Lucky Draw! 🎁🎡";coins+=100;votes+=50;likes+=1;return;}
 ans=false;nx.style.opacity=.4;qn.innerText=idx+1;cn.innerText=coins;lk.innerText=likes;
-lv.innerText="لیول Level "+(idx+1)+" - 500 / "+(idx+1)+" - "+R[idx].l;
-qt.innerText=R[idx].q;
+lv.innerText="Level "+(idx+1)+" - 500 / "+(idx+1)+" - "+R[idx].l;
+qt.innerHTML=R[idx].q;
 pe.innerText=EM[idx%EM.length];
-if(idx<50){pe.className="pe";pt.innerText="تصویر - 50 / "+(idx+1)+" - 50 تک سادہ والی";}
-else{pe.className="pe d3";pt.innerText="تصویر - 3D والی 🔥 - "+(idx+1);}
+if(idx<50){pe.className="pe";pt.innerText="Picture - 50 / "+(idx+1)+" - Normal till 50";}
+else{pe.className="pe d3";pt.innerText="Picture - 3D 🔥 - "+(idx+1);}
 ob.innerHTML="";let L=["A","B","C","D"];
-R[idx].o.forEach((x,j)=>{let d=document.createElement("div");d.className="op";d.innerHTML="<span>"+L[j]+"</span> "+x;d.onclick=()=>{if(ans)return;ans=true;nx.style.opacity=1;if(x==R[idx].a){d.classList.add("ok");coins+=10;votes+=1;likes+=1;spk("شاباش! صحیح جواب! Shabash! Sahi jawab! Reward mil gaya!");}else{d.classList.add("no");spk("غلط جواب، کوئی بات نہیں! Ghalat jawab!");}up();};ob.appendChild(d);});
+R[idx].o.forEach((x,j)=>{let d=document.createElement("div");d.className="op";d.innerHTML="<span>"+L[j]+"</span> "+x;d.onclick=()=>{if(ans)return;ans=true;nx.style.opacity=1;if(x==R[idx].a){d.classList.add("ok");coins+=10;votes+=1;likes+=1;spk("Correct! Reward mil gaya!");}else{d.classList.add("no");spk("Wrong answer!");}up();};ob.appendChild(d);});
 up();
 }
 function up(){let p=Math.round(idx/5);vf.style.width=p+"%";rn.style.left=p+"%";vt.innerText=votes;vh.innerText=votes;cn.innerText=coins;lk.innerText=likes;}
 function nxt(){if(!ans)return;idx++;show();}
 function cont(){w.style.display="none";b.style.display="block";show();}
-function hint(){alert("اشارہ Hint: تصویر Hint نہیں دے گی، سوچو!");}
-function spk(t){try{let u=new SpeechSynthesisUtterance(t);u.lang=document.getElementById("lg").value;u.rate=0.85;u.pitch=1.0;u.volume=1.0;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
-// DONO TARAF SE BOLEGA - SAWAL + JAWAB DONO
-function sp(){let q=R[idx].q+" . Option A "+R[idx].o[0]+" . Option B "+R[idx].o[1]+" . Option C "+R[idx].o[2]+" . Option D "+R[idx].o[3];spk(q);}
+function hint(){alert("Hint: Picture will not give hint, think!");}
+function spk(t){try{let u=new SpeechSynthesisUtterance(t);u.lang=document.getElementById("lg").value;u.rate=0.85;u.pitch=1.0;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function sp(){spk(R[idx].plain+" . Option A "+R[idx].o[0]+" . Option B "+R[idx].o[1]+" . Option C "+R[idx].o[2]+" . Option D "+R[idx].o[3]);}
 </script>
 </body>
 </html>
