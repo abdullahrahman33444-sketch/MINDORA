@@ -39,7 +39,7 @@ select{width:100%;padding:12px;border-radius:10px;font-size:15px}
 </style>
 </head>
 <body>
-<div id="a">
+<div id="homePage">
 <div class="t">🌙 MANDORA - 2027 🌙</div>
 <div class="h">MANDORA</div>
 <div class="s">✨ PLAY • THINK • WIN ✨</div>
@@ -51,7 +51,7 @@ SOCHO • SAMJHO • JEETO
 <button class="b" style="background:linear-gradient(90deg,#22c55e,#0ea5e9);color:#000" onclick="goMenu()">▶ START</button>
 <div style="font-size:11px">Same Version • 500 Levels • No Timer • No Repeat Question</div>
 </div>
-<div id="m" style="display:none">
+<div id="menuPage" style="display:none">
 <div style="display:flex;justify-content:space-between;padding:10px;font-size:13px">
 <span>🏆 LVL 7</span><span>🪙 2,450+</span><span>⭐ 86+</span><span>👍 <span id="vh">0</span></span><span>⚙️</span>
 </div>
@@ -63,7 +63,7 @@ SOCHO • SAMJHO • JEETO
 <button class="b g" onclick="st()">👤 PLAY SOLO</button>
 <button class="b bl" onclick="st()">👥 PLAY WITH FRIENDS</button>
 </div>
-<select id="lg" onchange="show()">
+<select id="langSel" onchange="show()">
 <option value="ur-PK">1. Urdu</option>
 <option value="en-US">2. English</option>
 <option value="bn-BD">3. Bengali</option>
@@ -122,7 +122,7 @@ SOCHO • SAMJHO • JEETO
 <div class="gb">🔒 🗺️<br>Coming Soon<br>GAME 3</div>
 </div>
 </div>
-<div id="b" style="display:none">
+<div id="quizPage" style="display:none">
 <div style="display:flex;justify-content:space-between;padding:10px;font-size:13px">
 <span>❤️ 3</span><span>Question <span id="qn">1</span> / 500</span><span>🪙 <span id="cn">1250</span></span><span>⭐ 5</span>
 </div>
@@ -141,7 +141,7 @@ SOCHO • SAMJHO • JEETO
 </div>
 <div id="ht" style="font-size:12px">Answer first, then Next will come</div>
 </div>
-<div id="w" style="display:none;padding:20px">
+<div id="winPage" style="display:none;padding:20px">
 <div style="font-size:50px">🎉 👏 🎁 🎡</div>
 <h1 id="wt" style="color:#FFD700">50 COMPLETE!</h1>
 <p id="wp"></p>
@@ -200,8 +200,33 @@ SOCHO • SAMJHO • JEETO
 </div>
 <div class="pop" id="pop"><div><h2 id="popT"></h2><p id="popP"></p><button class="b g" onclick="closePop()">OK</button></div></div>
 <script>
-let EM=["🦁","🐘","🐴","🦊","🐯","🦄","🐻","🐼","🐨","🐵","🦉","🦚","🐢","🐬","🦋","🌸","🌙","⭐","🍎","🍇","⚽","🎸","🚗","✈️","🏰","📚","💎","👑","🎁","🎈","🐶","🐱","🐷","🐮","🐔","🦆","🐝","🦀","🐙","🍓","🍊","🍋","🍉","🥭","🌹","🌻","🌊","🔥","❄️","🌍"];
-let B=[];
+var homePage=document.getElementById("homePage");
+var menuPage=document.getElementById("menuPage");
+var quizPage=document.getElementById("quizPage");
+var winPage=document.getElementById("winPage");
+var qn=document.getElementById("qn");
+var cn=document.getElementById("cn");
+var lk=document.getElementById("lk");
+var vt=document.getElementById("vt");
+var vh=document.getElementById("vh");
+var vf=document.getElementById("vf");
+var rn=document.getElementById("rn");
+var lv=document.getElementById("lv");
+var qt=document.getElementById("qt");
+var pe=document.getElementById("pe");
+var pt=document.getElementById("pt");
+var ob=document.getElementById("ob");
+var ansMsg=document.getElementById("ansMsg");
+var nx=document.getElementById("nx");
+var wt=document.getElementById("wt");
+var wp=document.getElementById("wp");
+var wb=document.getElementById("wb");
+var pop=document.getElementById("pop");
+var popT=document.getElementById("popT");
+var popP=document.getElementById("popP");
+var langSel=document.getElementById("langSel");
+var EM=["🦁","🐘","🐴","🦊","🐯","🦄","🐻","🐼","🐨","🐵","🦉","🦚","🐢","🐬","🦋","🌸","🌙","⭐","🍎","🍇","⚽","🎸","🚗","✈️","🏰","📚","💎","👑","🎁","🎈","🐶","🐱","🐷","🐮","🐔","🦆","🐝","🦀","🐙","🍓","🍊","🍋","🍉","🥭","🌹","🌻","🌊","🔥","❄️","🌍"];
+var B=[];
 B.push(["کس کے پاس الفاظ ہیں لیکن وہ بولتا نہیں؟|Who has words but never speaks?","کتاب|Book","گاڑی|Car","پنکھا|Fan","کتا|Dog"]);
 B.push(["وہ کیا ہے جو اوپر جاتا ہے نیچے نہیں آتا؟|What goes up but never comes down?","عمر|Age","دھوپ|Sunlight","پیسہ|Money","ہوا|Air"]);
 B.push(["وہ کیا ہے جس کی آنکھ ہے پر دیکھ نہیں سکتا؟|What has an eye but cannot see?","سوئی|Needle","شیشہ|Mirror","دروازہ|Door","کتاب|Book"]);
@@ -251,33 +276,6 @@ B.push(["وہ کیا ہے جو کڑوا ہے پر زہر نہیں؟|What is bitt
 B.push(["وہ کیا ہے جو بند ہوتا ہے پر تالا نہیں؟|What closes but has no lock?","آنکھ|Eye","منہ|Mouth","کتاب|Book","دل|Heart"]);
 B.push(["وہ کیا ہے جو نیچا ہے پر گڑھا نہیں؟|What is low but not pit?","آواز|Voice","زمین|Earth","دل|Heart","سایہ|Shadow"]);
 B.push(["وہ کیا ہے جو جلتا ہے پر راکھ نہیں بنتا؟|What burns but makes no ash?","پیاس|Thirst","لکڑی|Wood","کاغذ|Paper","آگ|Fire"]);
-let usedQ=[];
-let R=[];
 function makeDeck(){
-let arr=[];
-for(let i=0;i<B.length;i++)arr.push(i);
-for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));let t=arr[i];arr[i]=arr[j];arr[j]=t;}
-return arr;
-}
-let deck=makeDeck();
-let deckPos=0;
-function nextQ(){
-if(deckPos>=deck.length){deck=makeDeck();deckPos=0;}
-let bi=deck[deckPos++];
-let b=B[bi];
-let qp=b[0].split("|");
-let opts=[];
-for(let k=1;k<=4;k++){let p=b[k].split("|");opts.push({u:p[0],e:p[1]});}
-let s=Math.floor(Math.random()*4);
-let sh=[];
-for(let k=0;k<4;k++)sh.push(opts[(k+s)%4]);
-return {qu:qp[0],qe:qp[1],o:sh,au:opts[0].u,ae:opts[0].e};
-}
-for(let i=0;i<500;i++){let q=nextQ();q.l=i<150?"Easy":i<350?"Medium":"Hard";R.push(q);}
-let idx=0,coins=1250,votes=0,likes=0,ans=false,rew={};
-function lg(){return document.getElementById("lg").value;}
-function isUr(){let l=lg();return l=="ur-PK"||l=="ur";}
-function curQ(){if(isUr())return R[idx].qu;return R[idx].qe;}
-function curO(o){if(isUr())return o.u;return o.e;}
-function curA(){if(isUr())return R[idx].au;return R[idx].ae;}
-function goMenu(){try{speechSynthe
+var arr=[];
+fo
