@@ -3,120 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MANDORA - 2027 - 3D</title>
+<title>MANDORA - 2027 - 3D - V2 - MIC</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(180deg,#2b0a5e,#0b0b2a 60%,#1a0b3a);color:#fff;font-family:Arial;text-align:center;padding-bottom:75px}
-.h{font-size:44px;font-weight:900;background:linear-gradient(180deg,#fff7ae,#FFD700 45%,#ff8a00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 4px 0 #7a2b00,0 8px 18px rgba(255,215,0,.7);letter-spacing:1px}
-.s{color:#FFD700;font-size:14px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 8px #000}
-.c{margin:14px;background:linear-gradient(180deg,#2a1a6a,#17173a);border:2px solid #FFD700;border-radius:20px;padding:16px;box-shadow:0 10px 25px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.25)}
-.b{width:100%;padding:15px;border:0;border-radius:14px;font-size:18px;font-weight:900;margin:6px 0;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.4)}
-.g{background:linear-gradient(90deg,#22c55e,#0ea5e9);color:#fff;text-shadow:0 1px 2px #000}
+.h{font-size:44px;font-weight:900;background:linear-gradient(180deg,#fff7ae,#FFD700 45%,#ff8a00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 4px 0 #7a2b00,0 8px 18px rgba(255,215,0,.7)}
+.s{color:#FFD700;font-size:14px;font-weight:900;letter-spacing:2px}
+.c{margin:14px;background:linear-gradient(180deg,#2a1a6a,#17173a);border:2px solid #FFD700;border-radius:20px;padding:16px;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+.b{width:100%;padding:15px;border:0;border-radius:14px;font-size:18px;font-weight:900;margin:6px 0;cursor:pointer}
+.g{background:linear-gradient(90deg,#22c55e,#0ea5e9);color:#fff}
 .bl{background:linear-gradient(90deg,#0ea5e9,#6a2fd6);color:#fff}
 select{width:100%;padding:13px;border-radius:12px;font-size:15px;font-weight:700;border:2px solid #FFD700}
-.q{margin:14px;background:#fff;color:#111;border:2px solid #FFD700;border-radius:18px;padding:14px;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.q{margin:14px;background:#fff;color:#111;border:2px solid #FFD700;border-radius:18px;padding:14px;text-align:left}
 .q h2{line-height:1.6;margin:8px 0;font-size:20px}
 .pe{font-size:120px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
-.pe.d3{font-size:150px;filter:drop-shadow(0 0 22px #00e5ff) drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.pe.d3{font-size:150px;filter:drop-shadow(0 0 22px #00e5ff)}
 .o{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
-.op{background:linear-gradient(180deg,#2a3ad6,#1e2a7a);color:#fff;border:2px solid #FFD700;border-radius:14px;padding:14px;font-size:18px;cursor:pointer;text-align:left;min-height:56px;box-shadow:0 4px 0 #0a0f4a}
-.op span{background:#FFD700;color:#000;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;float:right;box-shadow:0 2px 0 #999}
+.op{background:linear-gradient(180deg,#2a3ad6,#1e2a7a);color:#fff;border:2px solid #FFD700;border-radius:14px;padding:14px;font-size:18px;cursor:pointer;text-align:left;min-height:56px}
+.op span{background:#FFD700;color:#000;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;float:right}
 .ok{background:#16a34a!important}
 .no{background:#dc2626!important}
-.v{max-width:420px;margin:8px auto;background:#22225a;border-radius:20px;height:26px;position:relative;box-shadow:inset 0 2px 6px #000}
+.v{max-width:420px;margin:8px auto;background:#22225a;border-radius:20px;height:26px;position:relative}
 .f{background:linear-gradient(90deg,#FFD700,#ff8a00);height:100%;border-radius:20px;width:0%}
 .r{position:absolute;top:0;font-size:20px}
 .bot{position:fixed;bottom:0;left:0;right:0;background:#11113a;display:flex;justify-content:space-around;padding:10px 0;font-size:11px;border-top:1px solid #333;z-index:10}
 .bot span{cursor:pointer;padding:4px 8px;border-radius:10px}
 .gm{display:flex;gap:8px}
-.gb{flex:1;background:linear-gradient(180deg,#2a1a6a,#17173a);border:1.5px solid #FFD700;border-radius:16px;padding:12px;font-size:12px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.gb{flex:1;background:linear-gradient(180deg,#2a1a6a,#17173a);border:1.5px solid #FFD700;border-radius:16px;padding:12px;font-size:12px}
 .pop{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:99}
 .pop div{background:#17173a;border:2px solid #FFD700;border-radius:18px;padding:20px;max-width:320px}
-.speakMid{width:100%;padding:12px;border:0;border-radius:12px;background:#FFD700;font-weight:900;font-size:15px;margin-top:8px;box-shadow:0 4px 0 #b8860b;cursor:pointer}
+.speakMid{width:100%;padding:13px;border:0;border-radius:12px;font-weight:900;font-size:16px;margin-top:8px;cursor:pointer}
+.micBtn{background:#dc2626;color:#fff;font-size:18px;padding:15px;box-shadow:0 4px 0 #7f1d1d}
 .bottomBtns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 8px}
 .bottomBtns button{flex:1;min-width:60px;padding:10px 6px;border:0;border-radius:20px;font-weight:900;font-size:13px;cursor:pointer}
+.newTag{background:#dc2626;color:#fff;font-weight:900;padding:8px;border-radius:10px;margin:10px;font-size:14px}
 </style>
 </head>
 <body>
-<!-- HOME - PICTURE 1 - 3D -->
 <div id="homePage">
-<div style="font-size:12px;color:#FFD700;font-weight:900;letter-spacing:2px;margin-top:10px">⭐ MANDORA - 2027 ⭐</div>
+<div class="newTag">🔥 NEW VERSION 3D - MIC WALA - V2 🔥</div>
+<div style="font-size:12px;color:#FFD700;font-weight:900;letter-spacing:2px">⭐ MANDORA - 2027 ⭐</div>
 <div class="h">MANDORA</div>
 <div class="s">PLAY - THINK - WIN</div>
-<div style="font-size:11px;color:#c4b5fd;margin-top:4px">👑 دماغ گھمانے والی گیم 👑</div>
 <div class="c">
-<div style="font-size:68px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))">🧞 🦁</div>
-<div style="font-size:26px;color:#FFD700;font-weight:900;text-shadow:0 3px 0 #7a2b00">PAHELI BUJHO</div>
-<div style="font-size:13px;margin-top:4px">SOCHO - SAMJHO - JEETO</div>
-<div style="font-size:11px;color:#a5f3fc;margin-top:6px">✨ 3D • Colourful • Plus ✨</div>
+<div style="font-size:68px">🧞 🦁</div>
+<div style="font-size:26px;color:#FFD700;font-weight:900">PAHELI BUJHO</div>
+<div style="font-size:13px">SOCHO - SAMJHO - JEETO</div>
+<div style="font-size:11px;color:#a5f3fc;margin-top:6px">✨ 3D • Colourful • Plus • MIC ✨</div>
 </div>
-<button class="b" style="background:linear-gradient(90deg,#22c55e,#0ea5e9);color:#fff;text-shadow:0 1px 2px #000" onclick="document.getElementById('homePage').style.display='none';document.getElementById('menuPage').style.display='block';">▶ START</button>
-<div style="font-size:11px;color:#FFD700;font-weight:700">Same Version • 500 Levels • No Timer • No Repeat</div>
+<button class="b" style="background:linear-gradient(90deg,#22c55e,#0ea5e9);color:#fff" onclick="document.getElementById('homePage').style.display='none';document.getElementById('menuPage').style.display='block';">▶ START</button>
+<div style="font-size:11px;color:#FFD700;font-weight:700">Same Version • 500 Levels • No Timer • No Repeat • V2</div>
 </div>
-<!-- MENU - PICTURE 3 - 3D -->
 <div id="menuPage" style="display:none">
-<div style="display:flex;justify-content:space-between;padding:10px;font-size:13px">
-<span>LVL 7</span><span>2450+</span><span>86+</span><span>Votes <span id="vh">0</span></span><span>Setting</span>
-</div>
+<div style="display:flex;justify-content:space-between;padding:10px;font-size:13px"><span>LVL 7</span><span>2450+</span><span>86+</span><span>Votes <span id="vh">0</span></span><span>Setting</span></div>
 <div class="h" style="font-size:36px">MANDORA</div>
 <div class="s">PLAY - THINK - WIN</div>
+<div class="newTag" style="margin:6px 14px">🔥 NEW V2 - 3D - MIC WALA 🔥</div>
 <div class="c">
-<div style="font-size:52px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))">🧞 🧠 🦁</div>
+<div style="font-size:52px">🧞 🧠 🦁</div>
 <div style="font-size:24px;color:#FFD700;font-weight:900">PAHELI BUJHO</div>
 <button class="b g" onclick="document.getElementById('menuPage').style.display='none';document.getElementById('quizPage').style.display='block';show();">PLAY SOLO</button>
 <button class="b bl" onclick="document.getElementById('menuPage').style.display='none';document.getElementById('quizPage').style.display='block';show();">PLAY WITH FRIENDS</button>
 </div>
 <select id="langSel" onchange="show()">
-<option value="ur-PK">1. Urdu</option>
-<option value="en-US">2. English</option>
-<option value="bn-BD">3. Bengali</option>
-<option value="pa">4. Punjabi</option>
-<option value="sd">5. Sindhi</option>
-<option value="skr">6. Saraiki</option>
-<option value="hnd">7. Hindko</option>
-<option value="ks">8. Kashmiri</option>
-<option value="ar-SA">9. Arabic</option>
-<option value="fa-IR">10. Persian</option>
-<option value="tr-TR">11. Turkish</option>
-<option value="zh-CN">12. Chinese</option>
-<option value="ne-NP">13. Nepali</option>
-<option value="hi-IN">14. Hindi</option>
-<option value="es-ES">15. Spanish</option>
-<option value="fr-FR">16. French</option>
-<option value="de-DE">17. German</option>
-<option value="it-IT">18. Italian</option>
-<option value="ru-RU">19. Russian</option>
-<option value="ja-JP">20. Japanese</option>
-<option value="ko-KR">21. Korean</option>
-<option value="id-ID">22. Indonesian</option>
-<option value="ms-MY">23. Malay</option>
-<option value="th-TH">24. Thai</option>
-<option value="vi-VN">25. Vietnamese</option>
-<option value="ta-IN">26. Tamil</option>
-<option value="te-IN">27. Telugu</option>
-<option value="mr-IN">28. Marathi</option>
-<option value="fil-PH">29. Filipino</option>
-<option value="ur">30. Roman Urdu</option>
-<option value="ps">31. Pashto</option>
-<option value="bal">32. Balochi</option>
-<option value="gu-IN">33. Gujarati</option>
-<option value="kn-IN">34. Kannada</option>
-<option value="ml-IN">35. Malayalam</option>
-<option value="or-IN">36. Odia</option>
-<option value="as-IN">37. Assamese</option>
-<option value="pa-IN">38. Punjabi India</option>
-<option value="si-LK">39. Sinhala</option>
-<option value="my-MM">40. Myanmar</option>
-<option value="km-KH">41. Khmer</option>
-<option value="lo-LA">42. Lao</option>
-<option value="am-ET">43. Amharic</option>
-<option value="sw-KE">44. Swahili</option>
-<option value="ha-NG">45. Hausa</option>
-<option value="yo-NG">46. Yoruba</option>
-<option value="pt-BR">47. Portuguese</option>
-<option value="nl-NL">48. Dutch</option>
-<option value="sv-SE">49. Swedish</option>
-<option value="uk-UA">50. Ukrainian</option>
+<option value="ur-PK">1. Urdu</option><option value="en-US">2. English</option><option value="bn-BD">3. Bengali</option><option value="pa">4. Punjabi</option><option value="sd">5. Sindhi</option><option value="skr">6. Saraiki</option><option value="hnd">7. Hindko</option><option value="ks">8. Kashmiri</option><option value="ar-SA">9. Arabic</option><option value="fa-IR">10. Persian</option><option value="tr-TR">11. Turkish</option><option value="zh-CN">12. Chinese</option><option value="ne-NP">13. Nepali</option><option value="hi-IN">14. Hindi</option><option value="es-ES">15. Spanish</option><option value="fr-FR">16. French</option><option value="de-DE">17. German</option><option value="it-IT">18. Italian</option><option value="ru-RU">19. Russian</option><option value="ja-JP">20. Japanese</option><option value="ko-KR">21. Korean</option><option value="id-ID">22. Indonesian</option><option value="ms-MY">23. Malay</option><option value="th-TH">24. Thai</option><option value="vi-VN">25. Vietnamese</option><option value="ta-IN">26. Tamil</option><option value="te-IN">27. Telugu</option><option value="mr-IN">28. Marathi</option><option value="fil-PH">29. Filipino</option><option value="ur">30. Roman Urdu</option><option value="ps">31. Pashto</option><option value="bal">32. Balochi</option><option value="gu-IN">33. Gujarati</option><option value="kn-IN">34. Kannada</option><option value="ml-IN">35. Malayalam</option><option value="or-IN">36. Odia</option><option value="as-IN">37. Assamese</option><option value="pa-IN">38. Punjabi India</option><option value="si-LK">39. Sinhala</option><option value="my-MM">40. Myanmar</option><option value="km-KH">41. Khmer</option><option value="lo-LA">42. Lao</option><option value="am-ET">43. Amharic</option><option value="sw-KE">44. Swahili</option><option value="ha-NG">45. Hausa</option><option value="yo-NG">46. Yoruba</option><option value="pt-BR">47. Portuguese</option><option value="nl-NL">48. Dutch</option><option value="sv-SE">49. Swedish</option><option value="uk-UA">50. Ukrainian</option>
 </select>
 <div style="color:#FFD700;margin-top:10px"><b>MORE GAMES</b></div>
 <div class="gm" style="padding:10px">
@@ -125,19 +75,18 @@ select{width:100%;padding:13px;border-radius:12px;font-size:15px;font-weight:700
 <div class="gb">🔒<br><b>GAME 3</b><br>Coming Soon</div>
 </div>
 </div>
-<!-- QUIZ - PICTURE 2 - 3D + SPEAK IN MIDDLE -->
 <div id="quizPage" style="display:none">
-<div style="display:flex;justify-content:space-between;padding:10px;font-size:13px">
-<span>❤️ Heart 3</span><span>Question <span id="qn">1</span> / 500</span><span>🪙 Coins <span id="cn">1250</span></span><span>⭐ Star 5</span>
-</div>
+<div style="display:flex;justify-content:space-between;padding:10px;font-size:13px"><span>❤️ Heart 3</span><span>Question <span id="qn">1</span> / 500</span><span>🪙 Coins <span id="cn">1250</span></span><span>⭐ Star 5</span></div>
 <div class="v"><div class="f" id="vf"></div><div class="r" id="rn" style="left:0%">🏃‍♂️</div></div>
 <div style="font-size:12px">Votes: <span id="vt">0</span> - Likes: <span id="lk">0</span></div>
 <div id="lv" style="color:#FFD700"><b>Level 1 - 500 / 1</b></div>
-<div class="q"><b>QUESTION</b><h2 id="qt"></h2>
-<button class="speakMid" onclick="listenQ()">🔊 SOUND - بول کر سنو</button>
+<div class="q"><b>QUESTION - V2 - MIC WALA</b><h2 id="qt"></h2>
+<button class="speakMid" style="background:#FFD700" onclick="listenQ()">🔊 SOUND - بول کر سنو</button>
+<button class="speakMid micBtn" onclick="startMic()">🎤 MIC - بول کر جواب دو - MIC DABAO</button>
+<div id="micMsg" style="font-size:13px;font-weight:900;color:#dc2626;margin-top:6px;display:none"></div>
 <button class="speakMid" style="background:#00e5ff" onclick="speakAns()">🔊 بول کر جواب بتاؤ - Speak Answer</button>
 </div>
-<div style="margin:14px;background:linear-gradient(180deg,#1a1033,#2a1a6a);border:2px solid #FFD700;border-radius:18px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.4)"><div class="pe" id="pe">🦁</div><div id="pt" style="font-size:12px;margin-top:6px">Picture - 50 / 1 - Normal till 50</div></div>
+<div style="margin:14px;background:linear-gradient(180deg,#1a1033,#2a1a6a);border:2px solid #FFD700;border-radius:18px;padding:14px"><div class="pe" id="pe">🦁</div><div id="pt" style="font-size:12px;margin-top:6px">Picture - 50 / 1 - Normal till 50</div></div>
 <div class="o" id="ob"></div>
 <div id="ansMsg" style="color:#FFD700;font-weight:900;margin:10px;display:none"></div>
 <div class="bottomBtns">
@@ -151,8 +100,7 @@ select{width:100%;padding:13px;border-radius:12px;font-size:15px;font-weight:700
 </div>
 <div id="winPage" style="display:none;padding:20px">
 <div style="font-size:50px">🎉 👏 🎁 🎡</div>
-<h1 id="wt" style="color:#FFD700">50 COMPLETE!</h1>
-<p id="wp"></p>
+<h1 id="wt" style="color:#FFD700">50 COMPLETE!</h1><p id="wp"></p>
 <div style="background:#17173a;border:2px dashed #FFD700;border-radius:14px;padding:12px;margin:10px;font-size:14px">🎁 LUCKY DRAW - Reward +100 Coins 🎁<br>3D START!</div>
 <button class="b g" id="wb" onclick="document.getElementById('winPage').style.display='none';document.getElementById('quizPage').style.display='block';show();">CONTINUE</button>
 <button class="b bl" onclick="document.getElementById('winPage').style.display='none';document.getElementById('menuPage').style.display='block';">HOME</button>
@@ -162,59 +110,21 @@ select{width:100%;padding:13px;border-radius:12px;font-size:15px;font-weight:700
 <div style="color:#FFD700;font-weight:900;font-size:22px;margin-top:6px">ULTRA SANSAR</div>
 <div style="font-size:12px">Gravity Puzzle Adventure</div>
 <div style="display:flex;gap:8px;margin-top:10px;text-align:left">
-<div style="flex:1;background:#17173a;border-radius:12px;padding:10px">
-<div style="font-weight:900;font-size:13px">Solo</div>
-<div style="font-size:11px">Play Offline</div>
-<div style="font-weight:900;font-size:13px;margin-top:10px">Play With Friends</div>
-<div style="font-size:11px">Online Mode</div>
-<div style="font-weight:900;font-size:12px;margin-top:10px;color:#FFD700">GAME FEATURES</div>
-<div style="font-size:11px;line-height:1.8">Challenging Changing Worlds<br>Challenging Levels<br>Collect Crystals<br>Solve Smart Puzzles<br>Exciting Portals</div>
-</div>
+<div style="flex:1;background:#17173a;border-radius:12px;padding:10px"><div style="font-weight:900;font-size:13px">Solo</div><div style="font-size:11px">Play Offline</div><div style="font-weight:900;font-size:13px;margin-top:10px">Play With Friends</div><div style="font-size:11px">Online Mode</div><div style="font-weight:900;font-size:12px;margin-top:10px;color:#FFD700">GAME FEATURES</div><div style="font-size:11px;line-height:1.8">Challenging Changing Worlds<br>Challenging Levels<br>Collect Crystals<br>Solve Smart Puzzles<br>Exciting Portals</div></div>
 <div style="flex:1.6;background:#1a1033;border:2px solid #FFD700;border-radius:14px;padding:8px">
 <div style="display:flex;justify-content:space-between;font-size:12px"><span>Level <span id="uLvl">5</span></span><span>Crystal <span id="uCr">3</span> / 5</span><span>Heart 3</span></div>
-<div style="position:relative;height:180px;background:linear-gradient(180deg,#6a2fd6,#3b1d8f);border-radius:12px;overflow:hidden;margin-top:6px">
-<div style="position:absolute;left:4px;top:45px;font-size:38px">🌀</div>
-<div style="position:absolute;right:4px;top:45px;font-size:38px">🟠</div>
-<div id="uBoy" style="position:absolute;left:45%;top:95px;font-size:42px">🧑‍🚀</div>
-<div id="uStar" onclick="uGetStar()" style="position:absolute;left:48%;top:30px;font-size:26px;cursor:pointer">⭐</div>
-<div style="position:absolute;bottom:0;left:0;right:0;height:28px;background:#8a5a2a">ROCK</div>
-</div>
-<div style="display:flex;gap:6px;margin-top:8px">
-<button onclick="uMove(-18)" style="flex:1;padding:10px;border-radius:10px;border:0;font-weight:900">LEFT</button>
-<button onclick="uJump()" style="flex:1;padding:10px;border-radius:10px;border:0;background:#FFD700;font-weight:900">UP</button>
-<button onclick="uGrav()" style="flex:1;padding:10px;border-radius:10px;border:0;background:#00e5ff;font-weight:900">GRAVITY</button>
-</div>
+<div style="position:relative;height:180px;background:linear-gradient(180deg,#6a2fd6,#3b1d8f);border-radius:12px;overflow:hidden;margin-top:6px"><div style="position:absolute;left:4px;top:45px;font-size:38px">🌀</div><div style="position:absolute;right:4px;top:45px;font-size:38px">🟠</div><div id="uBoy" style="position:absolute;left:45%;top:95px;font-size:42px">🧑‍🚀</div><div id="uStar" onclick="uGetStar()" style="position:absolute;left:48%;top:30px;font-size:26px;cursor:pointer">⭐</div><div style="position:absolute;bottom:0;left:0;right:0;height:28px;background:#8a5a2a">ROCK</div></div>
+<div style="display:flex;gap:6px;margin-top:8px"><button onclick="uMove(-18)" style="flex:1;padding:10px;border-radius:10px;border:0;font-weight:900">LEFT</button><button onclick="uJump()" style="flex:1;padding:10px;border-radius:10px;border:0;background:#FFD700;font-weight:900">UP</button><button onclick="uGrav()" style="flex:1;padding:10px;border-radius:10px;border:0;background:#00e5ff;font-weight:900">GRAVITY</button></div>
 <button onclick="uPortal()" style="width:100%;margin-top:6px;padding:10px;border-radius:10px;border:0;background:#22c55e;color:#fff;font-weight:900">PORTAL ME JAO</button>
-</div>
-</div>
+</div></div>
 <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:8px"><span>100+ Levels</span><span>New Challenges Always</span><span>Be a Champion!</span><span>Explore Unknown World</span></div>
 <button onclick="document.getElementById('ultra').style.display='none';document.getElementById('menuPage').style.display='block';" style="margin-top:8px;padding:8px 14px;border-radius:20px;border:0;background:#fff;font-weight:900">Back To Menu</button>
 </div>
-<div id="game3empty" style="display:none;margin:14px;background:#17173a;border:2px dashed #FFD700;border-radius:16px;padding:14px">
-<div style="color:#FFD700;font-weight:900">GAME 3 - KHALI JAGAH</div>
-<div style="font-size:12px">Yahan baad me teesri game aayegi</div>
-</div>
-<div id="game4empty" style="display:none;margin:14px;background:#17173a;border:2px dashed #FFD700;border-radius:16px;padding:14px">
-<div style="color:#FFD700;font-weight:900">GAME 4 - KHALI JAGAH</div>
-<div style="font-size:12px">Yahan baad me chauthi game aayegi</div>
-</div>
-<div class="bot">
-<span onclick="document.getElementById('quizPage').style.display='none';document.getElementById('ultra').style.display='none';document.getElementById('winPage').style.display='none';document.getElementById('menuPage').style.display='block';">Home</span>
-<span onclick="showNav('Leaderboard')">Leaderboard</span>
-<span onclick="showNav('Rewards')">Rewards</span>
-<span onclick="showNav('Daily')">Daily</span>
-<span onclick="showNav('Profile')">Profile</span>
-</div>
+<div class="bot"><span onclick="document.getElementById('quizPage').style.display='none';document.getElementById('ultra').style.display='none';document.getElementById('winPage').style.display='none';document.getElementById('menuPage').style.display='block';">Home</span><span onclick="showNav('Leaderboard')">Leaderboard</span><span onclick="showNav('Rewards')">Rewards</span><span onclick="showNav('Daily')">Daily</span><span onclick="showNav('Profile')">Profile</span></div>
 <div class="pop" id="pop" style="display:none"><div><h2 id="popT"></h2><p id="popP"></p><button class="b g" onclick="document.getElementById('pop').style.display='none';">OK</button></div></div>
 <script>
-var idx=0;
-var coins=1250;
-var votes=0;
-var likes=0;
-var ans=false;
-var rew={};
+var idx=0;var coins=1250;var votes=0;var likes=0;var ans=false;var rew={};
 var EM=["🦁","🐘","🐴","🦊","🐯","🦄","🐻","🐼","🐨","🐵","🦉","🦚","🐢","🐬","🦋","🌸","🌙","⭐","🍎","🍇","⚽","🎸","🚗","✈️","🏰","📚","💎","👑","🎁","🎈","🐶","🐱","🐷","🐮","🐔","🦆","🐝","🦀","🐙","🍓","🍊","🍋","🍉","🥭","🌹","🌻","🌊","🔥","❄️","🌍"];
-var EM3D=["🦁","🐯","🦅","🦜","🐘","🦒","🦓","🐼","🦊","🐺","🦁","🦄","🐴","🦏","🦛","🐊","🦈","🐳","🦋","🦚","👨‍🚀","👩‍🚀","🗽","🗼","🏰","🕌","🕍","🌉","🏯","🌋"];
 var B=[];
 B.push(["کس کے پاس الفاظ ہیں لیکن وہ بولتا نہیں؟|Who has words but never speaks?","کتاب|Book","گاڑی|Car","پنکھا|Fan","کتا|Dog"]);
 B.push(["وہ کیا ہے جو اوپر جاتا ہے نیچے نہیں آتا؟|What goes up but never comes down?","عمر|Age","دھوپ|Sunlight","پیسہ|Money","ہوا|Air"]);
@@ -250,4 +160,12 @@ B.push(["وہ کیا ہے جو نرم ہے پر روئی نہیں؟|What is soft
 B.push(["وہ کیا ہے جو سخت ہے پر پتھر نہیں؟|What is hard but not stone?","وعدہ|Promise","لوہا|Iron","سچ|Truth","دل|Heart"]);
 B.push(["وہ کیا ہے جو اونچا ہے پر پہاڑ نہیں؟|What is high but not mountain?","آسمان|Sky","حوصلہ|Courage","درخت|Tree","مینار|Tower"]);
 B.push(["وہ کیا ہے جو تیز ہے پر چاقو نہیں؟|What is sharp but not knife?","دماغ|Mind","زبان|Tongue","آنکھ|Eye","عقل|Wisdom"]);
-B.push(["وہ کیا ہے جو گول ہے پر گیند نہیں؟|What is round but not 
+B.push(["وہ کیا ہے جو گول ہے پر گیند نہیں؟|What is round but not ball?","چاند|Moon","سورج|Sun","روٹی|Bread","آنکھ|Eye"]);
+B.push(["وہ کیا ہے جو لمبا ہے پر سانپ نہیں؟|What is long but not snake?","سڑک|Road","دریا|River","رات|Night","یاد|Memory"]);
+B.push(["وہ کیا ہے جو چھوٹا ہے پر چیونٹی نہیں؟|What is small but not ant?","بیج|Seed","نقطہ|Dot","بچہ|Child","دل|Heart"]);
+B.push(["وہ کیا ہے جو کاٹتا ہے پر دانت نہیں رکھتا؟|What cuts without teeth?","کینچی|Scissors","چاقو|Knife","ہوا|Air","زبان|Tongue"]);
+B.push(["وہ کیا ہے جو ہنستا ہے پر منہ نہیں رکھتا؟|What laughs without mouth?","جھرنا|Waterfall","بچہ|Child","پھول|Flower","ہوا|Air"]);
+B.push(["وہ کیا ہے جو گھومتا ہے پر چکر نہیں آتا؟|What spins but never dizzy?","زمین|Earth","پنکھا|Fan","بچہ|Child","پہیہ|Wheel"]);
+B.push(["وہ کیا ہے جو سست ہے پر کاہل نہیں؟|What is slow but not lazy?","کچھوا|Turtle","وقت|Time","دریا|River","بچہ|Child"]);
+B.push(["وہ کیا ہے جو موٹا ہے پر ہاتھی نہیں؟|What is thick but not elephant?","کتاب|Book","دیوار|Wall","درخت|Tree","دل|Heart"]);
+B.push(["وہ کیا ہے جو پتلا ہے پر دھاگہ نہیں؟|What is thin b
