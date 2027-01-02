@@ -42,12 +42,10 @@ select{width:100%;padding:12px;border-radius:10px;font-size:15px}
 <div class="h" style="font-size:34px">MANDORA</div><div class="s">✨ PLAY • THINK • WIN ✨</div>
 <div class="c"><div style="font-size:44px">🧞 🧠 🦁</div><div style="font-size:23px;color:#FFD700"><b>PAHELI BUJHO</b></div>
 <button class="b g" onclick="st()">👤 PLAY SOLO</button><button class="b bl" onclick="st()">👥 PLAY WITH FRIENDS</button></div>
-<!-- 50 LANGUAGES - SCREEN ENGLISH HI RAHEGI -->
 <select id="lg" onchange="show()">
 <option value="ur-PK">1. Urdu</option><option value="en-US">2. English</option><option value="bn-BD">3. Bengali</option><option value="pa">4. Punjabi</option><option value="sd">5. Sindhi</option><option value="skr">6. Saraiki</option><option value="hnd">7. Hindko</option><option value="ks">8. Kashmiri</option><option value="ar-SA">9. Arabic</option><option value="fa-IR">10. Persian</option><option value="tr-TR">11. Turkish</option><option value="zh-CN">12. Chinese</option><option value="ne-NP">13. Nepali</option><option value="hi-IN">14. Hindi</option><option value="es-ES">15. Spanish</option><option value="fr-FR">16. French</option><option value="de-DE">17. German</option><option value="it-IT">18. Italian</option><option value="ru-RU">19. Russian</option><option value="ja-JP">20. Japanese</option><option value="ko-KR">21. Korean</option><option value="id-ID">22. Indonesian</option><option value="ms-MY">23. Malay</option><option value="th-TH">24. Thai</option><option value="vi-VN">25. Vietnamese</option><option value="ta-IN">26. Tamil</option><option value="te-IN">27. Telugu</option><option value="mr-IN">28. Marathi</option><option value="fil-PH">29. Filipino</option><option value="ur">30. Roman Urdu</option><option value="ps">31. Pashto</option><option value="bal">32. Balochi</option><option value="gu-IN">33. Gujarati</option><option value="kn-IN">34. Kannada</option><option value="ml-IN">35. Malayalam</option><option value="or-IN">36. Odia</option><option value="as-IN">37. Assamese</option><option value="pa-IN">38. Punjabi India</option><option value="si-LK">39. Sinhala</option><option value="my-MM">40. Myanmar</option><option value="km-KH">41. Khmer</option><option value="lo-LA">42. Lao</option><option value="am-ET">43. Amharic</option><option value="sw-KE">44. Swahili</option><option value="ha-NG">45. Hausa</option><option value="yo-NG">46. Yoruba</option><option value="pt-BR">47. Portuguese</option><option value="nl-NL">48. Dutch</option><option value="sv-SE">49. Swedish</option><option value="uk-UA">50. Ukrainian</option>
 </select>
 <div style="color:#FFD700"><b>✨ MORE GAMES ✨</b></div>
-<!-- 3 AUR GAME KI JAGAH - SAFE, IS GAME KO NUQSAN NAHI -->
 <div class="gm" style="padding:10px"><div class="gb">🔒 ♟️<br>Coming Soon<br>GAME 1</div><div class="gb">🔒 🃏<br>Coming Soon<br>GAME 2</div><div class="gb">🔒 🗺️<br>Coming Soon<br>GAME 3</div></div>
 </div>
 <div id="b" style="display:none">
@@ -61,6 +59,7 @@ select{width:100%;padding:12px;border-radius:10px;font-size:15px}
 <div id="ansMsg" style="color:#FFD700;font-weight:900;margin:10px;display:none"></div>
 <div style="margin:12px;display:flex;justify-content:center;gap:10px">
 <button onclick="hint()" style="background:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:bold">💡 Hint</button>
+<button onclick="back()" style="background:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:900">⬅ Back</button>
 <button id="nx" onclick="nxt()" style="background:#FFD700;border:0;border-radius:20px;padding:8px 16px;font-weight:900;opacity:.4">Next ➡</button>
 <button onclick="speakAns()" style="background:#00e5ff;border:0;border-radius:20px;padding:8px 14px;font-weight:900">🔊 Speak Answer</button>
 </div>
@@ -70,20 +69,18 @@ select{width:100%;padding:12px;border-radius:10px;font-size:15px}
 <div class="bot"><span onclick="goMenu()">🏠<br>Home</span><span onclick="showNav('Leaderboard')">🏆<br>Leaderboard</span><span onclick="showNav('Rewards')">🎁<br>Rewards</span><span onclick="showNav('Daily')">📅<br>Daily</span><span onclick="showNav('Profile')">👤<br>Profile</span></div>
 <div class="pop" id="pop"><div><h2 id="popT"></h2><p id="popP"></p><button class="b g" onclick="closePop()">OK</button></div></div>
 <script>
-// 3 GAME SAFE SYSTEM - ALAG, IS GAME KO NUQSAN NAHI
 window.GAME1={ready:1,slot:"game1"};window.GAME2={ready:1,slot:"game2"};window.GAME3={ready:1,slot:"game3"};
 let EM=["🦁","🐘","🐴","🦊","🐯","🦄","🐻","🐼","🐨","🐵","🦉","🦚","🐢","🐬","🦋","🌸","🌙","⭐","🍎","🍇","⚽","🎸","🚗","✈️","🏰","📚","💎","👑","🎁","🎈"];
-// Q = URDU | ENGLISH | BENGALI - BAQI LANGUAGE MEIN ENGLISH Q + USI LANGUAGE KI AWAZ
 let B=[
 ["کس کے پاس الفاظ ہیں لیکن وہ بولتا نہیں؟|Who has words but never speaks?|কার কাছে শব্দ আছে কিন্তু সে কথা বলে না?","کتاب|Book|বই","گاڑی|Car|গাড়ি","پنکھا|Fan|ফ্যান","کتا|Dog|কুকুর"],
 ["وہ کیا ہے جو اوپر جاتا ہے نیچے نہیں آتا؟|What goes up but never comes down?|কী উপরে যায় কিন্তু নিচে আসে না?","عمر|Age|বয়স","دھوپ|Sunlight|রোদ","پیسہ|Money|টাকা","ہوا|Air|বাতাস"],
 ["وہ کیا ہے جس کی آنکھ ہے پر دیکھ نہیں سکتا؟|What has an eye but cannot see?|কার চোখ আছে কিন্তু দেখতে পারে না?","سوئی|Needle|সুই","شیشہ|Mirror|আয়না","دروازہ|Door|দরজা","کتاب|Book|বই"],
 ["وہ کیا ہے جو ہمیشہ آتا ہے کبھی پہنچتا نہیں؟|What always comes but never arrives?|কী সবসময় আসে কিন্তু কখনো পৌঁছায় না?","کل|Tomorrow|আগামীকাল","آج|Today|আজ","رات|Night|রাত","صبح|Morning|সকাল"],
-["وہ کیا ہے جو ٹوٹے تو آواز نہیں آتی؟|What breaks without sound?|কী ভাঙলে শব্দ হয় না?","وعدہ|Promise|প্রতিশ্রুতি","شیشہ|Glass|কাচ","انڈا|Egg|ডিম","دل|Heart|হৃদয়"],
+["وہ کیا ہے جو ٹوٹے تو آواز نہیں آتی؟|What breaks without sound?|কী ভাঙলে শব্দ হয় না?","وعدہ|Promise|প্রতিশ্রুতি","شیشہ|Glass|کাচ","انڈا|Egg|ডিম","دل|Heart|ہৃদয়"],
 ["وہ کیا ہے جس کے دانت ہیں پر کاٹ نہیں سکتا؟|What has teeth but cannot bite?|কার দাঁত আছে কিন্তু কামড়াতে পারে না?","کنگھی|Comb|চিরুনি","چابی|Key|চাবি","آری|Saw|করাত","زنجیر|Chain|শিকল"],
 ["وہ کیا ہے جو پانی میں رہتا ہے پر گیلا نہیں ہوتا؟|What lives in water but never gets wet?|কী পানিতে থাকে কিন্তু ভেজে না?","سایہ|Shadow|ছায়া","مچھلی|Fish|মাছ","کنول|Lotus|পদ্ম","برف|Ice|বরফ"],
-["وہ کیا ہے جو جتنا نکالو اتنا بڑھتا ہے؟|What grows the more you take from it?|যত নেবে তত বাড়ে কী?","علم|Knowledge|জ্ঞান","کنواں|Well|কূপ","گڑھا|Pit|গর্ত","دماغ|Brain|মস্তিষ্ক"],
-["وہ کیا ہے جو صرف بولنے پر ٹوٹتا ہے؟|What breaks only when you speak?|কী শুধু কথা বললে ভাঙে?","خاموشی|Silence|নীরবতা","وعدہ|Promise|প্রতিশ্রুতি","شیشہ|Glass|কাচ","دل|Heart|হৃদয়"],
+["وہ کیا ہے جو جتنا نکالو اتنا بڑھتا ہے؟|What grows the more you take from it?|যত নেবে তত বাড়ে কী?","علم|Knowledge|জ্ঞান","کنواں|Well|کূপ","گڑھا|Pit|গর্ত","دماغ|Brain|মস্তিষ্ক"],
+["وہ کیا ہے جو صرف بولنے پر ٹوٹتا ہے؟|What breaks only when you speak?|কী শুধু কথা বললে ভাঙে?","خاموشی|Silence|নীরবতা","وعدہ|Promise|প্রতিশ্রুতি","شیشہ|Glass|কাচ","دل|Heart|ہৃদয়"],
 ["وہ کیا ہے جو سب کے پاس ہے پر کوئی دیکھ نہیں سکتا؟|What everyone has but no one can see?|সবার কাছে আছে কিন্তু কেউ দেখতে পারে না কী?","نام|Name|নাম","سانس|Breath|শ্বাস","خواب|Dream|স্বপ্ন","نصیب|Fate|ভাগ্য"]
 ];
 let R=[];
@@ -95,14 +92,13 @@ function isBn(){return lg()=="bn-BD"||lg()=="as-IN";}
 function curQ(){if(isBn())return R[idx].qb;if(isUr())return R[idx].qu;return R[idx].qe;}
 function curO(o){if(isBn())return o.bn;if(isUr())return o.u;return o.e;}
 function curA(){if(isBn())return R[idx].ab;if(isUr())return R[idx].au;return R[idx].ae;}
-function goMenu(){a.style.display="none";b.style.display="none";w.style.display="none";m.style.display="block";}
-function st(){a.style.display="none";m.style.display="none";w.style.display="none";b.style.display="block";show();}
+function goMenu(){try{speechSynthesis.cancel();}catch(e){}a.style.display="none";b.style.display="none";w.style.display="none";m.style.display="block";}
+function st(){try{speechSynthesis.cancel();}catch(e){}a.style.display="none";m.style.display="none";w.style.display="none";b.style.display="block";show();}
 function show(){
 if(idx>=500){b.style.display="none";w.style.display="block";wt.innerText="🏆 500 COMPLETE!";wp.innerText="Champion! Coins "+coins;wb.style.display="none";return;}
 if(idx>0&&idx%50==0&&!rew[idx]){rew[idx]=1;b.style.display="none";w.style.display="block";wt.innerText="🎉 "+idx+" COMPLETE!";wp.innerText="Reward +100 Coins, Lucky Draw! 🎁🎡";coins+=100;votes+=50;likes+=1;return;}
 ans=false;nx.style.opacity=.4;qn.innerText=idx+1;cn.innerText=coins;lk.innerText=likes;ansMsg.style.display="none";
 lv.innerText="Level "+(idx+1)+" - 500 / "+(idx+1)+" - "+R[idx].l;
-// SAWAL AAGE JAYEGA TO BARA HOTA JAYEGA
 let fs=19+Math.min(idx*0.04,5);qt.style.fontSize=fs+"px";
 qt.innerText=(idx+1)+". "+curQ();
 pe.innerText=EM[idx%EM.length];
@@ -123,15 +119,15 @@ let all=document.querySelectorAll(".op");
 all.forEach(el=>{if(el.dataset.v==curA())el.classList.add("ok");});
 ansMsg.style.display="block";
 ansMsg.innerText="✅ صحیح جواب / Correct Answer: "+curA();
-// GHALAT PAR BHI SAHI JAWAB BOL KAR BATAYEGA
 spk(isBn()?"ভুল উত্তর! সঠিক উত্তর হলো "+curA():isUr()?"غلط جواب! صحیح جواب ہے "+curA():"Wrong! Correct answer is "+curA());
 }
 up();};ob.appendChild(d);});
 up();
 }
 function up(){let p=Math.round(idx/5);vf.style.width=p+"%";rn.style.left=p+"%";vt.innerText=votes;vh.innerText=votes;cn.innerText=coins;lk.innerText=likes;}
-function nxt(){if(!ans)return;idx++;show();}
-function cont(){w.style.display="none";b.style.display="block";show();}
+function nxt(){if(!ans)return;try{speechSynthesis.cancel();}catch(e){}idx++;show();}
+function back(){if(idx<=0)return;try{speechSynthesis.cancel();}catch(e){}idx--;rew[idx]=1;show();}
+function cont(){try{speechSynthesis.cancel();}catch(e){}w.style.display="none";b.style.display="block";show();}
 function hint(){alert("Hint: Picture will not give hint!");}
 function spk(t){try{let u=new SpeechSynthesisUtterance(t);u.lang=lg();u.rate=0.60;u.pitch=1.0;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 function listenQ(){spk(curQ());}
