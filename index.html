@@ -171,7 +171,7 @@ SOCHO - SAMJHO - JEETO
 <button onclick="uJump()" style="flex:1;padding:10px;border-radius:10px;border:0;background:#FFD700;font-weight:900">UP</button>
 <button onclick="uGrav()" style="flex:1;padding:10px;border-radius:10px;border:0;background:#00e5ff;font-weight:900">GRAVITY</button>
 </div>
-<button onclick="uPortal()" style="width:100%;margin-top:6px;padding:10px;border-radius:10px;border:0;background:#22c55e;color:#fff;font-weight:900">PORTAL ME JAO</button>
+<button onclick="uPortal()" style="width:100%;margin-top:6px;padding:10px;border:0;border-radius:10px;background:#22c55e;color:#fff;font-weight:900">PORTAL ME JAO</button>
 </div>
 </div>
 <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:8px"><span>100+ Levels</span><span>New Challenges Always</span><span>Be a Champion!</span><span>Explore Unknown World</span></div>
@@ -207,8 +207,6 @@ B.push(["وہ کیا ہے جو اوپر جاتا ہے نیچے نہیں آتا؟
 B.push(["وہ کیا ہے جس کی آنکھ ہے پر دیکھ نہیں سکتا؟|What has an eye but cannot see?","سوئی|Needle","شیشہ|Mirror","دروازہ|Door","کتاب|Book"]);
 B.push(["وہ کیا ہے جو ہمیشہ آتا ہے کبھی پہنچتا نہیں؟|What always comes but never arrives?","کل|Tomorrow","آج|Today","رات|Night","صبح|Morning"]);
 B.push(["وہ کیا ہے جو ٹوٹے تو آواز نہیں آتی؟|What breaks without sound?","وعدہ|Promise","شیشہ|Glass","انڈا|Egg","دل|Heart"]);
-B.push(["وہ کیا ہے جس کے دانت ہیں پر کاٹ نہیں سکتا؟|What has teeth but cannot bite?","کنگھی|Comb","چابی|Key","آری|Saw","زنجیر|Chain"]);
-B.push(["وہ کیا ہے جو پانی میں رہتا ہے پر گیلا نہیں ہوتا؟|What lives in water but never gets wet?","سایہ|Shadow","مچھلی|Fish","کنول|Lotus","برف|Ice"]);
 B.push(["وہ کیا ہے جو جتنا نکالو اتنا بڑھتا ہے؟|What grows the more you take from it?","علم|Knowledge","کنواں|Well","گڑھا|Pit","دماغ|Brain"]);
 B.push(["وہ کیا ہے جو صرف بولنے پر ٹوٹتا ہے؟|What breaks only when you speak?","خاموشی|Silence","وعدہ|Promise","شیشہ|Glass","دل|Heart"]);
 B.push(["وہ کیا ہے جو سب کے پاس ہے پر کوئی دیکھ نہیں سکتا؟|What everyone has but no one can see?","نام|Name","سانس|Breath","خواب|Dream","نصیب|Fate"]);
@@ -265,4 +263,61 @@ var bi=deck[deckPos++];
 var qItem=B[bi];
 var qp=qItem[0].split("|");
 var opts=[];
-for(var k=1;k<=
+for(var k=1;k<=4;k++){var p=qItem[k].split("|");opts.push({u:p[0],e:p[1]});}
+var s=Math.floor(Math.random()*4);
+var sh=[];
+for(var k=0;k<4;k++)sh.push(opts[(k+s)%4]);
+return {qu:qp[0],qe:qp[1],o:sh,au:opts[0].u,ae:opts[0].e};
+}
+var R=[];
+for(var i=0;i<500;i++){var qq=nextQ();qq.l=i<150?"Easy":i<350?"Medium":"Hard";R.push(qq);}
+function getLang(){return document.getElementById("langSel").value;}
+function isUr(){var l=getLang();return l=="ur-PK"||l=="ur";}
+function curQ(){if(isUr())return R[idx].qu;return R[idx].qe;}
+function curO(o){if(isUr())return o.u;return o.e;}
+function curA(){if(isUr())return R[idx].au;return R[idx].ae;}
+function show(){
+if(idx>=500){document.getElementById("quizPage").style.display="none";document.getElementById("winPage").style.display="block";document.getElementById("wt").innerText="500 COMPLETE!";document.getElementById("wp").innerText="Champion! Coins "+coins;document.getElementById("wb").style.display="none";return;}
+if(idx>0&&idx%50==0&&!rew[idx]){rew[idx]=1;document.getElementById("quizPage").style.display="none";document.getElementById("winPage").style.display="block";document.getElementById("wt").innerText=idx+" COMPLETE!";document.getElementById("wp").innerText="Reward +100 Coins, Lucky Draw! 3D START!";coins+=100;votes+=50;likes+=1;return;}
+ans=false;
+document.getElementById("nx").style.opacity=.4;
+document.getElementById("qn").innerText=idx+1;
+document.getElementById("cn").innerText=coins;
+document.getElementById("lk").innerText=likes;
+document.getElementById("ansMsg").style.display="none";
+document.getElementById("lv").innerText="Level "+(idx+1)+" - 500 / "+(idx+1)+" - "+R[idx].l;
+document.getElementById("qt").innerText=(idx+1)+". "+curQ();
+document.getElementById("pe").innerText=EM[idx%EM.length];
+if(idx<50){document.getElementById("pe").className="pe";document.getElementById("pt").innerText="Picture - 50 / "+(idx+1)+" - Normal till 50";}
+else{document.getElementById("pe").className="pe d3";document.getElementById("pt").innerText="Picture - 3D - "+(idx+1)+" - 3D + Entertainment!";}
+var ob=document.getElementById("ob");
+ob.innerHTML="";
+var L=["A","B","C","D"];
+R[idx].o.forEach(function(x,j){
+var d=document.createElement("div");d.className="op";d.dataset.v=curO(x);d.innerHTML="<span>"+L[j]+"</span> "+curO(x);
+d.onclick=function(){
+if(ans)return;ans=true;document.getElementById("nx").style.opacity=1;
+if(curO(x)==curA()){d.classList.add("ok");coins+=10;votes+=1;likes+=1;document.getElementById("ansMsg").style.display="block";document.getElementById("ansMsg").innerText="Sahi Jawab! Vote +1";spk("Shabash! Sahi jawab diya hai!");}
+else{d.classList.add("no");var all=document.querySelectorAll(".op");all.forEach(function(el){if(el.dataset.v==curA())el.classList.add("ok");});document.getElementById("ansMsg").style.display="block";document.getElementById("ansMsg").innerText="Sahi Jawab: "+curA();spk("Galat jawab! Sahi jawab hai "+curA());}
+up();};ob.appendChild(d);});
+up();
+}
+function up(){var p=Math.round(idx/5);document.getElementById("vf").style.width=p+"%";document.getElementById("rn").style.left=p+"%";document.getElementById("vt").innerText=votes;document.getElementById("vh").innerText=votes;document.getElementById("cn").innerText=coins;document.getElementById("lk").innerText=likes;}
+function nxt(){if(!ans)return;try{speechSynthesis.cancel();}catch(e){}idx++;show();}
+function back(){if(idx<=0)return;try{speechSynthesis.cancel();}catch(e){}idx--;rew[idx]=1;show();}
+function hint(){alert("Hint: Picture will not give hint!");}
+function spk(t){try{var u=new SpeechSynthesisUtterance(t);u.lang=getLang();u.rate=0.60;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function listenQ(){spk(curQ());}
+function speakAns(){var s="Option A "+curO(R[idx].o[0])+" . Option B "+curO(R[idx].o[1])+" . Option C "+curO(R[idx].o[2])+" . Option D "+curO(R[idx].o[3]);spk(s);}
+function showNav(name){document.getElementById("popT").innerText=name;document.getElementById("popP").innerText="Coins: "+coins+" | Level: "+(idx+1)+" | Likes: "+likes+" | Votes: "+votes;document.getElementById("pop").style.display="flex";}
+var uX=45,uY=95,uG=1,uC=3,uL=5;
+function uMove(d){uX=Math.max(5,Math.min(85,uX+d));document.getElementById("uBoy").style.left=uX+"%";}
+function uJump(){uY=45;document.getElementById("uBoy").style.top=uY+"px";setTimeout(function(){uY=95;document.getElementById("uBoy").style.top="95px";},400);}
+function uGrav(){uG=uG==1?-1:1;document.getElementById("uBoy").style.transform=uG==1?"scaleY(1)":"scaleY(-1)";}
+function uGetStar(){if(uC>=5)return;uC++;document.getElementById("uCr").innerText=uC;document.getElementById("uStar").style.display="none";if(uC>=5)alert("5 Crystal mil gaye! Ab Portal me jao!");}
+function uPortal(){if(uC<5){alert("Pehle 5 Crystal jama karo! Abhi "+uC+" / 5 hain - Star par click karo!");return;}uL++;uC=0;document.getElementById("uLvl").innerText=uL;document.getElementById("uCr").innerText="0";document.getElementById("uStar").style.display="block";alert("Sahi Portal! Level "+uL+" khul gaya!");}
+function uSolo(){alert("Solo - Offline Mode ON");}
+function uFriend(){alert("Play With Friends - Online Mode - Baad me aayega");}
+</script>
+</body>
+</html>
