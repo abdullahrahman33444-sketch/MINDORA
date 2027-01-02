@@ -23,7 +23,11 @@ select{width:100%;padding:11px;border-radius:10px}
 .v{max-width:420px;margin:8px auto;background:#22225a;border-radius:20px;height:26px;position:relative}
 .f{background:#FFD700;height:100%;border-radius:20px;width:0%}.r{position:absolute;top:0;font-size:20px}
 .bot{position:fixed;bottom:0;left:0;right:0;background:#11113a;display:flex;justify-content:space-around;padding:9px 0;font-size:11px;border-top:1px solid #333}
+.bot span{cursor:pointer;padding:4px 8px;border-radius:10px}
+.bot span:active{background:#333}
 .gm{display:flex;gap:8px}.gb{flex:1;background:#17173a;border:1.5px dashed #FFD700;border-radius:14px;padding:10px;font-size:12px}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:99}
+.pop div{background:#17173a;border:2px solid #FFD700;border-radius:16px;padding:20px;max-width:320px}
 </style>
 </head>
 <body>
@@ -50,21 +54,21 @@ select{width:100%;padding:11px;border-radius:10px}
 <div class="v"><div class="f" id="vf"></div><div class="r" id="rn" style="left:0%">🏃‍♂️</div></div>
 <div style="font-size:12px">Votes: <span id="vt">0</span> • Likes: <span id="lk">0</span></div>
 <div id="lv" style="color:#FFD700"><b>Level 1 - 500 / 1</b></div>
-<div class="q"><b>QUESTION</b><h2 id="qt"></h2>
-<!-- UPAR SUNNE WALA ALAG -->
-<button class="ls" onclick="listenQ()">🔊 Listen - Suno</button></div>
+<div class="q"><b>QUESTION</b><h2 id="qt"></h2><button class="ls" onclick="listenQ()">🔊 Listen - Suno</button></div>
 <div class="p"><div class="pe" id="pe">🦁</div><div id="pt" style="font-size:12px;margin-top:6px">Picture - 50 / 1 - Normal till 50</div></div>
 <div class="o" id="ob"></div>
+<div id="ansMsg" style="color:#FFD700;font-weight:900;margin:10px;display:none"></div>
 <div style="margin:12px;display:flex;justify-content:center;gap:10px">
 <button onclick="hint()" style="background:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:bold">💡 Hint</button>
 <button id="nx" onclick="nxt()" style="background:#FFD700;border:0;border-radius:20px;padding:8px 16px;font-weight:900;opacity:.4">Next ➡</button>
-<!-- NEECHE SUNANE WALA ALAG -->
 <button onclick="speakAns()" style="background:#00e5ff;border:0;border-radius:20px;padding:8px 14px;font-weight:900">🔊 Speak Answer</button>
 </div>
 <div id="ht" style="font-size:12px">Answer first, then Next will come</div>
 </div>
 <div id="w" style="display:none;padding:20px"><div style="font-size:50px">🎉 👏 🎁 🎡</div><h1 id="wt" style="color:#FFD700">50 COMPLETE!</h1><p id="wp"></p><button class="b g" id="wb" onclick="cont()">➡ CONTINUE</button><button class="b bl" onclick="goMenu()">🏠 HOME</button></div>
-<div class="bot"><span>🏠<br>Home</span><span>🏆<br>Leaderboard</span><span>🎁<br>Rewards</span><span>📅<br>Daily</span><span>👤<br>Profile</span></div>
+<!-- BOTTOM NAV - AB SAB CLICK HONGE -->
+<div class="bot"><span onclick="goMenu()">🏠<br>Home</span><span onclick="showNav('Leaderboard')">🏆<br>Leaderboard</span><span onclick="showNav('Rewards')">🎁<br>Rewards</span><span onclick="showNav('Daily')">📅<br>Daily</span><span onclick="showNav('Profile')">👤<br>Profile</span></div>
+<div class="pop" id="pop"><div><h2 id="popT"></h2><p id="popP"></p><button class="b g" onclick="closePop()">OK</button></div></div>
 <script>
 window.GAME2={ready:1,slot:"game2",version:"separate"};
 let EM=["🦁","🐘","🐴","🦊","🐯","🦄","🐻","🐼","🐨","🐵","🦉","🦚","🐢","🐬","🦋","🌸","🌙","⭐","🍎","🍇","⚽","🎸","🚗","✈️","🏰","📚","💎","👑","🎁","🎈"];
@@ -92,14 +96,28 @@ function st(){a.style.display="none";m.style.display="none";w.style.display="non
 function show(){
 if(idx>=500){b.style.display="none";w.style.display="block";wt.innerText="🏆 500 COMPLETE!";wp.innerText="Champion! Coins "+coins;wb.style.display="none";return;}
 if(idx>0&&idx%50==0&&!rew[idx]){rew[idx]=1;b.style.display="none";w.style.display="block";wt.innerText="🎉 "+idx+" COMPLETE!";wp.innerText="Reward +100 Coins, Lucky Draw! 🎁🎡";coins+=100;votes+=50;likes+=1;return;}
-ans=false;nx.style.opacity=.4;qn.innerText=idx+1;cn.innerText=coins;lk.innerText=likes;
+ans=false;nx.style.opacity=.4;qn.innerText=idx+1;cn.innerText=coins;lk.innerText=likes;ansMsg.style.display="none";
 lv.innerText="Level "+(idx+1)+" - 500 / "+(idx+1)+" - "+R[idx].l;
 qt.innerText=(idx+1)+". "+curQ();
 pe.innerText=EM[idx%EM.length];
 if(idx<50){pe.className="pe";pt.innerText="Picture - 50 / "+(idx+1)+" - Normal till 50";}
 else{pe.className="pe d3";pt.innerText="Picture - 3D 🔥 - "+(idx+1);}
 ob.innerHTML="";let L=["A","B","C","D"];
-R[idx].o.forEach((x,j)=>{let d=document.createElement("div");d.className="op";d.innerHTML="<span>"+L[j]+"</span> "+curO(x);d.onclick=()=>{if(ans)return;ans=true;nx.style.opacity=1;if(curO(x)==curA()){d.classList.add("ok");coins+=10;votes+=1;likes+=1;spk(isUr()?"صحیح جواب!":"Correct!");}else{d.classList.add("no");spk(isUr()?"غلط جواب!":"Wrong answer!");}up();};ob.appendChild(d);});
+R[idx].o.forEach((x,j)=>{
+let d=document.createElement("div");d.className="op";d.dataset.v=curO(x);d.innerHTML="<span>"+L[j]+"</span> "+curO(x);
+d.onclick=()=>{
+if(ans)return;ans=true;nx.style.opacity=1;
+if(curO(x)==curA()){d.classList.add("ok");coins+=10;votes+=1;likes+=1;spk(isUr()?"صحیح جواب!":"Correct!");}
+else{
+// GHALAT PAR SAHI JAWAB DIKHAO - GREEN + MESSAGE + BOL KAR
+d.classList.add("no");
+let all=document.querySelectorAll(".op");
+all.forEach(el=>{if(el.dataset.v==curA())el.classList.add("ok");});
+ansMsg.style.display="block";
+ansMsg.innerText="✅ صحیح جواب / Correct Answer: "+curA();
+spk(isUr()?"غلط جواب! صحیح جواب ہے ":"Wrong! Correct answer is "+curA());
+}
+up();};ob.appendChild(d);});
 up();
 }
 function up(){let p=Math.round(idx/5);vf.style.width=p+"%";rn.style.left=p+"%";vt.innerText=votes;vh.innerText=votes;cn.innerText=coins;lk.innerText=likes;}
@@ -109,6 +127,16 @@ function hint(){alert("Hint: Picture will not give hint!");}
 function spk(t){try{let u=new SpeechSynthesisUtterance(t);u.lang=document.getElementById("lg").value;u.rate=0.70;u.pitch=1.0;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 function listenQ(){spk(curQ());}
 function speakAns(){let s="Option A "+curO(R[idx].o[0])+" . Option B "+curO(R[idx].o[1])+" . Option C "+curO(R[idx].o[2])+" . Option D "+curO(R[idx].o[3]);spk(s);}
+// BOTTOM NAV FIX
+function showNav(name){
+let t="",p="";
+if(name=="Leaderboard"){t="🏆 Leaderboard";p="Top Score: "+coins+" Coins | Level: "+(idx+1)+" | Likes: "+likes;}
+if(name=="Rewards"){t="🎁 Rewards";p="Total Coins: "+coins+" | Har 50 Level par Reward + Lucky Draw milta hai!";}
+if(name=="Daily"){t="📅 Daily";p="Daily Bonus: Kal wapis aao, +50 Coins milenge!";}
+if(name=="Profile"){t="👤 Profile";p="Player: MANDORA Player | LVL 7 | Coins: "+coins+" | Votes: "+votes;}
+popT.innerText=t;popP.innerText=p;pop.style.display="flex";
+}
+function closePop(){pop.style.display="none";}
 </script>
 </body>
 </html>
