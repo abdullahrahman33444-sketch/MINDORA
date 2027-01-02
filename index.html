@@ -21,7 +21,7 @@ select{width:100%;padding:12px;border-radius:10px;font-size:15px}
 .ls{position:absolute;right:8px;bottom:6px;background:#FFD700;border:0;border-radius:14px;padding:3px 6px;font-size:11px;font-weight:bold}
 .p{margin:14px;background:#1a1033;border:2px solid #FFD700;border-radius:16px;padding:14px}
 .pe{font-size:120px}
-.pe.d3{font-size:140px}
+.pe.d3{font-size:150px;filter:drop-shadow(0 0 20px #00e5ff) drop-shadow(0 0 20px #FFD700);transform:perspective(600px) rotateY(12deg) scale(1.1)}
 .o{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 14px}
 .op{background:#1e2a7a;color:#fff;border:2px solid #FFD700;border-radius:12px;padding:14px;font-size:18px;cursor:pointer;text-align:left;min-height:54px}
 .op span{background:#FFD700;color:#000;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;float:right}
@@ -39,7 +39,6 @@ select{width:100%;padding:12px;border-radius:10px;font-size:15px}
 </style>
 </head>
 <body>
-<!-- STEP 1 - START - PAHELI BUJHO - GAME 1 -->
 <div id="a">
 <div class="t">🌙 MANDORA - 2027 🌙</div>
 <div class="h">MANDORA</div>
@@ -50,7 +49,7 @@ select{width:100%;padding:12px;border-radius:10px;font-size:15px}
 SOCHO • SAMJHO • JEETO
 </div>
 <button class="b" style="background:linear-gradient(90deg,#22c55e,#0ea5e9);color:#000" onclick="goMenu()">▶ START</button>
-<div style="font-size:11px">Same Version • 500 Levels • No Timer</div>
+<div style="font-size:11px">Same Version • 500 Levels • No Timer • No Repeat Question</div>
 </div>
 <div id="m" style="display:none">
 <div style="display:flex;justify-content:space-between;padding:10px;font-size:13px">
@@ -149,51 +148,49 @@ SOCHO • SAMJHO • JEETO
 <button class="b g" id="wb" onclick="cont()">➡ CONTINUE</button>
 <button class="b bl" onclick="goMenu()">🏠 HOME</button>
 </div>
-<!-- STEP 1 - END - PAHELI BUJHO -->
-<!-- STEP 2 - START - ULTRA SANSAR - GAME 2 -->
-<div id="ultra" style="display:none;margin:14px;background:#1a1033;border:2px solid #FFD700;border-radius:16px;padding:14px">
-<div style="color:#FFD700;font-weight:900;font-size:18px">MANDORA - ULTRA SANSAR</div>
-<div style="font-size:11px">Play • Think • Win • Gravity Puzzle Adventure</div>
-<div style="margin:8px;display:flex;justify-content:space-between;font-size:13px">
-<span>Level <span id="uLvl">1</span></span>
-<span>💎 Crystal <span id="uCr">0</span> / 5</span>
-<span>❤️ <span id="uLife">3</span></span>
+<div id="ultra" style="display:none;margin:14px;background:#0b0b2a;border:2px solid #FFD700;border-radius:16px;padding:10px">
+<div style="display:flex;justify-content:space-between;font-size:12px"><span>MANDORA - Play Think Win</span><span>🏆 0 ⚙️</span></div>
+<div style="color:#FFD700;font-weight:900;font-size:22px;margin-top:6px">ULTRA SANSAR</div>
+<div style="font-size:12px">Gravity Puzzle Adventure</div>
+<div style="display:flex;gap:8px;margin-top:10px;text-align:left">
+<div style="flex:1;background:#17173a;border-radius:12px;padding:10px">
+<div style="font-weight:900;font-size:13px">Solo</div>
+<div style="font-size:11px">Play Offline</div>
+<div style="font-weight:900;font-size:13px;margin-top:10px">Play With Friends</div>
+<div style="font-size:11px">Online Mode</div>
+<div style="font-weight:900;font-size:12px;margin-top:10px;color:#FFD700">GAME FEATURES</div>
+<div style="font-size:11px;line-height:1.8">Challenging Changing Worlds<br>Challenging Levels<br>Collect Crystals<br>Solve Smart Puzzles<br>Exciting Portals</div>
 </div>
-<div style="position:relative;height:230px;background:linear-gradient(180deg,#1a0b5e,#3b1d8f,#0b0b2a);border-radius:14px;overflow:hidden;border:1px solid #FFD700">
-<div style="position:absolute;left:6px;top:55px;font-size:40px">🌀</div>
-<div style="position:absolute;right:6px;top:55px;font-size:40px">🟠</div>
-<div id="uBoy" style="position:absolute;left:45%;top:115px;font-size:46px">🧑‍🚀</div>
-<div id="uStar" style="position:absolute;left:48%;top:35px;font-size:30px">⭐</div>
-<div style="position:absolute;bottom:0;left:0;right:0;height:36px;background:#5b3a1a">🪨 🪨 🪨 🪨 🪨</div>
+<div style="flex:1.6;background:#1a1033;border:2px solid #FFD700;border-radius:14px;padding:8px">
+<div style="display:flex;justify-content:space-between;font-size:12px"><span>Level <span id="uLvl">5</span></span><span>💎 Crystal <span id="uCr">3</span> / 5</span><span>❤️ 3</span></div>
+<div style="position:relative;height:180px;background:linear-gradient(180deg,#6a2fd6,#3b1d8f);border-radius:12px;overflow:hidden;margin-top:6px">
+<div style="position:absolute;left:4px;top:45px;font-size:38px">🌀</div>
+<div style="position:absolute;right:4px;top:45px;font-size:38px">🟠</div>
+<div id="uBoy" style="position:absolute;left:45%;top:95px;font-size:42px">🧑‍🚀</div>
+<div id="uStar" onclick="uGetStar()" style="position:absolute;left:48%;top:30px;font-size:26px;cursor:pointer">⭐</div>
+<div style="position:absolute;left:15%;top:125px;font-size:20px">🪨</div>
+<div style="position:absolute;left:60%;top:125px;font-size:20px">🪨</div>
+<div style="position:absolute;bottom:0;left:0;right:0;height:28px;background:#8a5a2a">🪨🪨🪨</div>
 </div>
-<div style="font-size:12px;margin-top:8px">Chhota Astronaut ghar ja raha hai - Crystal jama karo - Sahi Portal me jao</div>
-<div style="display:flex;gap:8px;margin-top:10px">
-<button onclick="uMove(-18)" style="flex:1;padding:12px;border-radius:12px;border:0;font-weight:900">⬅</button>
-<button onclick="uMove(18)" style="flex:1;padding:12px;border-radius:12px;border:0;font-weight:900">➡</button>
-<button onclick="uJump()" style="flex:1;padding:12px;border-radius:12px;border:0;background:#FFD700;font-weight:900">⬆ JUMP</button>
-<button onclick="uGrav()" style="flex:1;padding:12px;border-radius:12px;border:0;background:#00e5ff;font-weight:900">↕ GRAVITY</button>
+<div style="display:flex;gap:6px;margin-top:8px">
+<button onclick="uMove(-18)" style="flex:1;padding:10px;border-radius:10px;border:0;font-weight:900">LEFT</button>
+<button onclick="uJump()" style="flex:1;padding:10px;border-radius:10px;border:0;background:#FFD700;font-weight:900">UP</button>
+<button onclick="uGrav()" style="flex:1;padding:10px;border-radius:10px;border:0;background:#00e5ff;font-weight:900">GRAVITY</button>
 </div>
-<button onclick="uPortal()" style="width:100%;margin-top:8px;padding:12px;border-radius:12px;border:0;background:#22c55e;color:#fff;font-weight:900">🌀 PORTAL ME JAO</button>
-<div style="display:flex;gap:8px;margin-top:8px">
-<button onclick="uSolo()" style="flex:1;padding:10px;border-radius:10px;border:0;font-weight:900">👤 Solo - Offline</button>
-<button onclick="uFriend()" style="flex:1;padding:10px;border-radius:10px;border:0;background:#0ea5e9;color:#fff;font-weight:900">👥 Play With Friends</button>
+<button onclick="uPortal()" style="width:100%;margin-top:6px;padding:10px;border-radius:10px;border:0;background:#22c55e;color:#fff;font-weight:900">PORTAL ME JAO</button>
 </div>
-<div style="font-size:11px;margin-top:8px">100+ Levels • New Challenges • Be a Champion • Colour Same - Neela Peela Baingani</div>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:11px;margin-top:8px"><span>100+ Levels</span><span>New Challenges Always</span><span>Be a Champion!</span><span>Explore Unknown World</span></div>
 <button onclick="uBack()" style="margin-top:8px;padding:8px 14px;border-radius:20px;border:0;background:#fff;font-weight:900">⬅ Back To Menu</button>
 </div>
-<!-- STEP 2 - END - ULTRA SANSAR -->
-<!-- STEP 3 - KHALI JAGAH - GAME 3 - YAHAN BAAD ME GAME 3 AAYEGI - IS KO MAT HATAO -->
 <div id="game3empty" style="display:none;margin:14px;background:#17173a;border:2px dashed #FFD700;border-radius:16px;padding:14px">
 <div style="color:#FFD700;font-weight:900">GAME 3 - KHALI JAGAH</div>
 <div style="font-size:12px">Yahan baad me teesri game aayegi</div>
 </div>
-<!-- STEP 3 - END -->
-<!-- STEP 4 - KHALI JAGAH - GAME 4 - YAHAN BAAD ME GAME 4 AAYEGI - IS KO MAT HATAO -->
 <div id="game4empty" style="display:none;margin:14px;background:#17173a;border:2px dashed #FFD700;border-radius:16px;padding:14px">
 <div style="color:#FFD700;font-weight:900">GAME 4 - KHALI JAGAH</div>
 <div style="font-size:12px">Yahan baad me chauthi game aayegi</div>
 </div>
-<!-- STEP 4 - END -->
 <div class="bot">
 <span onclick="goMenu()">🏠<br>Home</span>
 <span onclick="showNav('Leaderboard')">🏆<br>Leaderboard</span>
@@ -203,7 +200,7 @@ SOCHO • SAMJHO • JEETO
 </div>
 <div class="pop" id="pop"><div><h2 id="popT"></h2><p id="popP"></p><button class="b g" onclick="closePop()">OK</button></div></div>
 <script>
-let EM=["🦁","🐘","🐴","🦊","🐯","🦄","🐻","🐼","🐨","🐵","🦉","🦚","🐢","🐬","🦋","🌸","🌙","⭐","🍎","🍇"];
+let EM=["🦁","🐘","🐴","🦊","🐯","🦄","🐻","🐼","🐨","🐵","🦉","🦚","🐢","🐬","🦋","🌸","🌙","⭐","🍎","🍇","⚽","🎸","🚗","✈️","🏰","📚","💎","👑","🎁","🎈","🐶","🐱","🐷","🐮","🐔","🦆","🐝","🦀","🐙","🍓","🍊","🍋","🍉","🥭","🌹","🌻","🌊","🔥","❄️","🌍"];
 let B=[];
 B.push(["کس کے پاس الفاظ ہیں لیکن وہ بولتا نہیں؟|Who has words but never speaks?","کتاب|Book","گاڑی|Car","پنکھا|Fan","کتا|Dog"]);
 B.push(["وہ کیا ہے جو اوپر جاتا ہے نیچے نہیں آتا؟|What goes up but never comes down?","عمر|Age","دھوپ|Sunlight","پیسہ|Money","ہوا|Air"]);
@@ -225,67 +222,62 @@ B.push(["وہ کیا ہے جو ٹھنڈا ہے پر برف نہیں؟|What is co
 B.push(["وہ کیا ہے جو گھر میں ہے پر چھت نہیں رکھتا؟|What is in house but has no roof?","آنگن|Courtyard","کمرہ|Room","دروازہ|Door","کھڑکی|Window"]);
 B.push(["وہ کیا ہے جو ہر جگہ ہے پر پکڑا نہیں جاتا؟|What is everywhere but cannot be caught?","وقت|Time","ہوا|Air","روشنی|Light","سایہ|Shadow"]);
 B.push(["وہ کیا ہے جو جتنا بڑا ہوتا ہے اتنا کم دکھتا ہے؟|What gets bigger but looks smaller?","فاصلہ|Distance","درخت|Tree","پہاڑ|Mountain","دریا|River"]);
+B.push(["وہ کیا ہے جو ہاتھ نہیں رکھتا پر تالی بجاتا ہے؟|What claps without hands?","بادل|Cloud","انسان|Man","ہوا|Air","پانی|Water"]);
+B.push(["وہ کیا ہے جو بھرتا ہے پر خالی رہتا ہے؟|What fills but stays empty?","جیب|Pocket","برتن|Pot","گھر|House","دل|Heart"]);
+B.push(["وہ کیا ہے جو اڑتا ہے پر پر نہیں رکھتا؟|What flies without wings?","وقت|Time","پرندہ|Bird","ہوائی جہاز|Plane","دھواں|Smoke"]);
+B.push(["وہ کیا ہے جو روتا ہے پر آنسو نہیں رکھتا؟|What cries without tears?","بادل|Cloud","بچہ|Child","بانسری|Flute","دل|Heart"]);
+B.push(["وہ کیا ہے جو چلتا ہے پر تھکتا نہیں؟|What walks but never tires?","دریا|River","انسان|Man","گھڑی|Clock","سورج|Sun"]);
+B.push(["وہ کیا ہے جو گرتا ہے پر اٹھتا نہیں؟|What falls but never gets up?","بارش|Rain","بچہ|Child","پتہ|Leaf","آنسو|Tear"]);
+B.push(["وہ کیا ہے جو بڑھتا ہے پر نظر نہیں آتا؟|What grows but cannot be seen?","محبت|Love","درخت|Tree","بچہ|Child","عمر|Age"]);
+B.push(["وہ کیا ہے جو کھلتا ہے پر پھول نہیں؟|What opens but is not flower?","دروازہ|Door","کھڑکی|Window","کتاب|Book","دل|Heart"]);
+B.push(["وہ کیا ہے جو میٹھا ہے پر چینی نہیں؟|What is sweet but not sugar?","محبت|Love","شہد|Honey","پھل|Fruit","بات|Talk"]);
+B.push(["وہ کیا ہے جو روشن ہے پر بلب نہیں؟|What shines but is not bulb?","سورج|Sun","چاند|Moon","تارہ|Star","ہیرا|Diamond"]);
+B.push(["وہ کیا ہے جو نرم ہے پر روئی نہیں؟|What is soft but not cotton?","دل|Heart","بات|Talk","ہاتھ|Hand","بچہ|Child"]);
+B.push(["وہ کیا ہے جو سخت ہے پر پتھر نہیں؟|What is hard but not stone?","وعدہ|Promise","لوہا|Iron","سچ|Truth","دل|Heart"]);
+B.push(["وہ کیا ہے جو اونچا ہے پر پہاڑ نہیں؟|What is high but not mountain?","آسمان|Sky","حوصلہ|Courage","درخت|Tree","مینار|Tower"]);
+B.push(["وہ کیا ہے جو تیز ہے پر چاقو نہیں؟|What is sharp but not knife?","دماغ|Mind","زبان|Tongue","آنکھ|Eye","عقل|Wisdom"]);
+B.push(["وہ کیا ہے جو گول ہے پر گیند نہیں؟|What is round but not ball?","چاند|Moon","سورج|Sun","روٹی|Bread","آنکھ|Eye"]);
+B.push(["وہ کیا ہے جو لمبا ہے پر سانپ نہیں؟|What is long but not snake?","سڑک|Road","دریا|River","رات|Night","یاد|Memory"]);
+B.push(["وہ کیا ہے جو چھوٹا ہے پر چیونٹی نہیں؟|What is small but not ant?","بیج|Seed","نقطہ|Dot","بچہ|Child","دل|Heart"]);
+B.push(["وہ کیا ہے جو کاٹتا ہے پر دانت نہیں رکھتا؟|What cuts without teeth?","کینچی|Scissors","چاقو|Knife","ہوا|Air","زبان|Tongue"]);
+B.push(["وہ کیا ہے جو ہنستا ہے پر منہ نہیں رکھتا؟|What laughs without mouth?","جھرنا|Waterfall","بچہ|Child","پھول|Flower","ہوا|Air"]);
+B.push(["وہ کیا ہے جو گھومتا ہے پر چکر نہیں آتا؟|What spins but never dizzy?","زمین|Earth","پنکھا|Fan","بچہ|Child","پہیہ|Wheel"]);
+B.push(["وہ کیا ہے جو سست ہے پر کاہل نہیں؟|What is slow but not lazy?","کچھوا|Turtle","وقت|Time","دریا|River","بچہ|Child"]);
+B.push(["وہ کیا ہے جو موٹا ہے پر ہاتھی نہیں؟|What is thick but not elephant?","کتاب|Book","دیوار|Wall","درخت|Tree","دل|Heart"]);
+B.push(["وہ کیا ہے جو پتلا ہے پر دھاگہ نہیں؟|What is thin but not thread?","ہوا|Air","کاغذ|Paper","بات|Talk","سایہ|Shadow"]);
+B.push(["وہ کیا ہے جو چوکور ہے پر ڈبہ نہیں؟|What is square but not box?","کھڑکی|Window","کتاب|Book","کمرہ|Room","تصویر|Picture"]);
+B.push(["وہ کیا ہے جو اندھیرا ہے پر رات نہیں؟|What is dark but not night?","آنکھ|Eye","کمرہ|Room","دل|Heart","غار|Cave"]);
+B.push(["وہ کیا ہے جو کڑوا ہے پر زہر نہیں؟|What is bitter but not poison?","سچ|Truth","نیم|Neem","دوا|Medicine","یاد|Memory"]);
+B.push(["وہ کیا ہے جو بند ہوتا ہے پر تالا نہیں؟|What closes but has no lock?","آنکھ|Eye","منہ|Mouth","کتاب|Book","دل|Heart"]);
+B.push(["وہ کیا ہے جو نیچا ہے پر گڑھا نہیں؟|What is low but not pit?","آواز|Voice","زمین|Earth","دل|Heart","سایہ|Shadow"]);
+B.push(["وہ کیا ہے جو جلتا ہے پر راکھ نہیں بنتا؟|What burns but makes no ash?","پیاس|Thirst","لکڑی|Wood","کاغذ|Paper","آگ|Fire"]);
+let usedQ=[];
 let R=[];
-for(let i=0;i<500;i++){
-let b=B[i%B.length];
+function makeDeck(){
+let arr=[];
+for(let i=0;i<B.length;i++)arr.push(i);
+for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));let t=arr[i];arr[i]=arr[j];arr[j]=t;}
+return arr;
+}
+let deck=makeDeck();
+let deckPos=0;
+function nextQ(){
+if(deckPos>=deck.length){deck=makeDeck();deckPos=0;}
+let bi=deck[deckPos++];
+let b=B[bi];
 let qp=b[0].split("|");
 let opts=[];
-for(let k=1;k<=4;k++){
-let p=b[k].split("|");
-opts.push({u:p[0],e:p[1]});
-}
-let s=(i*7)%4;
+for(let k=1;k<=4;k++){let p=b[k].split("|");opts.push({u:p[0],e:p[1]});}
+let s=Math.floor(Math.random()*4);
 let sh=[];
 for(let k=0;k<4;k++)sh.push(opts[(k+s)%4]);
-R.push({qu:qp[0],qe:qp[1],o:sh,au:opts[0].u,ae:opts[0].e,l:i<150?"Easy":i<350?"Medium":"Hard"});
+return {qu:qp[0],qe:qp[1],o:sh,au:opts[0].u,ae:opts[0].e};
 }
+for(let i=0;i<500;i++){let q=nextQ();q.l=i<150?"Easy":i<350?"Medium":"Hard";R.push(q);}
 let idx=0,coins=1250,votes=0,likes=0,ans=false,rew={};
 function lg(){return document.getElementById("lg").value;}
 function isUr(){let l=lg();return l=="ur-PK"||l=="ur";}
 function curQ(){if(isUr())return R[idx].qu;return R[idx].qe;}
 function curO(o){if(isUr())return o.u;return o.e;}
 function curA(){if(isUr())return R[idx].au;return R[idx].ae;}
-function goMenu(){try{speechSynthesis.cancel();}catch(e){}a.style.display="none";b.style.display="none";w.style.display="none";document.getElementById("ultra").style.display="none";m.style.display="block";}
-function st(){try{speechSynthesis.cancel();}catch(e){}a.style.display="none";m.style.display="none";w.style.display="none";b.style.display="block";show();}
-function show(){
-if(idx>=500){b.style.display="none";w.style.display="block";wt.innerText="🏆 500 COMPLETE!";wp.innerText="Champion! Coins "+coins;wb.style.display="none";return;}
-if(idx>0&&idx%50==0&&!rew[idx]){rew[idx]=1;b.style.display="none";w.style.display="block";wt.innerText="🎉 "+idx+" COMPLETE!";wp.innerText="Reward +100 Coins, Lucky Draw!";coins+=100;votes+=50;likes+=1;return;}
-ans=false;nx.style.opacity=.4;qn.innerText=idx+1;cn.innerText=coins;lk.innerText=likes;ansMsg.style.display="none";
-lv.innerText="Level "+(idx+1)+" - 500 / "+(idx+1)+" - "+R[idx].l;
-qt.innerText=(idx+1)+". "+curQ();
-pe.innerText=EM[idx%EM.length];
-if(idx<50){pe.className="pe";pt.innerText="Picture - 50 / "+(idx+1)+" - Normal till 50";}
-else{pe.className="pe d3";pt.innerText="Picture - 3D - "+(idx+1);}
-ob.innerHTML="";let L=["A","B","C","D"];
-R[idx].o.forEach((x,j)=>{
-let d=document.createElement("div");d.className="op";d.dataset.v=curO(x);d.innerHTML="<span>"+L[j]+"</span> "+curO(x);
-d.onclick=()=>{
-if(ans)return;ans=true;nx.style.opacity=1;
-if(curO(x)==curA()){d.classList.add("ok");coins+=10;votes+=1;likes+=1;ansMsg.style.display="block";ansMsg.innerText="✅ صحیح جواب دیا ہے! / Correct Answer!";spk("Sahi jawab diya hai! "+curA());}
-else{d.classList.add("no");let all=document.querySelectorAll(".op");all.forEach(el=>{if(el.dataset.v==curA())el.classList.add("ok");});ansMsg.style.display="block";ansMsg.innerText="✅ صحیح جواب / Correct Answer: "+curA();spk("Galat jawab! Sahi jawab hai "+curA());}
-up();};ob.appendChild(d);});
-up();
-}
-function up(){let p=Math.round(idx/5);vf.style.width=p+"%";rn.style.left=p+"%";vt.innerText=votes;vh.innerText=votes;cn.innerText=coins;lk.innerText=likes;}
-function nxt(){if(!ans)return;try{speechSynthesis.cancel();}catch(e){}idx++;show();}
-function back(){if(idx<=0)return;try{speechSynthesis.cancel();}catch(e){}idx--;rew[idx]=1;show();}
-function cont(){try{speechSynthesis.cancel();}catch(e){}w.style.display="none";b.style.display="block";show();}
-function hint(){alert("Hint: Picture will not give hint!");}
-function spk(t){try{let u=new SpeechSynthesisUtterance(t);u.lang=lg();u.rate=0.60;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
-function listenQ(){spk(curQ());}
-function speakAns(){let s="Option A "+curO(R[idx].o[0])+" . Option B "+curO(R[idx].o[1])+" . Option C "+curO(R[idx].o[2])+" . Option D "+curO(R[idx].o[3]);spk(s);}
-function showNav(name){let t=name;let p="Coins: "+coins+" | Level: "+(idx+1)+" | Likes: "+likes;popT.innerText=t;popP.innerText=p;pop.style.display="flex";}
-function closePop(){pop.style.display="none";}
-let uX=45,uY=115,uG=1,uC=0,uL=1;
-function openUltra(){m.style.display="none";b.style.display="none";document.getElementById("ultra").style.display="block";}
-function uBack(){document.getElementById("ultra").style.display="none";m.style.display="block";}
-function uMove(d){uX=Math.max(5,Math.min(85,uX+d));document.getElementById("uBoy").style.left=uX+"%";uCheck();}
-function uJump(){uY=65;document.getElementById("uBoy").style.top=uY+"px";setTimeout(()=>{uY=115;document.getElementById("uBoy").style.top="115px";},400);uCheck();}
-function uGrav(){uG=uG==1?-1:1;document.getElementById("uBoy").style.transform=uG==1?"scaleY(1)":"scaleY(-1)";}
-function uCheck(){if(Math.abs(uX-48)<8&&uY<100){let s=document.getElementById("uStar");if(s.style.display!="none"){uC++;document.getElementById("uCr").innerText=uC;s.style.display="none";if(uC>=5)alert("5 Crystal mil gaye! Ab Portal me jao!");}}}
-function uPortal(){if(uC<5){alert("Pehle 5 Crystal jama karo! Abhi "+uC+" / 5 hain");return;}uL++;uC=0;document.getElementById("uLvl").innerText=uL;document.getElementById("uCr").innerText="0";document.getElementById("uStar").style.display="block";alert("Sahi Portal! Level "+uL+" khul gaya! Ghar ki taraf ek kadam aur!");}
-function uSolo(){alert("Solo - Offline Mode ON - Bina Net ke khelo");}
-function uFriend(){alert("Play With Friends - Online Mode - Baad me Challenge aayega");}
-</script>
-</body>
-</html>
+function goMenu(){try{speechSynthe
