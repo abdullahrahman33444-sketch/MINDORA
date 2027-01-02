@@ -142,5 +142,208 @@ popT.innerText=t;popP.innerText=p;pop.style.display="flex";
 }
 function closePop(){pop.style.display="none";}
 </script>
+<script>
+(function(){
+  const tile=document.querySelector('.gm .gb');
+  if(!tile)return;
+
+  const style=document.createElement('style');
+  style.textContent=`
+  #mndGame{position:fixed;inset:0;background:#090a25;color:white;
+  z-index:99999;display:none;overflow:auto;font-family:Arial;
+  text-align:center;padding:12px}
+  #mndGame .top{display:flex;justify-content:space-between;
+  align-items:center;color:#ffd700;font-weight:bold;padding:10px}
+  #mndGame h2{color:#ffd700}
+  #mndGame .arena{max-width:390px;margin:15px auto;padding:12px;
+  border:2px solid #8c56ff;border-radius:20px;
+  background:linear-gradient(145deg,#17143d,#101b40)}
+  #mndGame .board{display:grid;grid-template-columns:repeat(6,1fr);
+  gap:5px;max-width:340px;margin:auto}
+  #mndGame .cell{aspect-ratio:1;border-radius:8px;
+  background:#27345c;display:flex;align-items:center;
+  justify-content:center;font-size:25px;border:1px solid #42558a}
+  #mndGame .wall{background:#11152d}
+  #mndGame .player{background:#174c9c;box-shadow:0 0 12px #00e5ff}
+  #mndGame .crystal{background:#38235e}
+  #mndGame .goal{background:#453013}
+  #mndGame button{border:0;border-radius:12px;padding:12px;
+  margin:5px;font-size:16px;font-weight:bold;cursor:pointer}
+  #mndGame .action{background:#7145d9;color:white}
+  #mndGame .move{background:#1b9bd0;color:white;width:65px}
+  #mndGame .back{background:#ffd700;color:#111}
+  #mndGame .info{color:#c8d8ff;font-size:13px}
+  #mndGame .emojis button{background:#242a50}
+  #mndGame .status{color:#ffd700;min-height:24px}
+  `;
+  document.head.appendChild(style);
+
+  const game=document.createElement('div');
+  game.id='mndGame';
+  game.innerHTML=`
+  <div class="top">
+    <span>🌀 MANDORA</span>
+    <span id="mgLevel">LEVEL 1</span>
+    <button class="back" id="mgClose">✕</button>
+  </div>
+  <h2>🌌 उल्टा संसार</h2>
+  <p class="info">रास्ता खोजो • ऊर्जा लो • पोर्टल तक पहुँचो</p>
+  <div class="arena">
+    <div class="top">
+      <span>💎 ऊर्जा: <b id="mgScore">0</b></span>
+      <span>🧭 गुरुत्व: <b id="mgGravity">⬇️</b></span>
+    </div>
+    <div class="board" id="mgBoard"></div>
+    <p class="status" id="mgStatus">नीला खिलाड़ी पोर्टल तक पहुँचाओ!</p>
+    <button class="action" id="mgFlip">🔄 Gravity बदलो</button>
+    <button class="action" id="mgHint">💡 संकेत</button>
+    <div>
+      <button class="move" data-move="up">⬆️</button>
+    </div>
+    <div>
+      <button class="move" data-move="left">⬅️</button>
+      <button class="move" data-move="down">⬇️</button>
+      <button class="move" data-move="right">➡️</button>
+    </div>
+    <p class="info">💎 ऊर्जा इकट्ठी करो और 🚪 पोर्टल खोलो।</p>
+  </div>
+  <h3>😊 खिलाड़ी रिएक्शन</h3>
+  <div class="emojis">
+    <button>😀</button><button>😮</button>
+    <button>😂</button><button>🔥</button>
+    <button>👏</button><button>❤️</button>
+  </div>
+  <p class="info">SOLO OFFLINE • ONLINE MODE READY FOR SERVER</p>
+  <button class="back" id="mgAgain">🔄 नया लेवल</button>
+  `;
+
+  document.body.appendChild(game);
+
+  let level=1,score=0,x=0,y=5,gravity=0;
+  let walls=[],crystal={x:5,y:0},goal={x:5,y:5},got=false;
+
+  const board=document.getElementById('mgBoard');
+  const status=document.getElementById('mgStatus');
+  const dirs=[
+    {x:0,y:1,icon:'⬇️'},
+    {x:1,y:0,icon:'➡️'},
+    {x:0,y:-1,icon:'⬆️'},
+    {x:-1,y:0,icon:'⬅️'}
+  ];
+
+  function newLevel(){
+    x=0;y=5;got=false;gravity=0;
+    walls=[];
+    crystal={x:5,y:0};
+    goal={x:5,y:5};
+
+    for(let i=0;i<level+2;i++){
+      let wx=1+Math.floor(Math.random()*4);
+      let wy=1+Math.floor(Math.random()*4);
+      if(!(wx===0||wy===5))walls.push({x:wx,y:wy});
+    }
+
+    status.textContent='💎 ऊर्जा खोजो और पोर्टल तक पहुँचो!';
+    draw();
+  }
+
+  function draw(){
+    board.innerHTML='';
+    for(let j=0;j<6;j++){
+      for(let i=0;i<6;i++){
+        let c=document.createElement('div');
+        c.className='cell';
+        if(walls.some(w=>w.x===i&&w.y===j))c.classList.add('wall');
+        if(x===i&&y===j){
+          c.classList.add('player');c.textContent='🧑‍🚀';
+        }else if(crystal.x===i&&crystal.y===j&&!got){
+          c.classList.add('crystal');c.textContent='💎';
+        }else if(goal.x===i&&goal.y===j){
+          c.classList.add('goal');c.textContent='🌀';
+        }else if(!walls.some(w=>w.x===i&&w.y===j)){
+          c.textContent='';
+        }
+        board.appendChild(c);
+      }
+    }
+    document.getElementById('mgLevel').textContent='LEVEL '+level;
+    document.getElementById('mgScore').textContent=score;
+    document.getElementById('mgGravity').textContent=dirs[gravity].icon;
+  }
+
+  function move(dx,dy){
+    let nx=x+dx,ny=y+dy;
+    if(nx<0||nx>5||ny<0||ny>5)return;
+    if(walls.some(w=>w.x===nx&&w.y===ny))return;
+
+    x=nx;y=ny;
+
+    if(x===crystal.x&&y===crystal.y&&!got){
+      got=true;score+=10;
+      status.textContent='✨ ऊर्जा मिल गई! अब पोर्टल खोलो!';
+    }
+
+    if(x===goal.x&&y===goal.y){
+      if(!got){
+        status.textContent='पहले 💎 ऊर्जा इकट्ठी करो!';
+      }else{
+        level++;
+        score+=20;
+        status.textContent='🎉 शानदार! अगला लेवल खुल गया!';
+        draw();
+        setTimeout(newLevel,900);
+        return;
+      }
+    }
+    draw();
+  }
+
+  document.getElementById('mgFlip').onclick=()=>{
+    gravity=(gravity+1)%4;
+    const d=dirs[gravity];
+    status.textContent='🌀 Gravity '+d.icon+' दिशा में बदल गई!';
+    move(d.x,d.y);
+  };
+
+  document.querySelectorAll('#mndGame [data-move]').forEach(b=>{
+    b.onclick=()=>{
+      const m=b.dataset.move;
+      if(m==='up')move(0,-1);
+      if(m==='down')move(0,1);
+      if(m==='left')move(-1,0);
+      if(m==='right')move(1,0);
+    };
+  });
+
+  document.getElementById('mgHint').onclick=()=>{
+    status.textContent='💡 संकेत: पहले 💎 तक पहुँचो, फिर 🌀 पोर्टल!';
+  };
+
+  document.getElementById('mgAgain').onclick=()=>{
+    newLevel();
+  };
+
+  document.getElementById('mgClose').onclick=()=>{
+    game.style.display='none';
+  };
+
+  game.querySelectorAll('.emojis button').forEach(b=>{
+    b.onclick=()=>{
+      status.textContent='आपकी प्रतिक्रिया: '+b.textContent;
+    };
+  });
+
+  tile.innerHTML='🌀<br><b>उल्टा संसार</b><br>PLAY GAME';
+  tile.style.border='2px solid #a875ff';
+  tile.style.background='linear-gradient(145deg,#251452,#151c49)';
+  tile.style.color='white';
+  tile.style.cursor='pointer';
+  tile.onclick=()=>{
+    game.style.display='block';
+    newLevel();
+  };
+  newLevel();
+})();
+</script>
 </body>
 </html>
